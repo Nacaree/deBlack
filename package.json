@@ -1,0 +1,9 @@
+{
+  "name": "deblack-coffee",
+  "private": true,
+  "scripts": {
+    "dev": "node serve.mjs",
+    "build": "node build.mjs",
+    "check": "node --check app.js && node --check sw.js && node --check build.mjs && node --check serve.mjs"
+  }
+}

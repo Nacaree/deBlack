@@ -1,0 +1,16 @@
+{
+  "name": "DE BLACK Coffee",
+  "short_name": "DE BLACK",
+  "description": "Menu, hours and location for DE BLACK Coffee, Phnom Penh.",
+  "lang": "en",
+  "start_url": "/menu/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#141210",
+  "theme_color": "#141210",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

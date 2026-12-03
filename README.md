@@ -20,8 +20,6 @@ npm run build
 npm run dev -- dist
 ```
 
-GitHub Actions checks JavaScript syntax and builds the site on pull requests and pushes to `main`.
-
 ## Deploy
 
 Use `npm run build` as the build command and publish `dist/` at the root of the site’s domain. Set `SITE_URL` to that origin during the build so social previews use an absolute image URL. If you change the offline cache or any of its assets, update the cache version in `sw.js`.

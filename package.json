@@ -2,8 +2,8 @@
   "name": "deblack-coffee",
   "private": true,
   "scripts": {
-    "dev": "node serve.mjs",
-    "build": "node build.mjs",
-    "check": "node --check app.js && node --check sw.js && node --check build.mjs && node --check serve.mjs"
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/app.js && node --check src/spin.js && node --check src/sw.js && node --check scripts/build.mjs && node --check scripts/serve.mjs && node --check scripts/render-page.mjs"
   }
 }

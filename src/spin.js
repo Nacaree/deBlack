@@ -1,3 +1,5 @@
+import '/vendor/number-flow/group.mjs';
+
 // Slices in clockwise order, starting just right of the pointer.
 const SLICES = [10, 40, 15, 10, 60, 10, 30, 15, 80, 10, 50, 15, 10, 30, 70, 10];
 
@@ -13,6 +15,9 @@ const wheel = document.querySelector('.wheel-face');
 const button = document.querySelector('.spin-button');
 const message = document.querySelector('.spin-message');
 const ticket = document.querySelector('.spin-ticket');
+const pointer = document.querySelector('.wheel-pointer');
+const wheelBox = document.querySelector('.wheel');
+const SETTLE = getComputedStyle(document.documentElement).getPropertyValue('--ease-settle').trim();
 
 // The café's own date and time, whatever the phone's time zone is set to.
 const clock = new Intl.DateTimeFormat('en-CA', {
@@ -59,10 +64,22 @@ function drawWheel() {
     const start = index * SLICE_ANGLE;
     return `<g class="wheel-slice" data-value="${value}">
       <path d="M0 0 L${point(start, 96)} A96 96 0 0 1 ${point(start + SLICE_ANGLE, 96)} Z"/>
-      <text y="-74" transform="rotate(${start + SLICE_ANGLE / 2})">${value}%</text>
+      <text y="-74" dominant-baseline="central">${value}%</text>
     </g>`;
   });
   wheel.innerHTML = `${slices.join('')}<circle class="wheel-rim" r="96"/><circle class="wheel-hub" r="16"/>`;
+  orientLabels(0);
+}
+
+// Labels that would end up on the bottom half of the wheel are turned the right way up.
+// Set for where the wheel stops, so nothing flips once it has stopped.
+function orientLabels(rotation) {
+  wheel.querySelectorAll('.wheel-slice text').forEach((label, index) => {
+    const middle = (index + 0.5) * SLICE_ANGLE;
+    const onScreen = ((middle + rotation) % 360 + 360) % 360;
+    const flip = onScreen > 90 && onScreen < 270 ? ' rotate(180 0 -74)' : '';
+    label.setAttribute('transform', `rotate(${middle})${flip}`);
+  });
 }
 
 function pickSlice() {
@@ -73,7 +90,57 @@ function pickSlice() {
 }
 
 function turnTo(slice, turns) {
-  wheel.style.transform = `rotate(${turns * 360 - (slice + 0.5) * SLICE_ANGLE}deg)`;
+  const rotation = turns * 360 - (slice + 0.5) * SLICE_ANGLE;
+  wheel.style.transform = `rotate(${rotation}deg)`;
+  orientLabels(rotation);
+}
+
+// "22:00" → "10:00 PM"; "2026-12-09" → "Wed 9 Dec".
+function formatTime(time) {
+  const [hours, ...rest] = time.split(':');
+  return `${(Number(hours) + 11) % 12 + 1}:${rest.join(':')} ${hours < 12 ? 'AM' : 'PM'}`;
+}
+function formatDate(date) {
+  const [year, month, day] = date.split('-').map(Number);
+  return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+    .format(Date.UTC(year, month - 1, day)).replace(',', '');
+}
+
+// The pointer flicks back each time a slice passes under it.
+function tickPointer() {
+  let last = null;
+  (function frame() {
+    if (!spinning) return;
+    const [a, b] = getComputedStyle(wheel).transform.match(/-?[\d.e-]+/g)?.map(Number) ?? [1, 0];
+    const angle = (360 - Math.atan2(b, a) * 180 / Math.PI) % 360;
+    const slice = Math.floor(angle / SLICE_ANGLE);
+    if (last !== null && slice !== last) {
+      pointer.animate([{ rotate: '-16deg' }, { rotate: '0deg' }], { duration: 120, easing: SETTLE });
+    }
+    last = slice;
+    requestAnimationFrame(frame);
+  })();
+}
+
+// The clock uses NumberFlow (src/vendor/number-flow): digits roll to their next value.
+// Minutes and seconds keep two digits and roll forward from 59 to 00.
+const clockParts = Object.fromEntries([...ticket.querySelectorAll('.spin-clock [data-part]')].map(part => [part.dataset.part, part]));
+for (const name of ['hours', 'minutes', 'seconds']) {
+  const flow = clockParts[name];
+  flow.trend = 1;
+  flow.transformTiming = { duration: 500, easing: SETTLE };
+  flow.opacityTiming = { duration: 250, easing: 'ease-out' };
+  if (name !== 'hours') {
+    flow.format = { minimumIntegerDigits: 2 };
+    flow.digits = { 1: { max: 5 } };
+  }
+}
+function setClock(time) {
+  const [hours, minutes, seconds] = time.split(':').map(Number);
+  clockParts.hours.update((hours + 11) % 12 + 1);
+  clockParts.minutes.update(minutes);
+  clockParts.seconds.update(seconds);
+  clockParts.period.textContent = hours < 12 ? 'AM' : 'PM';
 }
 
 function render() {
@@ -89,15 +156,15 @@ function render() {
   button.hidden = closed || Boolean(today);
   ticket.hidden = closed || !today;
 
-  const text = closed ? 'We’re closed for today. Come back from 7:00 AM to spin.'
-    : today ? 'You’ve had today’s spin. Come back tomorrow.' : '';
+  // The ticket already says it's today's spin, so a message is only needed when closed.
+  const text = closed ? 'We’re closed for today. Come back tomorrow to spin.' : '';
   if (message.textContent !== text) message.textContent = text;
 
   if (!ticket.hidden) {
     turnTo(today.slice, 0);
     ticket.querySelector('h2').textContent = `${SLICES[today.slice]}% off one drink`;
-    ticket.querySelector('.spin-validity').textContent = `Valid ${today.date} until 10:00 PM`;
-    ticket.querySelector('.spin-clock').textContent = time;
+    ticket.querySelector('.spin-validity').textContent = `Valid today, ${formatDate(today.date)}, until ${formatTime(CLOSING_TIME)}`;
+    setClock(time);
   }
 }
 
@@ -112,17 +179,36 @@ button.addEventListener('click', () => {
   button.disabled = true;
 
   const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (animate) wheel.style.transition = `transform ${SPIN_MS}ms cubic-bezier(.15, .65, .1, 1)`;
+  if (animate) wheel.style.transition = `transform ${SPIN_MS}ms var(--ease-spin)`;
   turnTo(slice, 6);
+  if (animate) tickPointer();
 
   setTimeout(() => {
     spinning = false;
     wheel.style.transition = '';
+    const before = wheelBox.getBoundingClientRect();
     render();
-    if (!ticket.hidden) ticket.focus();
+    if (ticket.hidden) return;
+    if (animate) {
+      // First the wheel slides down and shrinks into its new place below the ticket,
+      // then the ticket lands above it like a stamp. About 0.4s in all, no bounce.
+      const after = wheelBox.getBoundingClientRect();
+      const scale = before.width / after.width;
+      wheelBox.animate([
+        { transformOrigin: 'top left', transform: `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${scale})` },
+        { transformOrigin: 'top left', transform: 'none' }
+      ], { duration: 300, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+      ticket.animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: 200, easing: SETTLE, fill: 'backwards' });
+    }
+    ticket.focus({ preventScroll: true });
+    ticket.scrollIntoView({ block: 'nearest', behavior: animate ? 'smooth' : 'instant' });
   }, animate ? SPIN_MS : 0);
 });
 
 drawWheel();
 render();
-setInterval(render, 1000);
+
+// Tick just after each real second starts, so the clock never skips or doubles a second.
+(function tick() {
+  setTimeout(() => { render(); tick(); }, 1000 - Date.now() % 1000 + 10);
+})();

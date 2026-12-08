@@ -21,9 +21,9 @@ Suggested direction (discussed, not built): Google Maps listing first, then a Te
 
 - Site moved from the repo root into `src/`, with build tools in `scripts/` and output in `dist/`.
 - Daily discount wheel at `/spin/`. Weighted odds (about 17% average), one spin per phone per day, one drink, same day.
-- Floating "Spin the wheel, up to 80% off" button on the homepage and menu, with a spinning icon and a wiggle.
+- Floating "Spin the wheel, up to 80% off" button on the homepage and menu, which slides up after the page loads, then wiggles and its icon turns on a loop. The loop is a deliberate exception to the "nothing loops" motion rule (owner's call).
 - Homepage's three-box facts strip replaced by one spaced line.
-- Offline cache is at `deblack-street208-v19`.
+- Offline cache is at `deblack-street208-v21`.
 - Palette is Carbon #111111, Graphite #292929, Concrete #E5E3DE, White #FFFFFF; other shades are mixes of these. The old peach accent is gone.
 - Design system: tokens at the top of `src/styles.css`, light sections use `.surface-paper`, style guide at `/styleguide/` (dev only). Website only; no Khmer yet. The guide holds the brand values, personality and voice rules; photo rules are a draft.
 - Homepage and menu redesigned: homepage has one headline, hours and address in the top section, a "Most ordered" price list (Iced Latte, Iced Americano, Iced Lemon Tea) and a Visit section with an "Open in Google Maps" button (map removed). Menu has a short intro with search, a category bar pinned to the top, no thumbnails, and a one-line visit strip. Unused photos stay in `src/img/` but are out of the offline cache.
@@ -32,10 +32,19 @@ Suggested direction (discussed, not built): Google Maps listing first, then a Te
 - Phone fixes: floating wheel button is icon-only on the menu page; the third homepage drink card spans the full row; menu filters are one sideways-scrolling row and the menu intro is shorter.
 - Wheel slices lighten with the prize, from near-black (10%) to white (80%). After a spin, the other slices fade.
 
+## Spin page
+
+After a spin, the prize ticket comes first (the wheel shrinks below it). The ticket holds the prize, validity, a live clock (NumberFlow, installed with npm; see `scripts/vendor.mjs`), a "See the menu" button and "Follow us" chips. Before a spin the page is only the headline, wheel and button.
+
+## Hours
+
+Monday to Saturday 7:00 AM – 6:30 PM, Sunday 10:00 AM – 6:30 PM (confirmed by the user, 9 Dec 2026). Stated on the homepage (top, Visit section, meta descriptions and the `openingHours` data for search engines) and in the footer on every page.
+
 ## Before going live
 
-- [ ] **Restore closing time.** The wheel is open until 10 PM for testing, but the café closes at 6:30 PM. Change `CLOSING_TIME` and the "10:00 PM" text in `src/spin.js`, the terms in `src/spin/index.html`, and `CLAUDE.md`.
+- [ ] **Restore closing time.** The wheel is open until 10 PM for testing, but the café closes at 6:30 PM. Change `CLOSING_TIME` in `src/spin.js` (the ticket's "until" time follows it) and the cutoff in `CLAUDE.md`.
 - [ ] **Owner approves the prizes and odds** (`ODDS` in `src/spin.js`). 80% comes up 0.3% of the time. The one-spin limit is bypassable with a private window.
+- [ ] **Footer social links.** Telegram, Facebook and TikTok in `src/partials/page-end.html` and on the prize ticket in `src/spin/index.html` point to `#` as placeholders. Put in the real page addresses, or remove any the café doesn't have.
 - [ ] **Check hosting settings.** Build with `npm run build` and publish `dist/`, not the repo root. Set `SITE_URL`.
 
 Decided: the wheel page does **not** say "Bigger discounts are rarer". Don't add it back.

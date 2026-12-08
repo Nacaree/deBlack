@@ -85,6 +85,9 @@
     .ds-box { width: 4.5rem; height: 4.5rem; border: 1px solid var(--concrete-30); background: var(--graphite); }
 
     /* Components */
+    .ds-motion { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-md); padding: var(--space-md); border: 1px solid var(--graphite); }
+    .ds-motion > div { display: grid; justify-items: start; align-content: start; gap: var(--space-xs); }
+    .ds-motion-sample { border-radius: var(--radius); animation: rise-in var(--duration-base) var(--ease-settle); }
     .ds-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); padding: var(--space-md); border: 1px solid var(--graphite); }
     .ds-demo.surface-paper { border-color: var(--concrete); }
     .ds-demo .spin-float { position: static; animation: none; }
@@ -214,8 +217,9 @@
       <div class="ds-steps">
         <div><i style="background: var(--concrete-30)"></i><code>--concrete-30</code><small>Strong borders: buttons, filters, search</small></div>
         <div><i style="background: var(--concrete-50)"></i><code>--concrete-50</code><small>Link underlines</small></div>
-        <div><i style="background: var(--concrete-70)"></i><code>--concrete-70</code><small>Muted text: drink counts, notes</small></div>
+        <div><i style="background: var(--concrete-70)"></i><code>--concrete-70</code><small>Muted text: notes, secondary lines</small></div>
         <div><i style="background: var(--carbon-75)"></i><code>--carbon-75</code><small>Muted text on Concrete</small></div>
+        <div><i style="background: var(--carbon-15)"></i><code>--carbon-15</code><small>Lines on Concrete</small></div>
         <div><i style="background: var(--carbon-soft)"></i><code>--carbon-soft</code><small>Info bar and filter bar</small></div>
       </div>
 
@@ -239,7 +243,7 @@
       <p class="ds-lead">Two fonts, each with one job. Headlines are heavy and condensed, like stamped lettering: <em>rugged</em>. Everything else is a plain, readable sans: <em>no unnecessary complications</em>.</p>
 
       <div class="ds-fonts">
-        <div class="ds-font"><p style="font: 800 5rem/1 var(--font-display); text-transform: uppercase">Aa</p><h3>Barlow Condensed, Extra Bold</h3><p>Headlines only. Always uppercase, always short. Never for sentences.</p></div>
+        <div class="ds-font"><p style="font: 800 5rem/1 var(--font-display); text-transform: uppercase">Aa</p><h3>Barlow Condensed, Extra Bold</h3><p>Headlines only. Always uppercase, always short. Never for sentences. Also the prize ticket's clock: its digits are fixed-width, so a ticking time doesn't shift.</p></div>
         <div class="ds-font"><p style="font: 600 5rem/1 var(--font-body)">Aa</p><h3>DM Sans, 400 to 700</h3><p>Everything else: text, buttons, prices, labels.</p></div>
       </div>
 
@@ -280,7 +284,15 @@
       <p class="ds-note">One corner size everywhere, 6px: firm, not sharp. Flat color, no gradients on interface parts. <em>Rugged, not brutalist.</em></p>
 
       <p class="ds-label">Motion</p>
-      <p class="ds-lead"><code>--duration-fast</code> (.18s) for hover colors, <code>--duration-slow</code> (.35s) for photo zoom. Things move because someone touched them, not to get attention. <em>Reserved.</em></p>
+      <p class="ds-lead">Mechanical, not playful: like a shutter coming down or a stamp on paper. Things move because someone touched them, not to get attention. <em>Reserved. Disciplined.</em></p>
+      <div class="ds-motion">
+        <div><button type="button" class="button button-primary">Press me</button><p class="ds-note"><code>--duration-press</code> (.08s)<br>Anything you tap dips 1px</p></div>
+        <div><button type="button" class="button button-outline">Hover me</button><p class="ds-note"><code>--duration-fast</code> (.15s)<br>Hover colors</p></div>
+        <div><button type="button" class="button button-outline" data-replay>Replay entrance</button><div class="ds-box ds-motion-sample"></div><p class="ds-note"><code>--duration-base</code> (.2s)<br>Entrances: hero photo, floating button, prize ticket</p></div>
+      </div>
+      <p class="ds-note"><code>--duration-slow</code> (.32s) is only for the menu list: after a filter or search it fades out over <code>--duration-fast</code>, changes while hidden, then fades back in over .32s with an even curve, so the swap reads as one soft dip.</p>
+      <p class="ds-note"><code>--ease-settle</code> starts fast and stops clean, with no bounce or overshoot. <code>--ease-spin</code> is the wheel's slow-down over 4.5s; the pointer flicks as each slice passes. Moves are a few pixels or a fade, never a fly-in, spin or zoom.</p>
+      <p class="ds-note">Never: text typing itself out, sections fading in on scroll, parallax, moving backgrounds, anything that loops (except the floating spin button, on purpose). When a phone asks for reduced motion, everything appears at once.</p>
     </section>
 
     <!-- 05 Components -->
@@ -308,7 +320,7 @@
       <p class="ds-note">One big headline per page; sections get a plain <code>--display-3</code> heading on the left, content on the right. No small label above it. <em>Reserved.</em></p>
 
       <p class="ds-label">Filters and search</p>
-      <p class="ds-note" style="margin-bottom: var(--space-2xs)">On the menu, the filters are their own bar pinned to the top of the screen; search sits in the intro above it.</p>
+      <p class="ds-note" style="margin-bottom: var(--space-2xs)">On the menu, filters and search share one bar pinned to the top of the screen. On phones, search sits above the filters and scrolls away, so only the filters stay pinned.</p>
       <div class="ds-demo">
         <nav class="menu-filters" aria-label="Example filters">
           <a href="#components" aria-current="true">All drinks</a>
@@ -340,8 +352,11 @@
         <section class="spin-ticket surface-paper" aria-label="Example ticket">
           <h2>30% off one drink</h2>
           <p>Show this screen at the counter.</p>
-          <p>Valid 2026-12-08 until 10:00 PM</p>
-          <p class="spin-clock">10:42:07</p>
+          <p>Valid today, Tue 8 Dec, until 10:00 PM</p>
+          <p class="spin-clock-label">Time now</p>
+          <p class="spin-clock">10:42:07 AM</p>
+          <a class="button button-primary spin-ticket-menu" href="#components">See the menu</a>
+          <p class="spin-follow">Follow us on <a href="#components">Telegram</a>, <a href="#components">Facebook</a> and <a href="#components">TikTok</a></p>
         </section>
       </div>
 
@@ -349,7 +364,10 @@
       <div class="ds-demo">
         <a class="spin-float" href="#components"><span aria-hidden="true"></span><strong><small>Spin the wheel</small> Up to 80% off</strong></a>
       </div>
-      <p class="ds-note">Shown still here. On the site it wiggles and spins, which is listed under "Not yet aligned".</p>
+      <p class="ds-note">Shown still here. On the site it slides up a second after load, then wiggles every few seconds while its icon turns. This is the one thing allowed to loop, a deliberate exception so the offer gets noticed.</p>
+
+      <p class="ds-label">Footer</p>
+      <p class="ds-note">Every page ends with the same footer (<code>src/partials/page-end.html</code>): the wordmark, then Find us, Hours and Contact in muted text, and one bottom line with the copyright and "Review us on Google". Four columns on desktop, wordmark above three columns on tablets, one stack on phones. Links are underlined text, no icons. <em>No unnecessary complications.</em></p>
 
     </section>
 
@@ -385,7 +403,7 @@
       <p class="ds-label">Words in practice</p>
       <div class="ds-compare">
         <div><p>Instead of</p><p class="ds-struck">Iced lattes, bright fruit teas and blended favorites at your neighborhood coffee stop.</p></div>
-        <div><p>Write</p><p>40 coffees, teas, smoothies, frappes and sodas. Nothing over $2.</p></div>
+        <div><p>Write</p><p>Coffee, tea, smoothies, frappes and sodas. Nothing over $2.</p></div>
       </div>
 
       <p class="ds-label">Logo</p>
@@ -401,7 +419,6 @@
       <h2 class="display-2" id="gaps-heading">Not yet aligned</h2>
       <p class="ds-lead">Parts of the live site that don't follow this system yet. Fix them, or change the system on purpose.</p>
       <ul class="ds-gaps">
-        <li>The floating spin button wiggles and its icon spins constantly.<span>Reserved</span></li>
         <li>The button says "Up to 80% off", but 80% comes up 0.3% of the time and the average is about 17%.<span>Honest pricing</span></li>
         <li>The site's wordmark doesn't match the lettering on the cups.<span>Consistency over trends</span></li>
       </ul>
@@ -409,6 +426,13 @@
   </main>
 
   <script>
+    document.querySelector('[data-replay]').addEventListener('click', () => {
+      const sample = document.querySelector('.ds-motion-sample');
+      sample.style.animation = 'none';
+      sample.offsetWidth;
+      sample.style.animation = '';
+    });
+
     // Read each token's live value from styles.css, so this page cannot drift.
     const root = getComputedStyle(document.documentElement);
     const probe = document.createElement('i');

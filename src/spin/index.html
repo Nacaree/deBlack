@@ -16,7 +16,8 @@
   <link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
-  <script src="/spin.js" defer></script>
+  <script type="importmap">{ "imports": { "esm-env": "/shims/esm-env.js" } }</script>
+  <script type="module" src="/spin.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,6 @@
 
   <main id="main" class="spin-page">
     <div class="shell spin-inner">
-      <p class="eyebrow">One spin a day</p>
       <h1>Spin for a discount.</h1>
 
       <div class="wheel">
@@ -48,11 +48,20 @@
         <h2 id="ticket-prize"></h2>
         <p>Show this screen at the counter.</p>
         <p class="spin-validity"></p>
-        <p class="spin-clock" aria-hidden="true"></p>
+        <p class="spin-clock-label" aria-hidden="true">Time now</p>
+        <p class="spin-clock" aria-hidden="true"><number-flow-group><number-flow data-part="hours"></number-flow>:<number-flow data-part="minutes"></number-flow>:<number-flow data-part="seconds"></number-flow> <span data-part="period"></span></number-flow-group></p>
+        <a class="button button-primary spin-ticket-menu" href="/menu/">See the menu</a>
+        <!-- Placeholders: replace each href="#" with the café's real page, as in the footer. -->
+        <div class="spin-follow">
+          <p>Follow us</p>
+          <ul>
+            <li><a class="chip" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3 2 11l6 2.2L18 6l-8 8.2V20l3.3-3.6L18 20z"/></svg>Telegram</a></li>
+            <li><a class="chip" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H17l.5-4h-4V9c0-.6.4-1 .5-1z"/></svg>Facebook</a></li>
+            <li><a class="chip" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3h-3.6v12.3a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .9.1V8.9a6.4 6.4 0 1 0 5.5 6.4V9.1a7.9 7.9 0 0 0 4.5 1.4V6.9A4.5 4.5 0 0 1 16.5 3z"/></svg>TikTok</a></li>
+          </ul>
+        </div>
       </section>
 
-      <p class="spin-terms">Good for one drink, today only, until 10:00 PM. One spin per phone per day.</p>
-      <a class="text-link" href="/menu/">See the menu</a>
     </div>
   </main>
 

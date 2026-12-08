@@ -1,9 +1,12 @@
-const CACHE = 'deblack-street208-v19';
+const CACHE = 'deblack-street208-v47';
 const OFFLINE_FILES = [
   '/', '/menu/', '/spin/', '/styles.css', '/app.js', '/spin.js',
   '/favicon.svg', '/icon-192.png',
   '/fonts/barlow-condensed-800.woff2', '/fonts/dm-sans.woff2',
-  '/img/strata-1.webp'
+  '/img/strata-1.webp',
+  '/shims/esm-env.js', '/vendor/number-flow/group.mjs', '/vendor/number-flow/index.mjs',
+  '/vendor/number-flow/lite.mjs', '/vendor/number-flow/csp.mjs', '/vendor/number-flow/plugins.mjs',
+  '/vendor/number-flow/ssr-DvIINv8w.mjs'
 ];
 
 self.addEventListener('install', event => {
@@ -33,8 +36,12 @@ self.addEventListener('fetch', event => {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' }
       });
     }));
+  } else if (OFFLINE_FILES.includes(url.pathname) && /\.(woff2|webp|png|svg)$/.test(url.pathname)) {
+    // Fonts and images rarely change: use the saved copy, so pages don't wait on them.
+    // Changing one means bumping CACHE, which saves a fresh copy.
+    event.respondWith(caches.open(CACHE).then(async cache => await cache.match(event.request) || fetch(event.request)));
   } else if (OFFLINE_FILES.includes(url.pathname)) {
-    // Fresh copy when online, so edits show up at once; saved copy when offline.
+    // Pages, CSS and scripts: fresh copy when online, so edits show up at once; saved copy when offline.
     event.respondWith(caches.open(CACHE).then(async cache => {
       try {
         const response = await fetch(event.request);

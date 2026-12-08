@@ -1,6 +1,7 @@
-import { cp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { partialsDirectory, renderPage } from './render-page.mjs';
+import { licenseFile, packageDirectory, vendorFiles, vendorPackages } from './vendor.mjs';
 
 const source = new URL('../src/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -25,3 +26,22 @@ await rm(output, { recursive: true, force: true });
 const styleguideDirectory = fileURLToPath(new URL('styleguide', source));
 await cp(source, output, { recursive: true, filter: path => path !== partialsDirectory && path !== styleguideDirectory });
 await Promise.all(pages.map(({ file, html }) => writeFile(file, html)));
+
+// Browser libraries from node_modules, with their licenses.
+for (const item of vendorPackages) {
+  const folder = new URL(`vendor/${item.name}/`, output);
+  await mkdir(folder, { recursive: true });
+  for (const name of await vendorFiles(item)) await copyFile(packageDirectory(item) + name, new URL(name, folder));
+  await copyFile(licenseFile(item), new URL('LICENSE.md', folder));
+}
+
+// Every file the service worker saves for offline use must exist, or it fails to install.
+// This catches a library update that renamed one of its files.
+const worker = await readFile(new URL('sw.js', output), 'utf8');
+const offlineFiles = [...worker.match(/OFFLINE_FILES = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+const missing = [];
+for (const path of offlineFiles) {
+  const file = new URL(`.${path}${path.endsWith('/') ? 'index.html' : ''}`, output);
+  await readFile(file).catch(() => missing.push(path));
+}
+if (missing.length) throw new Error(`OFFLINE_FILES in src/sw.js lists files the build doesn't have: ${missing.join(', ')}`);

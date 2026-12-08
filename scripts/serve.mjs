@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { partialsDirectory, renderPage } from './render-page.mjs';
+import { resolveVendor } from './vendor.mjs';
 
 const sourceRoot = fileURLToPath(new URL('../src', import.meta.url));
 const root = resolve(process.argv[2] || sourceRoot);
@@ -12,6 +13,7 @@ const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
@@ -21,8 +23,10 @@ const types = {
 async function handle(request, response) {
   try {
     const { pathname, search } = new URL(request.url, 'http://localhost');
-    const file = resolve(root, `.${decodeURIComponent(pathname)}`);
-    if (file !== root && !file.startsWith(root + sep)) throw new Error('Unknown path');
+    // /vendor/ files come from node_modules when serving src/ (the build copies them into dist/).
+    const vendorFile = root === sourceRoot ? resolveVendor(decodeURIComponent(pathname)) : null;
+    const file = vendorFile ?? resolve(root, `.${decodeURIComponent(pathname)}`);
+    if (!vendorFile && file !== root && !file.startsWith(root + sep)) throw new Error('Unknown path');
     if (file === partialsDirectory || file.startsWith(partialsDirectory + sep)) throw new Error('Unknown path');
 
     const isDirectory = (await stat(file)).isDirectory();

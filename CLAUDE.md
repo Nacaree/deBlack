@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Static, framework-free website for DE BLACK Coffee (Street 208, Phnom Penh): a homepage, a searchable/filterable drinks menu, and offline menu access via a service worker. Requires Node.js 24; there are no npm dependencies.
+Static, framework-free website for DE BLACK Coffee (Street 208, Phnom Penh): a homepage, a searchable/filterable drinks menu, and offline menu access via a service worker. Requires Node.js 24. Run `npm install` before `npm run dev` or `npm run build`.
 
 ## Commands
 
@@ -23,10 +23,11 @@ SITE_URL=https://example.com npm run build   # absolute og:image URL for social 
 - **Build** (`scripts/build.mjs`) copies `src/` to `dist/`, writes the rendered pages, and rewrites `og:image` to an absolute URL when `SITE_URL` is set (it matches the literal `property="og:image" content="/img/og-street-208.webp"`).
 - **`src/app.js`** is shared by both pages: menu filtering/search (driven by `.menu-section`/`.menu-drink` markup, `data-category` links tied to URL hash, `.menu-search`, `#menu-empty`, `#menu-status`, `data-reset-menu`) and service worker registration. Menu content and prices live as HTML in `src/menu/index.html`.
 - **`src/sw.js`** precaches an explicit `OFFLINE_FILES` list under a versioned `CACHE` name. When adding/renaming/changing any cached asset, update that list and bump the cache version (e.g. `deblack-street208-v1` → `v2`); old `deblack-*` caches are deleted on activate.
-- **`/spin/`** is a once-a-day discount wheel (`src/spin.js`): slice order and weighted `ODDS` are constants at the top, the date and 10:00 PM cutoff use Phnom Penh time, and the one-spin limit is only `localStorage` (bypassable; there is no server). Terms are also written in `src/spin/index.html`.
+- **`/spin/`** is a once-a-day discount wheel (`src/spin.js`): slice order and weighted `ODDS` are constants at the top, the date and 10:00 PM cutoff use Phnom Penh time, and the one-spin limit is only `localStorage` (bypassable; there is no server). The ticket shows the validity, built from `CLOSING_TIME`; there is no separate terms text.
 - **Design system:** `src/styles.css` section 2 holds every token (palette, role colors like `--color-text`, type `--display-*`/`--text-*`, `--space-*`, `--radius`, shadow, motion). Components use role colors, never palette colors or raw hex; `.surface-paper` swaps the roles for light sections (including the filled button). `/styleguide/` (`src/styleguide/index.html`) shows the tokens live and is dev-only: `scripts/build.mjs` leaves it out of `dist/`. When adding a token or component, add it to the style guide too.
+- **Browser libraries** come from npm. `scripts/vendor.mjs` lists them (now only `number-flow`, the prize ticket clock); pages load them from `/vendor/<name>/`, which the dev server serves from `node_modules` and the build copies into `dist/` with the license. `number-flow` imports `esm-env`, which `src/shims/esm-env.js` replaces through an import map in `src/spin/index.html`. The build fails if `OFFLINE_FILES` names a file it didn't produce (a library update can rename its hashed files).
 - `src/styles.css` styles all pages. Fonts are self-hosted in `src/fonts/` (OFL licenses alongside); map uses OpenStreetMap data.
 
 ## Deploy
 
-Build command `npm run build`, publish `dist/` at the domain root, with `SITE_URL` set to that origin.
+Build command `npm install && npm run build` (most hosts run `npm install` on their own), publish `dist/` at the domain root, with `SITE_URL` set to that origin.

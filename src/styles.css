@@ -37,6 +37,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-padding-top: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body { margin: 0; }
 img { display: block; max-width: 100%; }
 figure, p, h1, h2, h3, dl, dd { margin: 0; }

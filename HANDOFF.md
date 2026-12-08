@@ -1,13 +1,13 @@
 # Handoff (8 Dec 2026)
 
-Work in progress on branch `spin-wheel`, not merged into `main`. Read `CLAUDE.md` for commands and architecture.
+Merged into `main`. Work from `main`. Read `CLAUDE.md` for commands and architecture.
 
 ## Start on a new computer
 
 ```sh
 git clone https://github.com/Nacaree/deBlack.git
 cd deBlack
-git switch spin-wheel
+# already on main
 npm run dev          # Node 24, no dependencies; http://127.0.0.1:4173
 ```
 
@@ -23,7 +23,7 @@ Suggested direction (discussed, not built): Google Maps listing first, then a Te
 - Daily discount wheel at `/spin/`. Weighted odds (about 17% average), one spin per phone per day, one drink, same day.
 - Floating "Spin the wheel, up to 80% off" button on the homepage and menu, with a spinning icon and a wiggle.
 - Homepage's three-box facts strip replaced by one spaced line.
-- Offline cache is at `deblack-street208-v8`.
+- Offline cache is at `deblack-street208-v11`.
 
 ## Before going live
 

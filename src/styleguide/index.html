@@ -88,10 +88,7 @@
     .ds-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); padding: var(--space-md); border: 1px solid var(--graphite); }
     .ds-demo.surface-paper { border-color: var(--concrete); }
     .ds-demo .spin-float { position: static; animation: none; }
-    .ds-demo .drink-card { width: 16rem; }
-    .ds-demo .menu-list { width: min(100%, 36rem); grid-template-columns: 1fr; }
-    .ds-demo .map { width: min(100%, 30rem); }
-    .ds-demo .map-link img { height: 14rem; }
+    .ds-demo .menu-list { width: min(100%, 22rem); }
     .ds-note { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-body); }
 
     /* Content rules */
@@ -294,22 +291,24 @@
 
       <p class="ds-label">Buttons</p>
       <div class="ds-demo">
-        <a class="button button-primary" href="#components">Explore the menu</a>
+        <a class="button button-primary" href="#components">See the menu</a>
         <a class="button button-outline" href="#components">View the full menu</a>
         <a class="text-link" href="#components">Review us on Google</a>
       </div>
       <div class="ds-demo surface-paper" style="margin-top: var(--space-2xs)">
-        <a class="button button-primary" href="#components">Get directions</a>
+        <a class="button button-primary" href="#components">Open in Google Maps</a>
         <a class="text-link" href="#components">See the menu</a>
       </div>
       <p class="ds-note">The filled button is the one thing to do on that screen: white on Carbon, Carbon on Concrete. <em>Focused.</em></p>
 
-      <p class="ds-label">Label and headline</p>
+      <p class="ds-label">Section heading</p>
       <div class="ds-demo">
-        <div><p class="eyebrow">From the menu</p><p class="display-3" style="margin-top: var(--space-xs)">Find your usual.</p></div>
+        <p class="display-3">Most ordered</p>
       </div>
+      <p class="ds-note">One big headline per page; sections get a plain <code>--display-3</code> heading on the left, content on the right. No small label above it. <em>Reserved.</em></p>
 
       <p class="ds-label">Filters and search</p>
+      <p class="ds-note" style="margin-bottom: var(--space-2xs)">On the menu, the filters are their own bar pinned to the top of the screen; search sits in the intro above it.</p>
       <div class="ds-demo">
         <nav class="menu-filters" aria-label="Example filters">
           <a href="#components" aria-current="true">All drinks</a>
@@ -323,18 +322,18 @@
         </label>
       </div>
 
-      <p class="ds-label">Drink card and menu row</p>
+      <p class="ds-label">Price list</p>
       <div class="ds-demo" style="align-items: start">
-        <a class="drink-card" href="#components">
-          <div class="drink-photo drink-photo-latte"><img src="/img/g6.webp" alt="" width="675" height="900"></div>
-          <div class="drink-caption"><h3>Iced Latte</h3><span>$1.50</span></div>
-        </a>
-        <ul class="menu-list">
-          <li class="menu-drink"><img src="/img/item-icelatte.webp" alt="" width="64" height="64"><h3>Iced Latte</h3><span>$1.50</span></li>
+        <ul class="menu-list price-list">
+          <li class="menu-drink"><a href="#components"><h3>Iced Latte</h3><span>$1.50</span></a></li>
+          <li class="menu-drink"><a href="#components"><h3>Iced Lemon Tea</h3><span>$1.25</span></a></li>
+        </ul>
+        <ul class="menu-list price-list">
           <li class="menu-drink"><h3>Iced Cappuccino</h3><span>$1.50</span></li>
+          <li class="menu-drink"><h3>Hot Mocha</h3><span>$1.75</span></li>
         </ul>
       </div>
-      <p class="ds-note">The price always sits beside the name. <em>Honest pricing.</em></p>
+      <p class="ds-note">Left: rows that link to the menu (homepage). Right: plain rows (menu). The price always sits beside the name, and there are no thumbnails until every drink has a matching photo. <em>Honest pricing. Consistency over trends.</em></p>
 
       <p class="ds-label">Prize ticket</p>
       <div class="ds-demo">
@@ -352,13 +351,6 @@
       </div>
       <p class="ds-note">Shown still here. On the site it wiggles and spins, which is listed under "Not yet aligned".</p>
 
-      <p class="ds-label">Map</p>
-      <div class="ds-demo surface-paper">
-        <figure class="map">
-          <a class="map-link" href="#components"><img src="/img/street-208-map.webp" alt="" width="720" height="460"><span class="map-marker"><span>DE BLACK</span><i aria-hidden="true"></i></span></a>
-          <figcaption>© OpenStreetMap contributors</figcaption>
-        </figure>
-      </div>
     </section>
 
     <!-- 06 Photos and words -->
@@ -411,8 +403,6 @@
       <ul class="ds-gaps">
         <li>The floating spin button wiggles and its icon spins constantly.<span>Reserved</span></li>
         <li>The button says "Up to 80% off", but 80% comes up 0.3% of the time and the average is about 17%.<span>Honest pricing</span></li>
-        <li>The drink photos don't match each other: different backgrounds, light and angles.<span>Consistency over trends</span></li>
-        <li>Only some menu drinks have thumbnails.<span>Consistency over trends</span></li>
         <li>The site's wordmark doesn't match the lettering on the cups.<span>Consistency over trends</span></li>
       </ul>
     </section>

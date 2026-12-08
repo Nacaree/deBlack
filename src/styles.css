@@ -201,8 +201,8 @@ button { cursor: pointer; }
 
 /* Display headings: big, condensed, uppercase. */
 .display-1, .display-2, .display-3, .display-4,
-.hero h1, .menu-intro h1, .section-heading h2, .visit-copy h2, .spin-inner h1,
-.menu-section h2, .menu-visit h2, .spin-ticket h2 {
+.hero h1, .menu-intro h1, .spin-inner h1,
+.menu-section h2, .home-heading, .spin-ticket h2 {
   font-family: var(--font-display);
   font-weight: 800;
   line-height: var(--leading-display);
@@ -211,8 +211,8 @@ button { cursor: pointer; }
 }
 
 .display-1, .hero h1, .menu-intro h1 { font-size: var(--display-1); }
-.display-2, .section-heading h2, .visit-copy h2, .spin-inner h1 { font-size: var(--display-2); }
-.display-3, .menu-section h2, .menu-visit h2 { font-size: var(--display-3); }
+.display-2, .spin-inner h1 { font-size: var(--display-2); }
+.display-3, .menu-section h2, .home-heading { font-size: var(--display-3); }
 .display-4, .spin-ticket h2 { font-size: var(--display-4); }
 .hero h1 em, .menu-intro h1 em { color: var(--color-accent); font-style: normal; }
 
@@ -311,24 +311,14 @@ button { cursor: pointer; }
 .menu-search input { width: 12rem; min-height: var(--control); padding: .4rem 0; border: 0; outline: 0; background: transparent; color: var(--color-text); }
 .menu-search input::placeholder { color: var(--color-text-muted); opacity: 1; }
 
-/* Drink card: photo, name and price, linking to the menu. */
-.drink-card { display: block; min-width: 0; }
-.drink-photo { aspect-ratio: 1.13; overflow: hidden; border-radius: var(--radius); background: var(--color-surface-raised); }
-.drink-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease); }
-.drink-card:hover img { transform: scale(1.045); }
-.drink-photo-latte img { object-position: 50% 65%; }
-.drink-photo-matcha img { object-position: 50% 64%; }
-.drink-photo-hot img { object-position: 50% 54%; }
-.drink-caption { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2xs); padding-block: var(--space-sm) var(--space-xs); border-bottom: 1px solid var(--color-line); }
-.drink-caption h3 { font-size: var(--text-xl); font-weight: 600; letter-spacing: -.025em; }
-.drink-caption span { font-size: var(--text-md); color: var(--color-accent); font-weight: 700; }
-
-/* Menu row: a drink in the full menu, with an optional thumbnail. */
-.menu-drink { display: flex; align-items: center; min-width: 0; gap: var(--space-xs); min-height: 4.25rem; padding: var(--space-2xs) .1rem; border-bottom: 1px solid var(--color-line); }
+/* Menu row: a drink and its price. In a link list, the whole row is the link. */
+.menu-drink { display: flex; align-items: center; min-width: 0; gap: var(--space-xs); min-height: 3.5rem; padding: var(--space-2xs) .1rem; border-bottom: 1px solid var(--color-line); }
 .menu-drink:target { background: var(--color-highlight); box-shadow: 0 0 0 .35rem var(--color-highlight); border-radius: var(--radius); }
 .menu-drink h3 { flex: 1; font-size: var(--text-lg); font-weight: 600; line-height: var(--leading-snug); }
 .menu-drink span { color: var(--color-accent); font-weight: 700; font-size: var(--text-md); white-space: nowrap; }
-.menu-drink img { width: 2.95rem; height: 2.95rem; flex-shrink: 0; object-fit: cover; object-position: center 57%; border-radius: var(--radius); }
+.menu-drink:has(> a) { padding: 0; }
+.menu-drink > a { display: flex; flex: 1; align-items: center; gap: var(--space-xs); align-self: stretch; padding: var(--space-2xs) .1rem; }
+.menu-drink > a:hover h3 { text-decoration: underline; text-decoration-color: var(--color-underline); text-underline-offset: .25rem; }
 
 /* Floating spin button */
 .spin-float { position: fixed; z-index: 4; right: var(--space-sm); bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: var(--space-2xs); min-height: var(--control-lg); padding: var(--space-2xs) 1.1rem var(--space-2xs) .6rem; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); font-size: var(--text-md); font-weight: 700; box-shadow: var(--shadow-float); }
@@ -351,18 +341,6 @@ button { cursor: pointer; }
 }
 /* Leave room so the footer link is never covered. */
 body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
-
-/* Map with a marker */
-.map { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--graphite); }
-.map-link { display: block; position: relative; }
-.map-link:focus-visible { outline-color: var(--white); outline-offset: -5px; }
-.map-link img { width: 100%; height: clamp(17rem, 36vw, 30rem); object-fit: cover; opacity: .84; transition: opacity var(--duration-fast) var(--ease); }
-.map-link:hover img { opacity: 1; }
-.map-marker { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.map-marker span { position: absolute; left: 50%; bottom: calc(100% + .6rem); transform: translateX(-50%); padding: .42rem var(--space-xs); white-space: nowrap; border-radius: var(--radius); color: var(--carbon); background: var(--white); font: 800 1.05rem/1 var(--font-display); letter-spacing: .1em; box-shadow: var(--shadow-float); }
-.map-marker i { display: block; width: 1.05rem; height: 1.05rem; border: 2px solid var(--carbon); border-radius: 50%; background: var(--white); box-shadow: 0 0 0 7px color-mix(in srgb, var(--white) 30%, transparent); }
-.map figcaption { position: absolute; inset: auto var(--space-2xs) .45rem auto; padding: .2rem .45rem; border-radius: var(--radius); background: var(--carbon); color: var(--white); font-size: var(--text-xs); }
-.map figcaption a:hover { text-decoration: underline; }
 
 /* Prize ticket (spin page). Sits on paper. */
 .spin-ticket { width: min(100%, 26rem); padding: var(--space-md); border-radius: var(--radius); line-height: var(--leading-body); }
@@ -459,29 +437,16 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 .hero-copy { width: fit-content; padding-block: 3.5rem var(--space-2xl); }
 .hero h1 { margin-top: var(--space-md); }
 .hero-description { max-width: 32ch; margin-top: var(--space-lg); color: var(--color-text-soft); font-size: var(--text-xl); line-height: var(--leading-loose); }
+.hero-facts { margin-top: var(--space-sm); color: var(--color-text-muted); font-size: var(--text-md); line-height: var(--leading-body); }
+.hero-break { display: none; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); margin-top: var(--space-lg); }
 
-.quick-facts { background: var(--color-surface); border-block: 1px solid var(--color-line); }
-.quick-facts p { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) clamp(var(--space-md), 6vw, 5rem); padding-block: var(--space-md); font-size: clamp(var(--text-sm), 3.3vw, var(--text-base)); font-weight: 500; line-height: var(--leading-body); }
-.quick-facts span { white-space: nowrap; }
-
-.drinks-section { padding-block: var(--space-section); }
-
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-md);
-  margin-bottom: var(--space-lg);
-}
-
-.section-heading h2, .visit-copy h2 { margin-top: var(--space-xs); }
-
-.drink-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(var(--space-sm), 2vw, var(--space-md)); }
-
-.visit-section { padding-block: var(--space-section); }
-.visit-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(var(--space-lg), 5vw, 5rem); }
-.visit-details { margin-block: var(--space-md); }
+/* Homepage sections share the menu's layout: heading on the left, content on the right. */
+.home-section { padding-block: var(--space-section); }
+.home-section-inner { display: grid; grid-template-columns: minmax(12rem, .47fr) minmax(0, 1fr); gap: var(--space-md) var(--space-xl); }
+.menu-list.price-list { grid-template-columns: 1fr; max-width: 36rem; }
+.home-more { margin-top: var(--space-sm); }
+.visit-details { margin-block: 0 var(--space-lg); }
 .visit-details div { display: grid; grid-template-columns: 4.7rem 1fr; gap: var(--space-sm); padding-block: var(--space-2xs); line-height: 1.45; }
 .visit-details dt { font-weight: 700; }
 .visit-details dd { color: var(--color-text-muted); }
@@ -492,23 +457,16 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 .footer-inner p { color: var(--color-text-muted); font-size: var(--text-md); }
 
 .menu-intro { background: var(--color-bg-deep); }
-.menu-intro-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); align-items: stretch; min-height: 23rem; }
-.menu-intro-copy { position: relative; z-index: 1; align-self: center; padding-block: var(--space-2xl); }
-.menu-intro h1 { margin-top: var(--space-md); }
-.menu-intro-description { margin-top: var(--space-md); font-size: var(--text-lg); line-height: var(--leading-loose); color: var(--color-text-muted); }
-.menu-intro-inner > img {
-  width: 100%;
-  height: 100%;
-  max-height: 27rem;
-  object-fit: cover;
-  object-position: 50% 72%;
-  filter: brightness(.82) saturate(.88);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 29%, #000 86%, transparent);
-}
+.menu-intro-inner { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-md) var(--space-xl); padding-block: var(--space-xl) var(--space-lg); }
+.menu-intro-description { margin-top: var(--space-sm); font-size: var(--text-lg); line-height: var(--leading-body); color: var(--color-text-muted); }
+.menu-search input { width: 14rem; }
 
-.menu-controls { border-block: 1px solid var(--color-line); background: var(--color-surface); }
-.menu-controls-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 5.25rem; padding-block: var(--space-sm); }
+/* The category bar stays pinned to the top while the menu scrolls. */
+.menu-controls { position: sticky; top: 0; z-index: 3; border-block: 1px solid var(--color-line); background: var(--color-surface); }
+.menu-controls .shell { padding-block: var(--space-xs); }
 .menu-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs); }
+/* Links to a drink land below the pinned bar, not under it. */
+html:has(.menu-controls) { scroll-padding-top: 6rem; }
 
 .menu-content { padding-block: var(--space-md) var(--space-2xl); }
 .menu-section { display: grid; grid-template-columns: minmax(12rem, .47fr) minmax(0, 1fr); gap: var(--space-sm) var(--space-xl); padding-block: 2.4rem; }
@@ -517,8 +475,8 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 .menu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-md); list-style: none; padding: 0; margin: 0; }
 .menu-empty { padding-block: var(--space-xl); }
 .menu-empty p { margin-block: var(--space-2xs) var(--space-sm); color: var(--color-text-muted); }
-.menu-visit-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); padding-block: 3.5rem; }
-.menu-visit p { margin-top: var(--space-xs); color: var(--color-text-muted); }
+.menu-visit-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-lg); }
+.menu-visit p { font-weight: 600; }
 
 .spin-page { padding-block: 2.5rem var(--space-2xl); overflow: clip; background: var(--color-bg-deep); }
 .spin-inner { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; }
@@ -532,7 +490,6 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
   .hero-art::after { background: linear-gradient(90deg, var(--color-bg-deep), color-mix(in srgb, var(--color-bg-deep) 90%, transparent) 13%, color-mix(in srgb, var(--color-bg-deep) 22%, transparent) 47%, transparent 68%); }
   .menu-section { grid-template-columns: minmax(9.5rem, .38fr) minmax(0, 1fr); column-gap: 1.3rem; }
   .menu-list { column-gap: var(--space-sm); }
-  .menu-search input { width: 9rem; }
 }
 
 @media (max-width: 700px) {
@@ -548,23 +505,11 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
   .hero-art { position: relative; margin: -.75rem calc(-1 * var(--gutter)) 0; display: block; height: clamp(17rem, 73vw, 28rem); inset: auto; }
   .hero-art img { object-position: center 80%; }
   .hero-art::after { background: linear-gradient(180deg, var(--color-bg-deep), transparent 24%); }
-  .section-heading { align-items: start; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-md); }
-  .section-heading .button { min-height: var(--control); }
-  .drink-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem var(--space-xs); }
-  .drink-photo { aspect-ratio: .98; }
-  .drink-caption { padding-top: .65rem; align-items: start; }
-  .drink-caption span { font-size: var(--text-sm); }
-  /* An odd last card takes the full row instead of sitting alone. */
-  .drink-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .drink-card:last-child:nth-child(odd) .drink-photo { aspect-ratio: 2; }
-  .visit-grid { grid-template-columns: 1fr; }
-  .map-link img { height: clamp(16rem, 60vw, 24rem); }
+  .hero-facts span { display: none; }
+  .hero-break { display: inline; }
+  .home-section-inner { grid-template-columns: 1fr; }
   .footer-inner { min-height: 7rem; }
-  .menu-intro-inner { min-height: 13rem; position: relative; grid-template-columns: 1fr; }
-  .menu-intro-inner > img { position: absolute; inset: 0 0 0 auto; width: 55%; opacity: .62; mask-image: linear-gradient(90deg, transparent, #000 57%, #000 91%, transparent); }
-  .menu-intro-copy { padding-block: var(--space-lg); }
-  .menu-intro-description { max-width: 27ch; }
-  .menu-controls-inner { align-items: stretch; flex-direction: column; gap: var(--space-xs); }
+  .menu-intro-inner { flex-direction: column; align-items: stretch; padding-block: var(--space-lg) var(--space-md); }
   .menu-search input { width: 100%; }
   /* One scrolling row of filters, so the drinks start higher on the screen. */
   .menu-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }

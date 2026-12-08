@@ -1,9 +1,9 @@
-const CACHE = 'deblack-street208-v11';
+const CACHE = 'deblack-street208-v18';
 const OFFLINE_FILES = [
-  '/', '/menu/', '/spin/', '/styles.css', '/app.js', '/spin.js', '/manifest.webmanifest',
-  '/favicon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png',
+  '/', '/menu/', '/spin/', '/styles.css', '/app.js', '/spin.js',
+  '/favicon.svg', '/icon-192.png',
   '/fonts/barlow-condensed-800.woff2', '/fonts/dm-sans.woff2',
-  '/img/hero-street-208.webp', '/img/hero-street-208-760.webp', '/img/street-208-map.webp',
+  '/img/street-208-map.webp',
   '/img/g5.webp', '/img/g6.webp', '/img/g7.webp', '/img/strata-1.webp',
   '/img/item-americano.webp', '/img/item-icelatte.webp', '/img/item-mocha.webp',
   '/img/menu-1.webp', '/img/menu-2.webp'
@@ -37,8 +37,15 @@ self.addEventListener('fetch', event => {
       });
     }));
   } else if (OFFLINE_FILES.includes(url.pathname)) {
+    // Fresh copy when online, so edits show up at once; saved copy when offline.
     event.respondWith(caches.open(CACHE).then(async cache => {
-      return await cache.match(event.request) || await fetch(event.request);
+      try {
+        const response = await fetch(event.request);
+        if (response.ok) cache.put(event.request, response.clone());
+        return response;
+      } catch {
+        return await cache.match(event.request) || Response.error();
+      }
     }));
   }
 });

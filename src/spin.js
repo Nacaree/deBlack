@@ -57,7 +57,7 @@ function point(angle, radius) {
 function drawWheel() {
   const slices = SLICES.map((value, index) => {
     const start = index * SLICE_ANGLE;
-    return `<g class="wheel-slice">
+    return `<g class="wheel-slice" data-value="${value}">
       <path d="M0 0 L${point(start, 96)} A96 96 0 0 1 ${point(start + SLICE_ANGLE, 96)} Z"/>
       <text y="-74" transform="rotate(${start + SLICE_ANGLE / 2})">${value}%</text>
     </g>`;

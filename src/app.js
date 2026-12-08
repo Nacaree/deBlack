@@ -81,61 +81,6 @@ if (menu) {
   }
 }
 
-const installPrompt = document.querySelector('.install-prompt');
-
-if (installPrompt) {
-  const storageKey = 'deblack.install.dismissed';
-  const quietPeriod = 30 * 24 * 60 * 60 * 1000;
-  let installEvent;
-  let timer;
-  let dismissed = false;
-
-  function isDismissed() {
-    try {
-      return dismissed || Date.now() - Number(localStorage.getItem(storageKey)) < quietPeriod;
-    } catch {
-      return dismissed;
-    }
-  }
-
-  function closeInstallPrompt() {
-    clearTimeout(timer);
-    installPrompt.hidden = true;
-  }
-
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault();
-    if (isDismissed() || matchMedia('(display-mode: standalone)').matches) return;
-    installEvent = event;
-    clearTimeout(timer);
-    timer = setTimeout(() => { installPrompt.hidden = false; }, 4500);
-  });
-
-  installPrompt.querySelector('[data-install]').addEventListener('click', async () => {
-    const event = installEvent;
-    installEvent = undefined;
-    closeInstallPrompt();
-    if (!event) return;
-    try {
-      await event.prompt();
-    } catch (error) {
-      console.warn('Could not open the installation prompt.', error);
-    }
-  });
-
-  installPrompt.querySelector('[data-dismiss]').addEventListener('click', () => {
-    dismissed = true;
-    try {
-      localStorage.setItem(storageKey, String(Date.now()));
-    } catch {
-      // The prompt can still be dismissed for this page view.
-    }
-    closeInstallPrompt();
-  });
-
-  window.addEventListener('appinstalled', closeInstallPrompt);
-}
-
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(error => {

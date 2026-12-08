@@ -16,7 +16,8 @@ Open [localhost:4173](http://127.0.0.1:4173).
 
 - `src/` holds the website. Edit `src/index.html` for the homepage, `src/menu/index.html` for drinks and prices, and `src/styles.css` for both pages.
 - `src/spin/index.html` and `src/spin.js` are the daily discount wheel at `/spin/`. Prizes and odds are at the top of `src/spin.js`.
-- `src/partials/page-end.html` holds the shared footer and install banner.
+- `src/partials/page-end.html` holds the shared footer.
+- `src/styleguide/index.html` is the design system: colors, type, spacing and components, at [localhost:4173/styleguide/](http://127.0.0.1:4173/styleguide/). It is not published.
 - `scripts/` holds the build and local preview tools.
 - `dist/` is the generated output. Each build recreates it from `src/`.
 

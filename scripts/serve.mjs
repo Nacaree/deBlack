@@ -15,11 +15,10 @@ const types = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
-  '.woff2': 'font/woff2',
-  '.webmanifest': 'application/manifest+json'
+  '.woff2': 'font/woff2'
 };
 
-createServer(async (request, response) => {
+async function handle(request, response) {
   try {
     const { pathname, search } = new URL(request.url, 'http://localhost');
     const file = resolve(root, `.${decodeURIComponent(pathname)}`);
@@ -28,25 +27,36 @@ createServer(async (request, response) => {
 
     const isDirectory = (await stat(file)).isDirectory();
     if (isDirectory && !pathname.endsWith('/')) {
-      response.writeHead(308, { Location: `${pathname}/${search}` }).end();
+      response.writeHead(308, { Location: `${pathname}/${search}`, 'Content-Length': 0 }).end();
       return;
     }
 
     const target = isDirectory ? resolve(file, 'index.html') : file;
     const extension = extname(target);
     const contentType = types[extension];
-    if (!(await stat(target)).isFile() || !contentType) throw new Error('Unknown file');
+    const details = await stat(target);
+    if (!details.isFile() || !contentType) throw new Error('Unknown file');
 
+    // Every response states its length. Some tunnels (Tunnelmole) answer
+    // 502 Bad Gateway when a response is sent in chunks instead.
     if (request.method !== 'HEAD' && root === sourceRoot && extension === '.html') {
       const html = await renderPage(target);
-      response.writeHead(200, { 'Content-Type': contentType }).end(html);
+      response.writeHead(200, { 'Content-Type': contentType, 'Content-Length': Buffer.byteLength(html) }).end(html);
       return;
     }
 
-    response.writeHead(200, { 'Content-Type': contentType });
+    response.writeHead(200, { 'Content-Type': contentType, 'Content-Length': details.size });
     if (request.method === 'HEAD') response.end();
     else createReadStream(target).pipe(response);
   } catch {
-    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Page not found');
+    const text = 'Page not found';
+    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': Buffer.byteLength(text) }).end(text);
   }
-}).listen(port, '127.0.0.1', () => console.log(`Local  http://127.0.0.1:${port}`));
+}
+
+// Answer on both loopback addresses: tools like tunnels connect to "localhost",
+// which can resolve to ::1. Neither address is reachable from other machines.
+createServer(handle).listen(port, '127.0.0.1', () => console.log(`Local  http://127.0.0.1:${port}`));
+createServer(handle).listen(port, '::1').on('error', () => {
+  // No IPv6 on this machine; 127.0.0.1 alone is enough.
+});

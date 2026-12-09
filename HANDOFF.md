@@ -54,7 +54,27 @@ Decided: the wheel page does **not** say "Bigger discounts are rarer". Don't add
 - Design problems raised, not yet fixed:
   - Drink photos don't match each other. Homepage photo (`strata-1.webp`, 825px wide) is soft on large screens; a higher-resolution original would fix it.
   - No shop atmosphere, rating or customer quotes.
-  - Site wordmark doesn't match the lettering on the cups.
+  - Site wordmark doesn't match the lettering on the cups. See "Logo font" below.
+
+## Logo font
+
+The best match for the cup lettering ("BLAƆK") is **Nasalization** by Typodermic Fonts, with the C flipped by hand. This is a strong guess, not yet checked side by side.
+
+Why it fits:
+- **A:** Nasalization's standard A has no crossbar, the same Λ shape as the cup. Very few fonts do this by default.
+- **B:** Squared with rounded corners and a smaller top bowl, like the cup.
+- **L and K:** Wide, flat and evenly weighted, with the same rounded-square feel.
+- **C:** Nasalization's C is a rounded square opening to the right. Mirrored, it becomes the cup's backwards C. No font draws that letter backwards, so the designer flipped it on purpose.
+
+Quick check: [dafont.com/nasalization.font?text=BLACK](https://www.dafont.com/nasalization.font?text=BLACK) types "BLACK" in the font.
+
+In the full logo, "D" and "E" are thinner and lighter than "BLACK", so they may be a different weight or a second font. "COFFEE" under the logo is a thin, round geometric sans with wide letter spacing (close to Montserrat Light).
+
+**Licence:** Nasalization is free, including for commercial use, under a desktop licence ([1001fonts](https://www.1001fonts.com/nasalization-free-font.html)). Using it as a web font may need a separate licence (not checked).
+
+**Plan (not built):** set "BLACK" in Nasalization, flip the C, and export it as an SVG for the site's wordmark, so no font file ships with the site. The current wordmark uses Barlow Condensed ExtraBold, which is narrow and heavy, the opposite of the logo's wide, light style. The colours already match.
+
+Sources: [1001fonts](https://www.1001fonts.com/nasalization-free-font.html), [dafont](https://www.dafont.com/nasalization.font?text=Lex), [TypeType similar fonts](https://typetype.org/fonts/nasalization-similar-fonts/).
 
 ## Not in git
 

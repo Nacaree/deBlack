@@ -35,12 +35,11 @@
     <div class="shell spin-inner">
       <h1>Spin for a discount.</h1>
 
-      <div class="wheel">
+      <button class="wheel" type="button" aria-label="Spin the wheel" disabled>
         <span class="wheel-pointer" aria-hidden="true"></span>
         <svg class="wheel-face" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
-      </div>
-
-      <button class="button button-primary spin-button" type="button" hidden>Spin the wheel</button>
+        <svg class="wheel-label" viewBox="-100 -100 200 200" aria-hidden="true"><text dominant-baseline="central">SPIN</text></svg>
+      </button>
       <p class="spin-message" role="status"></p>
       <noscript><p>Turn on JavaScript to spin the wheel.</p></noscript>
 

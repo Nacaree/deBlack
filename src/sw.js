@@ -1,6 +1,6 @@
-const CACHE = 'deblack-street208-v58';
+const CACHE = 'deblack-street208-v64';
 const OFFLINE_FILES = [
-  '/', '/menu/', '/spin/', '/styles.css', '/app.js', '/spin.js',
+  '/', '/menu/', '/spin/', '/styles.css', '/app.js', '/spin.js', '/menu-photos.css', '/menu-photos.js',
   '/favicon.svg', '/icon-192.png', '/img/logo/de-black-coffee.svg', '/img/logo/black-white.svg',
   '/fonts/nunito-sans-700.woff2', '/fonts/dm-sans.woff2',
   '/img/hero.webp',

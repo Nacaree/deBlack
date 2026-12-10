@@ -14,7 +14,9 @@
   <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="preload" href="/fonts/nunito-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/menu-photos.css">
   <script src="/app.js" defer></script>
+  <script src="/menu-photos.js" defer></script>
 </head>
 <body class="menu-page">
   <a class="skip-link" href="#main">Skip to menu</a>
@@ -24,6 +26,7 @@
     <section class="menu-intro" aria-labelledby="menu-heading">
       <div class="shell menu-intro-inner">
         <h1 id="menu-heading">The <em>menu.</em></h1>
+        <button type="button" class="chip menu-view-toggle" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>Photos</button>
       </div>
     </section>
 
@@ -163,7 +166,7 @@
             <h3>Mocha Frappe</h3><span>$2.00</span>
           </li>
           <li class="menu-drink" id="matcha-frappe">
-            <h3>Matcha Frappe</h3><span>$2.00</span>
+            <h3>Matcha Frappe</h3><span>$2.50</span>
           </li>
           <li class="menu-drink" id="vanilla-frappe">
             <h3>Vanilla Frappe</h3><span>$2.00</span>

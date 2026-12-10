@@ -1,0 +1,64 @@
+/* Trial: the menu's photo view (see menu-photos.js). Uses the tokens from styles.css. */
+
+/* The toggle sits on the right of the "The menu." headline. */
+.menu-intro-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-sm); }
+.menu-view-toggle { background: transparent; font-family: inherit; cursor: pointer; }
+.menu-view-toggle svg { fill: currentColor; }
+.menu-view-toggle[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+
+/* Each category's photos, under its heading in the left column, stacked in one frame. */
+.menu-section-photos { display: none; }
+.has-menu-photos .menu-section-photos { display: block; width: 100%; max-width: 20rem; margin-top: var(--space-md); }
+.menu-section-frame {
+  display: grid;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.menu-section-frame img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity calc(var(--duration-slow) * 2) var(--ease-settle);
+}
+.menu-section-frame img.is-shown { opacity: 1; }
+
+/* Dots: one short bar per photo; the shown one is filled. Each is a full-size tap target. */
+.menu-section-dots { display: flex; flex-wrap: wrap; gap: var(--space-3xs); margin-top: var(--space-2xs); }
+.menu-section-dots button {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.menu-section-dots button::before {
+  content: '';
+  width: 100%;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line-strong);
+  transition: background-color var(--duration-fast) var(--ease-settle);
+}
+.menu-section-dots button:hover::before { background: var(--color-text-muted); }
+.menu-section-dots button[aria-current]::before { background: var(--color-accent); }
+
+/* On wide screens, heading and photos stay in view while that category's drinks scroll past. */
+@media (min-width: 701px) {
+  .has-menu-photos .menu-section-heading { position: sticky; top: 7rem; align-self: start; }
+}
+/* One column on phones: a smaller square photo between the heading and the drinks.
+   The cups sit in the middle of each photo, so a square crop keeps the whole cup. */
+@media (max-width: 700px) {
+  .has-menu-photos .menu-section-photos { max-width: 14rem; margin-top: var(--space-sm); }
+  .menu-section-frame { aspect-ratio: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-section-frame img { transition: none; }
+}

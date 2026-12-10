@@ -7,7 +7,7 @@ const SLICES = [10, 40, 15, 10, 60, 10, 30, 15, 80, 10, 50, 15, 10, 30, 70, 10];
 const ODDS = { 10: 50, 15: 30, 30: 12, 40: 4, 50: 2, 60: 1, 70: 0.7, 80: 0.3 };
 
 const STORAGE_KEY = 'deblack.spin';
-const CLOSING_TIME = '22:00';
+const CLOSING_TIME = '20:00';
 const SPIN_MS = 4500;
 const SLICE_ANGLE = 360 / SLICES.length;
 

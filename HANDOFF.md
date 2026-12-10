@@ -23,7 +23,8 @@ Suggested direction (discussed, not built): Google Maps listing first, then a Te
 - Daily discount wheel at `/spin/`. Weighted odds (about 17% average), one spin per phone per day, one drink, same day.
 - Floating "Spin the wheel, up to 80% off" button on the homepage and menu, which slides up after the page loads, then wiggles and its icon turns on a loop. The loop is a deliberate exception to the "nothing loops" motion rule (owner's call).
 - Homepage's three-box facts strip replaced by one spaced line.
-- Offline cache is at `deblack-street208-v58`.
+- Offline cache is at `deblack-street208-v64`.
+- Menu photo view (trial): a "Photos" button on the menu shows each category's photos under its heading, fading between them (`src/menu-photos.js`, `src/menu-photos.css`, photos in `src/img/drinks/` from `brand/photos/`). Text-only stays the default. Soda has no photo yet.
 - Palette is Carbon #111111, Graphite #292929, Concrete #E5E3DE, White #FFFFFF; other shades are mixes of these. The old peach accent is gone.
 - Design system: tokens at the top of `src/styles.css`, light sections use `.surface-paper`, style guide at `/styleguide/` (dev only). Website only; no Khmer yet. The guide holds the brand values, personality and voice rules; photo rules are a draft.
 - Homepage and menu redesigned: homepage has one headline, hours and address in the top section, a "Most ordered" price list (Iced Latte, Iced Americano, Iced Lemon Tea) and a Visit section with an "Open in Google Maps" button (map removed). Menu has a short intro with search, a category bar pinned to the top, no thumbnails, and a one-line visit strip. Unused photos stay in `src/img/` but are out of the offline cache.
@@ -45,7 +46,7 @@ Monday to Saturday 7:00 AM – 6:30 PM, Sunday 10:00 AM – 6:30 PM (confirmed b
 
 ## Before going live
 
-- [ ] **Restore closing time.** The wheel is open until 10 PM for testing, but the café closes at 6:30 PM. Change `CLOSING_TIME` in `src/spin.js` (the ticket's "until" time follows it) and the cutoff in `CLAUDE.md`.
+- [ ] **Closing time.** The wheel closes at 8:00 PM (`CLOSING_TIME` in `src/spin.js`; the ticket's "until" time follows it), set by the user on 10 Dec 2026. The café closes at 6:30 PM, so a ticket won after 6:30 can't be used that day. Confirm 8 PM is intended before launch.
 - [ ] **Owner approves the prizes and odds** (`ODDS` in `src/spin.js`). 80% comes up 0.3% of the time. The one-spin limit is bypassable with a private window.
 - [ ] **Check hosting settings.** Build with `npm run build` and publish `dist/`, not the repo root. Set `SITE_URL`.
 

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#111111">
   <title>Design system | DE BLACK Coffee</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/nunito-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <style>
     /* Layout for this page only. Everything it shows comes from /styles.css. */
@@ -29,13 +29,13 @@
 
     /* Values */
     .ds-values { margin: 0; padding: 0; list-style: none; counter-reset: value; }
-    .ds-values li { display: grid; grid-template-columns: 3rem 1fr; align-items: baseline; padding-block: var(--space-sm); border-bottom: 1px solid var(--graphite); counter-increment: value; font: 800 var(--display-3)/.95 var(--font-display); text-transform: uppercase; }
+    .ds-values li { display: grid; grid-template-columns: 3rem 1fr; align-items: baseline; padding-block: var(--space-sm); border-bottom: 1px solid var(--graphite); counter-increment: value; font: 700 var(--display-3)/.95 var(--font-display); text-transform: uppercase; }
     .ds-values li::before { content: counter(value, decimal-leading-zero); font: 700 var(--text-sm) var(--font-body); color: var(--color-text-muted); }
 
     /* Personality */
     .ds-traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1px; background: var(--graphite); border: 1px solid var(--graphite); }
     .ds-trait { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-md); background: var(--carbon); line-height: var(--leading-body); }
-    .ds-trait h3 { font: 800 var(--display-4)/1 var(--font-display); text-transform: uppercase; }
+    .ds-trait h3 { font: 700 var(--display-4)/1 var(--font-display); text-transform: uppercase; }
     .ds-trait p { color: var(--color-text-muted); }
     .ds-trait .ds-rule { margin-top: auto; padding-top: var(--space-xs); border-top: 1px solid var(--graphite); color: var(--color-text); font-weight: 600; }
     .ds-trait .ds-rule::before { content: "On the site: "; color: var(--color-text-muted); font-weight: 400; }
@@ -44,7 +44,7 @@
     .ds-colors { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--graphite); }
     .ds-color { display: flex; flex-direction: column; justify-content: space-between; min-height: 22rem; padding: var(--space-md); line-height: var(--leading-body); }
     .ds-color + .ds-color { border-left: 1px solid var(--graphite); }
-    .ds-color h3 { font: 800 var(--display-3)/.9 var(--font-display); text-transform: uppercase; }
+    .ds-color h3 { font: 700 var(--display-3)/.9 var(--font-display); text-transform: uppercase; }
     .ds-color dl { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); }
     .ds-color dt { font-weight: 700; }
     .ds-color dd { opacity: .75; }
@@ -64,7 +64,7 @@
 
     .ds-pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xs); }
     .ds-pair { padding: var(--space-md); border: 1px solid var(--graphite); }
-    .ds-pair b { display: block; font: 800 1.75rem/1 var(--font-display); text-transform: uppercase; }
+    .ds-pair b { display: block; font: 700 1.75rem/1 var(--font-display); text-transform: uppercase; }
     .ds-pair p { margin-top: var(--space-2xs); font-size: var(--text-sm); }
     .ds-pair small { display: block; margin-top: var(--space-xs); font-size: var(--text-xs); font-weight: 700; opacity: .8; }
 
@@ -97,7 +97,7 @@
     /* Content rules */
     .ds-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--space-sm); }
     .ds-rules > div { padding: var(--space-md); border: 1px solid var(--graphite); }
-    .ds-rules h3 { margin-bottom: var(--space-sm); font: 800 var(--display-4)/1 var(--font-display); text-transform: uppercase; }
+    .ds-rules h3 { margin-bottom: var(--space-sm); font: 700 var(--display-4)/1 var(--font-display); text-transform: uppercase; }
     .ds-rules ul { margin: 0; padding-left: 1.1rem; line-height: var(--leading-body); }
     .ds-rules li + li { margin-top: var(--space-2xs); }
     .ds-why { color: var(--color-text-muted); }
@@ -133,7 +133,7 @@
 <body>
   <header class="ds-header">
     <div class="shell">
-      <a class="wordmark" href="/" aria-label="DE BLACK Coffee home">DE BLA<span class="reverse-c">C</span>K<span class="wordmark-detail">COFFEE</span></a>
+      <a class="wordmark wordmark-full" href="/" aria-label="DE BLACK Coffee home"><img src="/img/logo/de-black-coffee.svg" alt="" width="2090" height="457"></a>
       <nav aria-label="Design system sections">
         <a href="#brand">Brand</a>
         <a href="#color">Color</a>
@@ -158,6 +158,9 @@
       <p class="eyebrow">01</p>
       <h2 class="display-2" id="brand-heading">Brand</h2>
       <p class="ds-lead">The values say what DE BLACK stands for. The personality says how it comes across. Every rule on this page should trace back to one of them.</p>
+
+      <p class="ds-label">Logo</p>
+      <p class="ds-note">The real logo files, never retyped in a font. Header on every page: the main logo, "DE BLAƆK" over "COFFEE" with a grey Ɔ (<code>img/logo/de-black-coffee.svg</code>). Footer: "BLAƆK" in white (<code>img/logo/black-white.svg</code>). Browser tab and home-screen icon: the grey Ɔ alone, on Carbon. Size the header logo with <code>--full-logo-height</code>, the footer logo with <code>--logo-height</code>. Source files are in <code>brand/logo/</code>.</p>
 
       <p class="ds-label">Values</p>
       <ol class="ds-values">
@@ -240,11 +243,11 @@
     <section class="ds-part" id="type" aria-labelledby="type-heading">
       <p class="eyebrow">03</p>
       <h2 class="display-2" id="type-heading">Type</h2>
-      <p class="ds-lead">Two fonts, each with one job. Headlines are heavy and condensed, like stamped lettering: <em>rugged</em>. Everything else is a plain, readable sans: <em>no unnecessary complications</em>.</p>
+      <p class="ds-lead">Two fonts, each with one job. Headlines are a clean geometric sans, a free stand-in for the logo's Avenir Next: <em>rugged</em>. Everything else is a plain, readable sans: <em>no unnecessary complications</em>.</p>
 
       <div class="ds-fonts">
-        <div class="ds-font"><p style="font: 800 5rem/1 var(--font-display); text-transform: uppercase">Aa</p><h3>Barlow Condensed, Extra Bold</h3><p>Headlines only. Always uppercase, always short. Never for sentences. Also the prize ticket's clock: its digits are fixed-width, so a ticking time doesn't shift.</p></div>
-        <div class="ds-font"><p style="font: 600 5rem/1 var(--font-body)">Aa</p><h3>DM Sans, 400 to 700</h3><p>Everything else: text, buttons, prices, labels.</p></div>
+        <div class="ds-font"><p style="font: 700 5rem/1 var(--font-display); text-transform: uppercase">Aa</p><h3>Nunito Sans, Bold</h3><p>Headlines only. Always uppercase, always short. Never for sentences. Also the prize ticket's clock: its digits are fixed-width, so a ticking time doesn't shift.</p></div>
+        <div class="ds-font"><p style="font: 700 5rem/1 var(--font-body)">Aa</p><h3>DM Sans, 400 to 700</h3><p>Everything else: text, buttons, prices, labels.</p></div>
       </div>
 
       <p class="ds-label">Headlines</p>
@@ -356,7 +359,7 @@
           <p class="spin-clock-label">Time now</p>
           <p class="spin-clock">10:42:07 AM</p>
           <a class="button button-primary spin-ticket-menu" href="#components">See the menu</a>
-          <p class="spin-follow">Follow us on <a href="#components">Telegram</a>, <a href="#components">Facebook</a> and <a href="#components">TikTok</a></p>
+          <p class="spin-follow">Follow us on <a href="#components">Telegram</a> and <a href="#components">TikTok</a></p>
         </section>
       </div>
 
@@ -408,9 +411,9 @@
 
       <p class="ds-label">Logo</p>
       <div class="ds-demo">
-        <a class="wordmark" href="/" aria-label="DE BLACK Coffee home">DE BLA<span class="reverse-c">C</span>K<span class="wordmark-detail">COFFEE</span></a>
+        <a class="wordmark" href="/" aria-label="DE BLACK Coffee home"><img src="/img/logo/black-white.svg" alt="" width="1533" height="202"></a>
       </div>
-      <p class="ds-note">Set in Barlow Condensed with a reversed C. The cups use thin, wide-spaced lettering, so the two don't match yet. Ask the owner for the logo file before changing either.</p>
+      <p class="ds-note">The footer uses "BLAƆK" alone, in white, so it stays quieter than the header. See Brand, Logo.</p>
     </section>
 
     <!-- 07 Gaps -->
@@ -420,7 +423,6 @@
       <p class="ds-lead">Parts of the live site that don't follow this system yet. Fix them, or change the system on purpose.</p>
       <ul class="ds-gaps">
         <li>The button says "Up to 80% off", but 80% comes up 0.3% of the time and the average is about 17%.<span>Honest pricing</span></li>
-        <li>The site's wordmark doesn't match the lettering on the cups.<span>Consistency over trends</span></li>
       </ul>
     </section>
   </main>

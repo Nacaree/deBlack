@@ -12,7 +12,6 @@ const SPIN_MS = 4500;
 const SLICE_ANGLE = 360 / SLICES.length;
 
 const wheel = document.querySelector('.wheel-face');
-const button = document.querySelector('.spin-button');
 const message = document.querySelector('.spin-message');
 const ticket = document.querySelector('.spin-ticket');
 const pointer = document.querySelector('.wheel-pointer');
@@ -153,7 +152,10 @@ function render() {
   wheel.querySelectorAll('.wheel-slice').forEach((slice, index) => {
     slice.classList.toggle('is-winner', !closed && today?.slice === index);
   });
-  button.hidden = closed || Boolean(today);
+  // The wheel is the spin button; it says so ("SPIN" on the hub, a nudge now and then) while a spin is free.
+  const ready = !closed && !today;
+  wheelBox.disabled = !ready;
+  wheelBox.classList.toggle('is-ready', ready);
   ticket.hidden = closed || !today;
 
   // The ticket already says it's today's spin, so a message is only needed when closed.
@@ -168,7 +170,7 @@ function render() {
   }
 }
 
-button.addEventListener('click', () => {
+wheelBox.addEventListener('click', () => {
   const { date, time } = now();
   if (time >= CLOSING_TIME || loadSpin()?.date === date) return render();
 
@@ -176,7 +178,8 @@ button.addEventListener('click', () => {
   const slice = pickSlice();
   saveSpin({ date, slice });
   spinning = true;
-  button.disabled = true;
+  wheelBox.disabled = true;
+  wheelBox.classList.remove('is-ready');
 
   const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (animate) wheel.style.transition = `transform ${SPIN_MS}ms var(--ease-spin)`;

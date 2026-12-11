@@ -471,47 +471,98 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 /* Pressed: a soft block behind the link and the same 1px dip as buttons. */
 .main-nav a:active { background: var(--color-surface); translate: 0 1px; transition-duration: var(--duration-press); }
 
+/* Hero: the headline big across the top, the cup standing in front of it, facts in the corners.
+   A soft Graphite light behind the cup lifts it off the page; nothing moves. */
 .hero {
+  --hero-title: clamp(3.2rem, 6.4vw, 6.5rem);
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--color-bg-deep);
+  background: radial-gradient(ellipse 34rem 30rem at 50% 78%, var(--color-surface-raised), var(--color-bg-deep) 72%);
 }
 
+/* Room above the headline and between it and the cup grows with the screen's height,
+   so the hero is never cramped, but headline and cup stay together. */
 .hero-inner {
-  min-height: clamp(34rem, 44vw, 43rem);
   display: grid;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem) minmax(0, 1fr);
+  column-gap: var(--space-lg);
+  padding-top: clamp(var(--space-lg), 11vh, 7rem);
 }
 
-.hero-art {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 max(25%, calc(50% - 26rem));
+.hero h1 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  font-size: var(--hero-title);
+  line-height: .9;
+  text-align: center;
 }
 
-.hero-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 50%;
+/* The cup stands under the headline, never over it. The hero's bottom edge cuts it just under the
+   BLAƆK print, so the phone number printed lower on the cup doesn't show. The photo is only 494px wide,
+   so the cup is kept small enough to stay sharp on 2x screens. */
+.hero-cups {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  margin-top: clamp(var(--space-md), 6vh, 4rem);
+  margin-bottom: -31%; /* the hot cup is 1.37 times as tall as wide: this hides its lowest 22% */
 }
+.hero-cup { display: block; height: auto; }
+.hero-cup-hot { width: 100%; filter: drop-shadow(0 2.5rem 2.5rem rgb(0 0 0 / .55)); }
+
+/* Hero motion: an exception to "never a fly-in, never parallax", the owner's call (11 Dec 2026).
+   1. Once, on arrival: the headline settles in, then the cup is set down: it rises from behind
+      the counter edge (the hero's bottom edge cuts it) and stops clean, no bounce.
+   2. While the page scrolls: the cup sinks back behind the counter, slower than the page moves,
+      so headline and cup separate into layers. It only moves when the visitor scrolls, and
+      browsers without scroll-driven animations just skip it.
+   The entrance moves `translate` and the scroll moves `transform`, so the two add up. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-art img { animation: fade-in var(--duration-base) var(--ease-settle); }
+  .hero h1 { animation: hero-settle var(--duration-slow) var(--ease-settle) both; }
+  .hero-cup-hot { animation: cup-set .55s var(--ease-settle) .15s both; }
+  @supports (animation-timeline: scroll()) {
+    .hero-cup-hot {
+      animation: cup-set .55s var(--ease-settle) .15s both, cup-sink linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 70vh;
+    }
+  }
 }
+@keyframes hero-settle { from { opacity: 0; translate: 0 .2em; } }
+@keyframes cup-set { from { translate: 0 45%; } }
+@keyframes cup-sink { to { transform: translateY(22%); } }
 
-.hero-art::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(90deg, var(--color-bg-deep) 0%, color-mix(in srgb, var(--color-bg-deep) 91%, transparent) 11%, color-mix(in srgb, var(--color-bg-deep) 32%, transparent) 34%, transparent 59%);
+.hero-facts {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  display: flex;
+  gap: var(--space-md);
+  margin: 0;
+  padding-bottom: var(--space-xl);
 }
+.hero-facts div + div { padding-left: var(--space-md); border-left: 1px solid var(--color-line-strong); }
+.hero-facts dt { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; }
+.hero-facts dd { margin: var(--space-3xs) 0 0; font-size: var(--text-md); font-weight: 600; line-height: var(--leading-snug); }
+.hero-facts dd span { display: block; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 400; }
 
-.hero-copy { width: fit-content; padding-block: 3.5rem var(--space-2xl); }
-.hero h1 { margin-top: var(--space-md); }
-.hero-description { max-width: 32ch; margin-top: var(--space-lg); color: var(--color-text-soft); font-size: var(--text-xl); line-height: var(--leading-loose); }
-.hero-facts { margin-top: var(--space-sm); color: var(--color-text-muted); font-size: var(--text-md); line-height: var(--leading-body); }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); margin-top: var(--space-lg); }
+.hero-side {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
+  padding-bottom: var(--space-xl);
+}
+.hero-description { max-width: 24ch; color: var(--color-text-soft); font-size: var(--text-lg); line-height: var(--leading-body); }
+.hero-side .button { margin-top: var(--space-md); }
+/* Small laptops: the side columns are narrow, so the two facts stack instead of sitting side by side. */
+@media (min-width: 901px) and (max-width: 1150px) {
+  .hero-facts { flex-direction: column; gap: var(--space-sm); }
+  .hero-facts div + div { padding-left: 0; border-left: 0; }
+}
 
 /* Homepage sections share the menu's layout: heading on the left, content on the right. */
 .home-section { padding-block: var(--space-section); }
@@ -576,12 +627,36 @@ html:has(.menu-controls) { scroll-padding-top: 6rem; }
   /* Tablets and phones: next to the full logo, the links sit on the DE BLAƆK row's baseline
      (44% down the logo). Margin below a centred link lifts it by half. Desktop keeps them centred. */
   .header-inner:has(.wordmark-full) .main-nav a { margin-bottom: calc(var(--full-logo-height) * .116 + 1cap); }
-  /* Tablets and phones: text above, photo below. The photo is light, so text can't sit on it. */
-  .hero-inner { min-height: auto; display: block; }
-  .hero-copy { padding-block: var(--space-xl) 0; position: relative; z-index: 1; }
-  .hero-art { position: relative; margin: -.75rem calc(-1 * var(--gutter)) 0; display: block; height: clamp(17rem, 73vw, 28rem); inset: auto; }
-  .hero-art img { object-position: center 42%; }
-  .hero-art::after { background: linear-gradient(180deg, var(--color-bg-deep), transparent 24%); }
+  /* Tablets and phones: headline, cup, then the words and the facts, one under the other. */
+  /* Tablets and phones: the headline and the cup sit in a lit box whose bottom edge cuts the cup,
+     like a cup behind a counter (no line on the edge: the change of light is enough).
+     The words and facts follow below, on the plain page. */
+  .hero { --hero-title: clamp(2.2rem, 13vw, 6.5rem); background: var(--color-bg-deep); }
+  .hero-inner::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 4;
+    z-index: -1;
+    margin: calc(-1 * var(--space-lg)) calc(-1 * var(--gutter)) 0;
+    background: radial-gradient(ellipse 80% 65% at 50% 100%, color-mix(in srgb, var(--color-text) 24%, var(--color-bg-deep)), var(--color-surface-raised) 40%, var(--color-bg-deep) 85%);
+  }
+  .hero-inner { grid-template-columns: 1fr; padding-top: var(--space-lg); }
+  /* The box's edge cuts the cup under the BLAƆK print (78% down), hiding the phone number printed
+     lower; the negative margin takes back the cut-off part. */
+  /* The cup on the counter: the box's edge cuts it just under the BLAƆK print (78% down), hiding
+     the phone number printed lower; the negative margin takes back the cut-off part. At under half
+     the screen it stays under 494px on a 3x screen, so it stays sharp. */
+  .hero-cups { --cup: min(46vw, 16rem); grid-column: 1; grid-row: 3; align-self: end; justify-self: center; margin: var(--space-md) 0 0; overflow: clip; }
+  .hero-cup-hot { width: var(--cup); margin-bottom: calc(var(--cup) * -.301); filter: none; }
+  /* The line and the button come straight under the headline, centred, inside the lit box. */
+  .hero h1 { grid-row: 1; }
+  .hero-side { grid-column: 1; grid-row: 2; justify-self: center; padding: var(--space-sm) 0 0; text-align: center; }
+  .hero-side .button { margin-top: var(--space-sm); }
+  .hero-description { max-width: none; font-size: var(--text-xl); }
+  .hero-facts { grid-column: 1; grid-row: 4; padding-block: var(--space-lg) var(--space-xl); }
+  .hero-facts { gap: var(--space-sm); }
+  .hero-facts > div { flex: 1; }
+  .hero-facts div + div { padding-left: var(--space-sm); }
   .menu-section { grid-template-columns: minmax(9.5rem, .38fr) minmax(0, 1fr); column-gap: 1.3rem; }
   .footer-inner { grid-template-columns: repeat(3, auto); justify-content: space-between; }
   .footer-inner > .wordmark { grid-column: 1 / -1; }
@@ -593,9 +668,6 @@ html:has(.menu-controls) { scroll-padding-top: 6rem; }
   .site-header { --full-logo-height: 2.1rem; }
   .main-nav { gap: var(--space-lg); }
   .main-nav a { font-size: var(--text-sm); }
-  .hero h1 { margin-top: var(--space-sm); }
-  .hero-description { margin-top: 1.2rem; }
-  .hero-actions { margin-top: 1.25rem; }
   .home-section-inner { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; gap: var(--space-md); padding-top: var(--space-lg); }
   .footer-bottom p, .footer-bottom a { grid-column: 1; }

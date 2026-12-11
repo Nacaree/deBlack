@@ -14,11 +14,14 @@
   <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="preload" href="/fonts/nunito-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/menu-photos.css">
+  <link rel="stylesheet" href="/menu-cups.css">
+  <link rel="stylesheet" href="/menu-lineup.css">
+  <link rel="stylesheet" href="/menu-sheet.css">
   <script src="/app.js" defer></script>
-  <script src="/menu-photos.js" defer></script>
+  <script src="/menu-views.js" defer></script>
+  <script src="/menu-cups.js" defer></script>
 </head>
-<body class="menu-page">
+<body class="menu-page" data-menu-view="lineup">
   <a class="skip-link" href="#main">Skip to menu</a>
   <!-- include:site-header -->
 
@@ -26,7 +29,10 @@
     <section class="menu-intro" aria-labelledby="menu-heading">
       <div class="shell menu-intro-inner">
         <h1 id="menu-heading">The <em>menu.</em></h1>
-        <button type="button" class="chip menu-view-toggle" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>Photos</button>
+        <div class="menu-views" role="group" aria-label="Menu view" hidden>
+          <button type="button" class="chip" data-view="lineup" aria-pressed="true">Lineup</button>
+          <button type="button" class="chip" data-view="sheet" aria-pressed="false">Grid</button>
+        </div>
       </div>
     </section>
 
@@ -34,8 +40,7 @@
       <div class="shell menu-controls-inner">
         <nav class="menu-filters" aria-label="Drink categories">
           <a href="#menu-drinks" data-category="" hidden>All drinks</a>
-          <a href="#ice" data-category="ice">Iced</a>
-          <a href="#hot" data-category="hot">Hot</a>
+          <a href="#iced-hot" data-category="iced-hot">Iced &amp; hot</a>
           <a href="#blend" data-category="blend">Smoothie &amp; Frappe</a>
           <a href="#soda" data-category="soda">Soda</a>
         </nav>
@@ -54,154 +59,271 @@
         <p>Try a different drink or clear the filters.</p>
         <button type="button" class="button button-outline" data-reset-menu>Clear filters</button>
       </div>
-      <section class="menu-section" id="ice" aria-labelledby="ice-heading">
+      <section class="menu-section" id="iced-hot" aria-labelledby="iced-hot-heading">
         <div class="menu-section-heading">
-          <h2 id="ice-heading">Iced drinks</h2>
+          <h2 id="iced-hot-heading">Iced &amp; hot</h2>
         </div>
         <ul class="menu-list">
-          <li class="menu-drink" id="ice-latte">
-            <h3>Iced Latte</h3><span>$1.50</span>
+          <li class="menu-drink" id="latte" data-show="ice">
+            <div class="cup-stage">
+              <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="360" height="606" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-latte.webp" alt="" width="360" height="485" loading="lazy">
+            </div>
+            <h3>Latte</h3>
+            <div class="drink-forms" role="group" aria-label="Latte: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-cappuccino">
-            <h3>Iced Cappuccino</h3><span>$1.50</span>
+          <li class="menu-drink" id="cappuccino" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-cappuccino" aria-hidden="true"></span>
+              <img class="cup" data-form="hot" src="/img/cups/hot-cappuccino.webp" alt="" width="360" height="519" loading="lazy">
+            </div>
+            <h3>Cappuccino</h3>
+            <div class="drink-forms" role="group" aria-label="Cappuccino: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-americano">
-            <h3>Iced Americano</h3><span>$1.50</span>
+          <li class="menu-drink" id="espresso" data-show="hot">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-espresso" aria-hidden="true"></span>
+            </div>
+            <h3>Espresso</h3>
+            <p class="drink-forms"><span class="drink-form">Hot <span class="price">$1.50</span></span></p>
           </li>
-          <li class="menu-drink" id="ice-mocha">
-            <h3>Iced Mocha</h3><span>$1.50</span>
+          <li class="menu-drink" id="americano" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-americano" aria-hidden="true"></span>
+              <img class="cup" data-form="hot" src="/img/cups/hot-americano.webp" alt="" width="360" height="494" loading="lazy">
+            </div>
+            <h3>Americano</h3>
+            <div class="drink-forms" role="group" aria-label="Americano: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-vanilla-latte">
-            <h3>Iced Vanilla Latte</h3><span>$1.50</span>
+          <li class="menu-drink" id="mocha" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-mocha" aria-hidden="true"></span>
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-mocha" aria-hidden="true"></span>
+            </div>
+            <h3>Mocha</h3>
+            <div class="drink-forms" role="group" aria-label="Mocha: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.75</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-caramel-latte">
-            <h3>Iced Caramel Latte</h3><span>$1.75</span>
+          <li class="menu-drink" id="vanilla-latte" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-vanilla-latte" aria-hidden="true"></span>
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-vanilla-latte" aria-hidden="true"></span>
+            </div>
+            <h3>Vanilla Latte</h3>
+            <div class="drink-forms" role="group" aria-label="Vanilla Latte: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-matcha">
-            <h3>Iced Matcha</h3><span>$1.50</span>
+          <li class="menu-drink" id="caramel-latte" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-caramel-latte" aria-hidden="true"></span>
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-caramel-latte" aria-hidden="true"></span>
+            </div>
+            <h3>Caramel Latte</h3>
+            <div class="drink-forms" role="group" aria-label="Caramel Latte: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.75</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-chocolate">
-            <h3>Iced Chocolate</h3><span>$1.50</span>
+          <li class="menu-drink" id="matcha" data-show="ice">
+            <div class="cup-stage">
+              <img class="cup" data-form="ice" src="/img/cups/ice-matcha.webp" alt="" width="360" height="584" loading="lazy">
+            </div>
+            <h3>Matcha</h3>
+            <p class="drink-forms"><span class="drink-form">Iced <span class="price">$1.50</span></span></p>
           </li>
-          <li class="menu-drink" id="ice-green-tea">
-            <h3>Iced Green Tea</h3><span>$1.50</span>
+          <li class="menu-drink" id="chocolate" data-show="ice">
+            <div class="cup-stage">
+              <img class="cup" data-form="ice" src="/img/cups/ice-chocolate.webp" alt="" width="360" height="548" loading="lazy">
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-chocolate" aria-hidden="true"></span>
+            </div>
+            <h3>Chocolate</h3>
+            <div class="drink-forms" role="group" aria-label="Chocolate: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-red-tea">
-            <h3>Iced Red Tea</h3><span>$1.50</span>
+          <li class="menu-drink" id="green-tea" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-green-tea" aria-hidden="true"></span>
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-green-tea" aria-hidden="true"></span>
+            </div>
+            <h3>Green Tea</h3>
+            <div class="drink-forms" role="group" aria-label="Green Tea: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-fresh-milk">
-            <h3>Iced Fresh Milk</h3><span>$1.50</span>
+          <li class="menu-drink" id="red-tea" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-red-tea" aria-hidden="true"></span>
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-red-tea" aria-hidden="true"></span>
+            </div>
+            <h3>Red Tea</h3>
+            <div class="drink-forms" role="group" aria-label="Red Tea: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-passion-milk">
-            <h3>Iced Passion Milk</h3><span>$1.50</span>
+          <li class="menu-drink" id="fresh-milk" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-fresh-milk" aria-hidden="true"></span>
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-fresh-milk" aria-hidden="true"></span>
+            </div>
+            <h3>Fresh Milk</h3>
+            <div class="drink-forms" role="group" aria-label="Fresh Milk: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            </div>
           </li>
-          <li class="menu-drink" id="ice-lemon-tea">
-            <h3>Iced Lemon Tea</h3><span>$1.25</span>
+          <li class="menu-drink" id="passion-milk" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-passion-milk" aria-hidden="true"></span>
+            </div>
+            <h3>Passion Milk</h3>
+            <p class="drink-forms"><span class="drink-form">Iced <span class="price">$1.50</span></span></p>
+          </li>
+          <li class="menu-drink" id="lemon-tea" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="ice-lemon-tea" aria-hidden="true"></span>
+              <span class="cup cup-outline" data-form="hot" data-recipe="hot-lemon-tea" aria-hidden="true"></span>
+            </div>
+            <h3>Lemon Tea</h3>
+            <div class="drink-forms" role="group" aria-label="Lemon Tea: iced or hot">
+              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.25</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.25</span></button>
+            </div>
           </li>
         </ul>
       </section>
-
-      <section class="menu-section" id="hot" aria-labelledby="hot-heading">
-        <div class="menu-section-heading">
-          <h2 id="hot-heading">Hot drinks</h2>
-        </div>
-        <ul class="menu-list">
-          <li class="menu-drink" id="hot-latte">
-            <h3>Hot Latte</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-cappuccino">
-            <h3>Hot Cappuccino</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-espresso">
-            <h3>Hot Espresso</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-americano">
-            <h3>Hot Americano</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-mocha">
-            <h3>Hot Mocha</h3><span>$1.75</span>
-          </li>
-          <li class="menu-drink" id="hot-vanilla-latte">
-            <h3>Hot Vanilla Latte</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-caramel-latte">
-            <h3>Hot Caramel Latte</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-chocolate">
-            <h3>Hot Chocolate</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-green-tea">
-            <h3>Hot Green Tea</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-red-tea">
-            <h3>Hot Red Tea</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-fresh-milk">
-            <h3>Hot Fresh Milk</h3><span>$1.50</span>
-          </li>
-          <li class="menu-drink" id="hot-lemon-tea">
-            <h3>Hot Lemon Tea</h3><span>$1.25</span>
-          </li>
-        </ul>
-      </section>
-
       <section class="menu-section" id="blend" aria-labelledby="blend-heading">
         <div class="menu-section-heading">
           <h2 id="blend-heading">Smoothie &amp; Frappe</h2>
         </div>
         <ul class="menu-list">
-          <li class="menu-drink" id="strawberry-smoothie">
-            <h3>Strawberry Smoothie</h3><span>$2.00</span>
+          <li class="menu-drink" id="latte-frappe" data-show="ice">
+            <div class="cup-stage">
+              <img class="cup" data-form="ice" src="/img/cups/latte-frappe.webp" alt="" width="360" height="596" loading="lazy">
+            </div>
+            <h3>Latte Frappe</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="blueberry-smoothie">
-            <h3>Blueberry Smoothie</h3><span>$2.00</span>
+          <li class="menu-drink" id="mocha-frappe" data-show="ice">
+            <div class="cup-stage">
+              <img class="cup" data-form="ice" src="/img/cups/mocha-frappe.webp" alt="" width="360" height="598" loading="lazy">
+            </div>
+            <h3>Mocha Frappe</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="passion-smoothie">
-            <h3>Passion Smoothie</h3><span>$2.00</span>
+          <li class="menu-drink" id="strawberry-smoothie" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="strawberry-smoothie" aria-hidden="true"></span>
+            </div>
+            <h3>Strawberry Smoothie</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="latte-frappe">
-            <h3>Latte Frappe</h3><span>$2.00</span>
+          <li class="menu-drink" id="blueberry-smoothie" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="blueberry-smoothie" aria-hidden="true"></span>
+            </div>
+            <h3>Blueberry Smoothie</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="mocha-frappe">
-            <h3>Mocha Frappe</h3><span>$2.00</span>
+          <li class="menu-drink" id="passion-smoothie" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="passion-smoothie" aria-hidden="true"></span>
+            </div>
+            <h3>Passion Smoothie</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="matcha-frappe">
-            <h3>Matcha Frappe</h3><span>$2.50</span>
+          <li class="menu-drink" id="matcha-frappe" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="matcha-frappe" aria-hidden="true"></span>
+            </div>
+            <h3>Matcha Frappe</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.50</span></span></p>
           </li>
-          <li class="menu-drink" id="vanilla-frappe">
-            <h3>Vanilla Frappe</h3><span>$2.00</span>
+          <li class="menu-drink" id="vanilla-frappe" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="vanilla-frappe" aria-hidden="true"></span>
+            </div>
+            <h3>Vanilla Frappe</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="caramel-frappe">
-            <h3>Caramel Frappe</h3><span>$2.00</span>
+          <li class="menu-drink" id="caramel-frappe" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="caramel-frappe" aria-hidden="true"></span>
+            </div>
+            <h3>Caramel Frappe</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="chocolate-frappe">
-            <h3>Chocolate Frappe</h3><span>$2.00</span>
+          <li class="menu-drink" id="chocolate-frappe" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="chocolate-frappe" aria-hidden="true"></span>
+            </div>
+            <h3>Chocolate Frappe</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="red-tea-frappe">
-            <h3>Red Tea Frappe</h3><span>$2.00</span>
+          <li class="menu-drink" id="red-tea-frappe" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="red-tea-frappe" aria-hidden="true"></span>
+            </div>
+            <h3>Red Tea Frappe</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
-          <li class="menu-drink" id="green-tea-frappe">
-            <h3>Green Tea Frappe</h3><span>$2.00</span>
+          <li class="menu-drink" id="green-tea-frappe" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="green-tea-frappe" aria-hidden="true"></span>
+            </div>
+            <h3>Green Tea Frappe</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
         </ul>
       </section>
-
       <section class="menu-section" id="soda" aria-labelledby="soda-heading">
         <div class="menu-section-heading">
           <h2 id="soda-heading">Soda</h2>
         </div>
         <ul class="menu-list">
-          <li class="menu-drink" id="strawberry-soda">
-            <h3>Strawberry Soda</h3><span>$1.50</span>
+          <li class="menu-drink" id="strawberry-soda" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="strawberry-soda" aria-hidden="true"></span>
+            </div>
+            <h3>Strawberry Soda</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
-          <li class="menu-drink" id="blueberry-soda">
-            <h3>Blueberry Soda</h3><span>$1.50</span>
+          <li class="menu-drink" id="blueberry-soda" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="blueberry-soda" aria-hidden="true"></span>
+            </div>
+            <h3>Blueberry Soda</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
-          <li class="menu-drink" id="passion-soda">
-            <h3>Passion Soda</h3><span>$1.50</span>
+          <li class="menu-drink" id="passion-soda" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="passion-soda" aria-hidden="true"></span>
+            </div>
+            <h3>Passion Soda</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
-          <li class="menu-drink" id="lemon-soda">
-            <h3>Lemon Soda</h3><span>$1.50</span>
+          <li class="menu-drink" id="lemon-soda" data-show="ice">
+            <div class="cup-stage">
+              <span class="cup cup-outline" data-form="ice" data-recipe="lemon-soda" aria-hidden="true"></span>
+            </div>
+            <h3>Lemon Soda</h3>
+            <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
         </ul>
       </section>

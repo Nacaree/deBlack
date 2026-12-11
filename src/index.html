@@ -45,18 +45,19 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="shell hero-inner">
-        <div class="hero-copy">
-          <h1 id="hero-heading">Coffee on<br><em>Street 208.</em></h1>
-          <p class="hero-description">Coffee, tea, smoothies, frappes and sodas. Nothing over $2.</p>
-          <p class="hero-facts">Open <span class="nowrap">7:00 AM – 6:30 PM</span>, <span class="nowrap">Sundays from 10:00 AM</span><br>Samdach Chakrei Ponn St. (208)</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="/menu/">See the menu</a>
-          </div>
-        </div>
-        <picture class="hero-art">
-          <img src="/img/hero.webp" width="896" height="1195"
+        <h1 id="hero-heading">Coffee on<br><em>Street 208.</em></h1>
+        <div class="hero-cups">
+          <img class="hero-cup hero-cup-hot" src="/img/hero-cup.webp" width="494" height="677"
             alt="A hot black coffee in a white BLAƆK paper cup" fetchpriority="high">
-        </picture>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Open</dt><dd>7:00 AM – 6:30 PM<span>Sundays from 10:00 AM</span></dd></div>
+          <div><dt>Find us</dt><dd>Street 208<span>Samdach Chakrei Ponn St.</span></dd></div>
+        </dl>
+        <div class="hero-side">
+          <p class="hero-description">Real coffee, fair prices.</p>
+          <a class="button button-primary" href="/menu/">See the menu</a>
+        </div>
       </div>
     </section>
 
@@ -65,9 +66,9 @@
         <h2 class="home-heading" id="popular-heading">Most ordered</h2>
         <div>
           <ul class="menu-list price-list">
-            <li class="menu-drink"><a href="/menu/#ice-latte"><h3>Iced Latte</h3><span>$1.50</span></a></li>
-            <li class="menu-drink"><a href="/menu/#ice-americano"><h3>Iced Americano</h3><span>$1.50</span></a></li>
-            <li class="menu-drink"><a href="/menu/#ice-lemon-tea"><h3>Iced Lemon Tea</h3><span>$1.25</span></a></li>
+            <li class="menu-drink"><a href="/menu/#latte"><h3>Iced Latte</h3><span>$1.50</span></a></li>
+            <li class="menu-drink"><a href="/menu/#americano"><h3>Iced Americano</h3><span>$1.50</span></a></li>
+            <li class="menu-drink"><a href="/menu/#lemon-tea"><h3>Iced Lemon Tea</h3><span>$1.25</span></a></li>
             <li class="menu-drink price-list-more"><a href="/menu/">See other drinks<span aria-hidden="true">→</span></a></li>
           </ul>
         </div>

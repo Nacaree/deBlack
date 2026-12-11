@@ -1,0 +1,77 @@
+/* Prototype: the menu as a lineup of cups (menu page only, while <body data-menu-view="lineup">;
+   menu-views.js switches to the grid in menu-sheet.css). Layout only: the drink itself is in menu-cups.css.
+   Every drink stands on one shared line, cups at one width, its label underneath. */
+
+.menu-page {
+  --cup-w: 6.5rem;      /* every cup is this wide */
+  --cup-pad: 1rem;      /* space either side of a cup; the shelf line runs through it */
+  --cup-box: calc(var(--cup-w) * 1.8); /* height for the tallest cup, so every cup stands on the same line */
+}
+
+/* Heading above the lineup, not beside it: the lineup needs the full width. */
+.menu-page .menu-section { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+
+/* Each drink spans three rows of the list (cup, name, price) and shares them with
+   its neighbours, so names and prices line up across a row. */
+[data-menu-view="lineup"] .menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, calc(var(--cup-w) + 2 * var(--cup-pad)));
+  gap: 0;
+  margin-inline: calc(-1 * var(--cup-pad));
+}
+
+[data-menu-view="lineup"] .menu-drink {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+  gap: 0;
+  min-height: 0;
+  padding: 0 var(--cup-pad) var(--space-lg);
+  border: 0;
+}
+[data-menu-view="lineup"] .menu-drink:target { background: none; box-shadow: none; }
+
+/* The cup, standing on the shelf line. The line runs through the gaps too, so a row reads as one line. */
+[data-menu-view="lineup"] .cup-stage {
+  display: grid;
+  height: var(--cup-box);
+  align-items: end;
+  justify-items: center;
+  margin-inline: calc(-1 * var(--cup-pad));
+  border-bottom: 1px solid var(--color-line-strong);
+}
+[data-menu-view="lineup"] .cup {
+  grid-area: 1 / 1;
+  width: var(--cup-w);
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+[data-menu-view="lineup"] .menu-drink h3 { margin-top: var(--space-xs); }
+[data-menu-view="lineup"] .drink-forms { align-self: start; }
+
+/* Phones: one row per category that scrolls sideways, edge to edge. The next cup peeks in at the edge. */
+@media (max-width: 700px) {
+  .menu-page { --cup-w: 5.25rem; --cup-pad: .75rem; }
+  [data-menu-view="lineup"] .menu-list {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: calc(var(--gutter) - var(--cup-pad));
+    scroll-padding-inline: calc(var(--gutter) - var(--cup-pad));
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  [data-menu-view="lineup"] .menu-list::-webkit-scrollbar { display: none; }
+  [data-menu-view="lineup"] .menu-drink {
+    flex: 0 0 calc(var(--cup-w) + 2 * var(--cup-pad));
+    grid-template-rows: auto auto 1fr;
+    padding-bottom: 0;
+    scroll-snap-align: start;
+  }
+  [data-menu-view="lineup"] .menu-drink h3 { font-size: var(--text-sm); }
+}

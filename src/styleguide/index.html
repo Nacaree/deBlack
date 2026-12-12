@@ -160,7 +160,7 @@
       <p class="ds-lead">The values say what DE BLACK stands for. The personality says how it comes across. Every rule on this page should trace back to one of them.</p>
 
       <p class="ds-label">Logo</p>
-      <p class="ds-note">The real logo files, never retyped in a font. Header on every page: the main logo, "DE BLAƆK" over "COFFEE" with a grey Ɔ (<code>img/logo/de-black-coffee.svg</code>). Footer: "BLAƆK" in white (<code>img/logo/black-white.svg</code>). Browser tab and home-screen icon: the grey Ɔ alone, on Carbon. Size the header logo with <code>--full-logo-height</code>, the footer logo with <code>--logo-height</code>. Source files are in <code>brand/logo/</code>.</p>
+      <p class="ds-note">The real logo files, never retyped in a font. Header on every page: the main logo, "DE BLAƆK" over "COFFEE" with a grey Ɔ (<code>img/logo/de-black-coffee.svg</code>). Footer: "BLAƆK" in white (<code>img/logo/black-white.svg</code>). Social preview image: the main logo in white, top right. Browser tab and home-screen icon: the grey Ɔ alone, on Carbon. Size the header logo with <code>--full-logo-height</code>, the footer logo with <code>--logo-height</code>. Source files are in <code>brand/logo/</code>.</p>
 
       <p class="ds-label">Values</p>
       <ol class="ds-values">
@@ -259,7 +259,7 @@
       <p class="ds-label">Text</p>
       <div class="ds-rows">
         <div><p><code>--text-2xl</code><small>Ticket clock</small></p><p style="font-size: var(--text-2xl); font-weight: 700">10:42:07</p></div>
-        <div><p><code>--text-xl</code><small>Intro text, card titles</small></p><p style="font-size: var(--text-xl)">Nothing over $2.</p></div>
+        <div><p><code>--text-xl</code><small>Intro text, card titles</small></p><p style="font-size: var(--text-xl)">Real coffee, fair prices.</p></div>
         <div><p><code>--text-lg</code><small>Drink names in the menu</small></p><p style="font-size: var(--text-lg); font-weight: 600">Iced Caramel Latte</p></div>
         <div><p><code>--text-base</code><small>Body text</small></p><p>Samdach Chakrei Ponn St. (208), Phnom Penh</p></div>
         <div><p><code>--text-md</code><small>Buttons, nav, prices</small></p><p style="font-size: var(--text-md); font-weight: 700">View the full menu</p></div>
@@ -291,11 +291,12 @@
       <div class="ds-motion">
         <div><button type="button" class="button button-primary">Press me</button><p class="ds-note"><code>--duration-press</code> (.08s)<br>Anything you tap dips 1px</p></div>
         <div><button type="button" class="button button-outline">Hover me</button><p class="ds-note"><code>--duration-fast</code> (.15s)<br>Hover colors</p></div>
-        <div><button type="button" class="button button-outline" data-replay>Replay entrance</button><div class="ds-box ds-motion-sample"></div><p class="ds-note"><code>--duration-base</code> (.2s)<br>Entrances: hero photo, floating button, prize ticket</p></div>
+        <div><button type="button" class="button button-outline" data-replay>Replay entrance</button><div class="ds-box ds-motion-sample"></div><p class="ds-note"><code>--duration-base</code> (.2s)<br>Entrances: floating button, prize ticket</p></div>
       </div>
       <p class="ds-note"><code>--duration-slow</code> (.32s) is only for the menu list: after a filter or search it fades out over <code>--duration-fast</code>, changes while hidden, then fades back in over .32s with an even curve, so the swap reads as one soft dip.</p>
       <p class="ds-note"><code>--ease-settle</code> starts fast and stops clean, with no bounce or overshoot. <code>--ease-spin</code> is the wheel's slow-down over 4.5s; the pointer flicks as each slice passes. Moves are a few pixels or a fade, never a fly-in, spin or zoom.</p>
       <p class="ds-note">Never: text typing itself out, sections fading in on scroll, parallax, moving backgrounds, anything that loops (except the floating spin button and the waiting wheel's nudge, on purpose). When a phone asks for reduced motion, everything appears at once.</p>
+      <p class="ds-note">One exception to "never a fly-in, never parallax", the owner's call: the homepage hero. On arrival the headline settles in, then the cup is set down: it rises about half its height from behind the hero's bottom edge in .55s and stops clean. While the page scrolls, the cup sinks back behind that edge, up to a fifth of its height, so headline and cup separate into layers; it never moves on its own. Nothing else on the site does either.</p>
     </section>
 
     <!-- 05 Components -->
@@ -349,14 +350,15 @@
         </ul>
       </div>
       <p class="ds-note">Left: rows that link to the menu (homepage). Right: plain rows (menu). The price always sits beside the name. <em>Honest pricing. Consistency over trends.</em></p>
-      <p class="ds-note">Trial: the menu's <strong>Photos</strong> toggle (<code>menu-photos.css</code> and <code>menu-photos.js</code>) adds each category's photos under its heading in the left column (3:4, sticky on wide screens; a 14rem square on phones). Several photos fade from one to the next every 5 seconds while on screen; short bars underneath pick one and stop the fading. Drink rows stay text-only, and a category without a photo shows none. Text stays the default.</p>
+      <p class="ds-note">Prototype menu. <strong>One entry per drink:</strong> a drink that comes iced and hot has one entry, with two price rows (Iced, Hot) that also switch its cup; the chosen row is filled. A drink that comes one way says so ("Hot only"). <strong>What's in the cup:</strong> a drink with a photo shows its cup cut out from the background (<code>img/cups/&lt;form&gt;-&lt;drink&gt;.webp</code>); one without gets a cut-away drawing of its cup, layer by layer, from the recipe table in <code>menu-cups.js</code>. No ingredients are listed (owner's call). The drawings use the <code>--ink-*</code> colors in <code>menu-cups.css</code>: muted, the only colors outside the palette, because like the photos they show the drink.</p>
+      <p class="ds-note">Two layouts, switched by "Lineup / Grid" beside the menu headline (<code>menu-views.js</code>). <strong>Lineup</strong> (<code>menu-lineup.css</code>): cups at one width on one shared line, names and prices lined up across a row; one sideways-scrolling row per category on phones. <strong>Grid</strong> (<code>menu-sheet.css</code>): tiles separated by hairlines, like a contact sheet; two to a row on phones.</p>
 
       <p class="ds-label">Prize ticket</p>
       <div class="ds-demo">
         <section class="spin-ticket surface-paper" aria-label="Example ticket">
           <h2>30% off one drink</h2>
           <p>Show this screen at the counter.</p>
-          <p>Valid today, Tue 8 Dec, until 8:00 PM</p>
+          <p>Valid today, Tue 8 Dec, until 6:30 PM</p>
           <p class="spin-clock-label">Time now</p>
           <p class="spin-clock">10:42:07 AM</p>
           <a class="button button-primary spin-ticket-menu" href="#components">See the menu</a>
@@ -407,7 +409,7 @@
       <p class="ds-label">Words in practice</p>
       <div class="ds-compare">
         <div><p>Instead of</p><p class="ds-struck">Iced lattes, bright fruit teas and blended favorites at your neighborhood coffee stop.</p></div>
-        <div><p>Write</p><p>Coffee, tea, smoothies, frappes and sodas. Nothing over $2.</p></div>
+        <div><p>Write</p><p>Real coffee, fair prices.</p></div>
       </div>
 
       <p class="ds-label">Logo</p>

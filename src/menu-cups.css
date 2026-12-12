@@ -1,0 +1,98 @@
+/* Prototype: one drink on the menu, in either view (menu-lineup.css, menu-sheet.css lay them out).
+   Its cup (a photo, or the cut-away drawing from menu-cups.js), name
+   and price: an "Iced / Hot" pair of buttons when it comes both ways. Uses the tokens from styles.css. */
+
+/* Ink: the colors of what's in a drawn cup. Muted, so a drawing never outshouts a photo.
+   The palette has no color of its own; like the photos, the drawings carry it. */
+.menu-page {
+  --ink-espresso: #4a3326;
+  --ink-americano: #3a271d;
+  --ink-milk: #e6e1d6;
+  --ink-foam: #f3efe6;
+  --ink-chocolate: #563a2d;
+  --ink-cocoa: #8a6450;
+  --ink-vanilla: #e3d6b2;
+  --ink-caramel: #b68449;
+  --ink-matcha: #87a05d;
+  --ink-green-tea: #b3bb83;
+  --ink-red-tea: #c9834f;
+  --ink-lemon-tea: #c79f57;
+  --ink-passion: #d9ab4a;
+  --ink-strawberry: #c46a6d;
+  --ink-blueberry: #6a6390;
+  --ink-lemon: #dcc35a;
+  --ink-lemon-flesh: #efe2a0;
+  --ink-soda: color-mix(in srgb, var(--concrete) 10%, transparent);
+  --ink-cream: #f4f1ea;
+  --ink-strawberry-blend: #d38e91;
+  --ink-blueberry-blend: #8983a9;
+  --ink-passion-blend: #e0bd6b;
+  --ink-coffee-blend: #b39578;
+  --ink-mocha-blend: #8e6e5b;
+  --ink-matcha-blend: #a8ba85;
+  --ink-vanilla-blend: #e2d7be;
+  --ink-caramel-blend: #c69d6d;
+  --ink-chocolate-blend: #7c5949;
+  --ink-red-tea-blend: #d39971;
+  --ink-green-tea-blend: #c2ca9b;
+}
+
+/* The menu's drinks don't use the homepage's price-row styles. */
+.menu-drink span { color: inherit; font-size: inherit; font-weight: inherit; }
+
+/* Only the chosen form's cup shows. */
+.menu-drink[data-show="ice"] .cup[data-form="hot"],
+.menu-drink[data-show="hot"] .cup[data-form="ice"] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-drink .cup { animation: cup-in var(--duration-base) var(--ease-settle); }
+}
+@keyframes cup-in { from { opacity: 0; } }
+
+/* Before JavaScript draws it: the outline of the cup. */
+.cup-outline {
+  aspect-ratio: 100 / 170;
+  background: var(--color-line);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 170'%3E%3Cpath d='M2 4h96v8H2zM6 12l13 155h62l13-155' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+}
+.cup-outline[data-recipe^="hot-"] {
+  aspect-ratio: 100 / 138;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 138'%3E%3Cpath d='M3 3h94v9H3zM7 12l11 123h64l11-123' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* The drawing (menu-cups.js). */
+.cup-drawn { overflow: visible; }
+.cup-line { fill: none; stroke: var(--color-line-strong); stroke-width: 1.4; stroke-linejoin: round; }
+.cup-ice { fill: color-mix(in srgb, var(--white) 14%, transparent); stroke: color-mix(in srgb, var(--white) 45%, transparent); stroke-width: .8; }
+.cup-bubble { fill: none; stroke: color-mix(in srgb, var(--white) 55%, transparent); stroke-width: .7; }
+.cup-lemon-flesh { fill: var(--ink-lemon-flesh); }
+.cup-lemon-line { stroke: var(--ink-lemon); stroke-width: .8; }
+.cup-cream { stroke: color-mix(in srgb, var(--carbon) 18%, var(--ink-cream)); stroke-width: .8; stroke-linejoin: round; }
+
+/* Name and price. */
+.menu-page .menu-drink h3 { flex: none; font-size: var(--text-md); font-weight: 700; line-height: var(--leading-snug); }
+
+/* Price: two rows (Iced, Hot) that switch the cup, or one plain row. */
+.drink-forms { display: grid; align-content: start; gap: 2px; margin: var(--space-xs) 0 0; }
+/* In a category where some drinks have two rows, a one-row drink keeps the same room,
+   so its price lines up with the first row of its neighbours. */
+.menu-list:has(.drink-forms button) .drink-forms { min-height: calc(2 * 1.9rem + 2px); }
+.drink-forms button, .drink-forms > .drink-form {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+  width: 100%;
+  min-height: 1.9rem;
+  align-items: center;
+  padding: .2rem .5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: 600 var(--text-xs) / 1 var(--font-body);
+}
+.drink-forms button { cursor: pointer; transition: background-color var(--duration-fast) var(--ease-settle), border-color var(--duration-fast) var(--ease-settle), color var(--duration-fast) var(--ease-settle); }
+.drink-forms button:hover { border-color: var(--color-line-strong); color: var(--color-text); }
+.drink-forms button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+.drink-forms .price { font-weight: 700; font-size: var(--text-sm); color: inherit; }
+.drink-forms button[aria-pressed="false"] .price, .drink-forms .drink-form .price { color: var(--color-text); }
+.drink-forms > .drink-form { border-color: transparent; }

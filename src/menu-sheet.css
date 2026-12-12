@@ -1,0 +1,51 @@
+/* Prototype: the menu as a grid of tiles, like a photographer's contact sheet
+   (menu page only, while <body data-menu-view="sheet">; menu-views.js switches to it).
+   Layout only: the drink itself is in menu-cups.css. */
+
+/* The "Lineup / Grid" switch, on the right of the "The menu." headline. */
+.menu-intro-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-sm); }
+.menu-views { display: flex; gap: var(--space-3xs); }
+.menu-views .chip { background: transparent; font-family: inherit; cursor: pointer; }
+.menu-views .chip[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+
+/* The sheet: tiles separated by hairlines (each tile draws its right and bottom edge). */
+[data-menu-view="sheet"] .menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+[data-menu-view="sheet"] .menu-drink {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  padding: var(--space-sm);
+  border: 0;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+[data-menu-view="sheet"] .menu-drink:target { box-shadow: none; background: var(--color-highlight); }
+
+[data-menu-view="sheet"] .cup-stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 10rem;
+  align-items: end;
+  justify-items: center;
+  margin-bottom: var(--space-sm);
+}
+[data-menu-view="sheet"] .cup { grid-area: 1 / 1; width: auto; height: 100%; max-width: 100%; min-height: 0; object-fit: contain; }
+[data-menu-view="sheet"] .cup-outline { width: 6rem; height: auto; }
+[data-menu-view="sheet"] .drink-forms { margin-top: auto; }
+
+/* Phones: two tiles to a row. */
+@media (max-width: 700px) {
+  .menu-intro-inner { align-items: center; }
+  [data-menu-view="sheet"] .menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: calc(-1 * var(--gutter)); border-left: 0; }
+  [data-menu-view="sheet"] .menu-drink:nth-child(2n of :not([hidden])) { border-right: 0; }
+  [data-menu-view="sheet"] .menu-drink { padding: var(--space-xs); }
+  [data-menu-view="sheet"] .cup-stage { height: 8rem; }
+}

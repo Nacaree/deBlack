@@ -43,7 +43,7 @@ if (menu) {
     for (const { section, drinks } of sections) {
       if (category && section.id !== category) continue;
       for (const drink of drinks) {
-        if (terms.every(term => normalize(drink.querySelector('h3').textContent).includes(term))) show.add(drink);
+        if (terms.every(term => normalize(drink.textContent).includes(term))) show.add(drink);
       }
     }
     return { category, query, show, key: `${category}|${[...show].map(drink => drink.id).join()}` };

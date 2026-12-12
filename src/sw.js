@@ -1,9 +1,11 @@
-const CACHE = 'deblack-street208-v64';
+const CACHE = 'deblack-street208-v85';
 const OFFLINE_FILES = [
-  '/', '/menu/', '/spin/', '/styles.css', '/app.js', '/spin.js', '/menu-photos.css', '/menu-photos.js',
+  '/', '/menu/', '/spin/', '/styles.css', '/app.js', '/spin.js', '/menu-cups.css', '/menu-cups.js', '/menu-lineup.css', '/menu-sheet.css', '/menu-views.js',
   '/favicon.svg', '/icon-192.png', '/img/logo/de-black-coffee.svg', '/img/logo/black-white.svg',
   '/fonts/nunito-sans-700.woff2', '/fonts/dm-sans.woff2',
-  '/img/hero.webp',
+  '/img/hero-cup.webp',
+  '/img/cups/ice-latte.webp', '/img/cups/ice-matcha.webp', '/img/cups/ice-chocolate.webp', '/img/cups/hot-latte.webp',
+  '/img/cups/hot-cappuccino.webp', '/img/cups/hot-americano.webp', '/img/cups/latte-frappe.webp', '/img/cups/mocha-frappe.webp',
   '/shims/esm-env.js', '/vendor/number-flow/group.mjs', '/vendor/number-flow/index.mjs',
   '/vendor/number-flow/lite.mjs', '/vendor/number-flow/csp.mjs', '/vendor/number-flow/plugins.mjs',
   '/vendor/number-flow/ssr-DvIINv8w.mjs'

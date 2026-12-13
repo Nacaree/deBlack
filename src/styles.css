@@ -343,7 +343,11 @@ button { cursor: pointer; }
 /* Safari draws the shadow of the wiggling button as a hard-edged box (box-shadow and
    drop-shadow alike), so there it has no shadow. app.js adds .is-safari. */
 .is-safari .spin-float { filter: none; }
-.spin-float { transition: background-color var(--duration-fast) var(--ease-settle), translate var(--duration-fast) var(--ease-settle); will-change: transform, translate; }
+.spin-float { transition: background-color var(--duration-fast) var(--ease-settle), translate var(--duration-fast) var(--ease-settle), opacity var(--duration-base) var(--ease-settle), visibility 0s; will-change: transform, translate; }
+/* Homepage: hidden until "Most ordered" comes into view (app.js), so it never covers the hero's
+   "Full menu"; then it comes up with its usual entrance, a second after (rise-in, as on load).
+   Hidden also means out of the tab order. Without JS it just shows. */
+.spin-float.is-waiting { animation: none; opacity: 0; translate: 0 .75rem; visibility: hidden; transition: opacity var(--duration-base) var(--ease-settle), translate var(--duration-base) var(--ease-settle), visibility 0s var(--duration-base); }
 .spin-float:hover, .spin-float:active { background: var(--color-accent-hover); }
 .spin-float span { width: 2.1rem; height: 2.1rem; border: 2px solid var(--carbon); border-radius: 50%; background: repeating-conic-gradient(var(--carbon) 0 45deg, var(--concrete) 0 90deg); }
 .spin-float strong { font-size: 1.15rem; line-height: 1.15; }
@@ -472,9 +476,12 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 .main-nav a:active { background: var(--color-surface); translate: 0 1px; transition-duration: var(--duration-press); }
 
 /* Hero: the headline big across the top, the cup standing in front of it, facts in the corners.
-   A soft Graphite light behind the cup lifts it off the page; nothing moves. */
+   A soft Graphite light behind the cup lifts it off the page; steam rises off the coffee. */
 .hero {
   --hero-title: clamp(3.2rem, 6.4vw, 6.5rem);
+  /* Room under the hours and the button: clears the floating spin button (its 1rem gap and 3.25rem
+     height) by 2rem, so it never covers "Full menu" when the hero reaches the window's bottom. */
+  --hero-corner: calc(var(--space-sm) + var(--control-lg) + var(--space-lg));
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -485,12 +492,14 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
    so the hero is never cramped, but headline and cup stay together. */
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 26rem) minmax(0, 1fr);
   column-gap: var(--space-lg);
   padding-top: clamp(var(--space-lg), 11vh, 7rem);
 }
 
 .hero h1 {
+  position: relative;
+  z-index: 2; /* above the cup's steam: a wisp that gets this high passes behind the letters */
   grid-column: 1 / -1;
   grid-row: 1;
   font-size: var(--hero-title);
@@ -498,20 +507,41 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
   text-align: center;
 }
 
-/* The cup stands under the headline, never over it. The hero's bottom edge cuts it just under the
-   BLAƆK print, so the phone number printed lower on the cup doesn't show. The photo is only 494px wide,
-   so the cup is kept small enough to stay sharp on 2x screens. */
+/* Desktop: the cup is big and stands close under the headline, never over it (the user's call,
+   13 Dec 2026: overlaps were tried and dropped; a shallow one cut letters in half, a deep one hid
+   "Street 208.").
+   The hero's bottom edge cuts it just under the BLAƆK print, so the phone number printed lower on
+   the cup doesn't show. The photo is a 2x AI upscale (986px wide, Upscayl high-fidelity model) of
+   the 896px original: at most 26rem wide here, so it stays sharp on 2x screens. */
 .hero-cups {
   position: relative;
   z-index: 1;
   grid-column: 2;
   grid-row: 2;
   display: flex;
-  margin-top: clamp(var(--space-md), 6vh, 4rem);
+  container-type: inline-size; /* the steam is sized in cqw, the cup's width */
+  margin-top: var(--space-sm); /* close under the headline, never covering it */
   margin-bottom: -31%; /* the hot cup is 1.37 times as tall as wide: this hides its lowest 22% */
 }
 .hero-cup { display: block; height: auto; }
 .hero-cup-hot { width: 100%; filter: drop-shadow(0 2.5rem 2.5rem rgb(0 0 0 / .55)); }
+
+/* Steam (src/steam.js, a WebGL shader): as wide as the coffee, its bottom edge on the front of
+   the coffee (26% of the cup's width down the photo), so wisps leave the whole surface and rise
+   --steam above it. It loops: an exception to "nothing loops", the owner's call (13 Dec 2026). Hidden until the script draws it, so without
+   WebGL or with reduced motion the hero looks as before. */
+.hero-steam {
+  --steam: 72cqw;
+  position: absolute;
+  z-index: 1;
+  top: calc(26cqw - var(--steam));
+  left: 8cqw;
+  width: 84cqw;
+  height: var(--steam);
+  pointer-events: none;
+  opacity: 0;
+}
+.hero-steam.is-on { opacity: 1; }
 
 /* Hero motion: an exception to "never a fly-in, never parallax", the owner's call (11 Dec 2026).
    1. Once, on arrival: the headline settles in, then the cup is set down: it rises from behind
@@ -523,9 +553,17 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 { animation: hero-settle var(--duration-slow) var(--ease-settle) both; }
   .hero-cup-hot { animation: cup-set .55s var(--ease-settle) .15s both; }
+  /* The steam starts once the cup has landed, and sinks with it (the cup sinks 22% of its
+     height, 30% of its width). */
+  .hero-steam.is-on { animation: steam-in 1.2s ease-out .8s both; }
   @supports (animation-timeline: scroll()) {
     .hero-cup-hot {
       animation: cup-set .55s var(--ease-settle) .15s both, cup-sink linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 70vh;
+    }
+    .hero-steam.is-on {
+      animation: steam-in 1.2s ease-out .8s both, steam-sink linear both;
       animation-timeline: auto, scroll(root);
       animation-range: normal, 0 70vh;
     }
@@ -534,6 +572,8 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 @keyframes hero-settle { from { opacity: 0; translate: 0 .2em; } }
 @keyframes cup-set { from { translate: 0 45%; } }
 @keyframes cup-sink { to { transform: translateY(22%); } }
+@keyframes steam-in { from { opacity: 0; } }
+@keyframes steam-sink { to { transform: translateY(30cqw); } }
 
 .hero-facts {
   grid-column: 1;
@@ -542,7 +582,7 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
   display: flex;
   gap: var(--space-md);
   margin: 0;
-  padding-bottom: var(--space-xl);
+  padding-bottom: var(--hero-corner);
 }
 .hero-facts div + div { padding-left: var(--space-md); border-left: 1px solid var(--color-line-strong); }
 .hero-facts dt { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; }
@@ -554,10 +594,13 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
   grid-row: 2;
   align-self: end;
   justify-self: end;
-  padding-bottom: var(--space-xl);
+  padding-bottom: var(--hero-corner);
 }
-.hero-description { max-width: 24ch; color: var(--color-text-soft); font-size: var(--text-lg); line-height: var(--leading-body); }
-.hero-side .button { margin-top: var(--space-md); }
+/* The right corner mirrors the left one (the hours and address): a small muted label over a bold
+   line, then a quiet outline button, so the two corners frame the cup as a pair. */
+.hero-label { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; }
+.hero-description { margin-top: var(--space-3xs); font-size: var(--text-md); font-weight: 600; line-height: var(--leading-snug); }
+.hero-side .button { width: 100%; min-height: var(--control); margin-top: var(--space-sm); padding-block: var(--space-2xs); } /* as wide as the line, so the corner is one neat block */
 /* Small laptops: the side columns are narrow, so the two facts stack instead of sitting side by side. */
 @media (min-width: 901px) and (max-width: 1150px) {
   .hero-facts { flex-direction: column; gap: var(--space-sm); }
@@ -646,13 +689,18 @@ html:has(.menu-controls) { scroll-padding-top: 6rem; }
   /* The cup on the counter: the box's edge cuts it just under the BLAƆK print (78% down), hiding
      the phone number printed lower; the negative margin takes back the cut-off part. At under half
      the screen it stays under 494px on a 3x screen, so it stays sharp. */
-  .hero-cups { --cup: min(46vw, 16rem); grid-column: 1; grid-row: 3; align-self: end; justify-self: center; margin: var(--space-md) 0 0; overflow: clip; }
+  /* Cut only at the bottom (the counter edge), so the steam can rise above the cup. */
+  .hero-cups { --cup: min(46vw, 16rem); width: var(--cup); grid-column: 1; grid-row: 3; align-self: end; justify-self: center; margin: var(--space-md) 0 0; clip-path: inset(-100vh -50% 0 -50%); }
+  .hero-steam { --steam: 95cqw; } /* taller here: it rises past the button, in front of it (the user's call) */
   .hero-cup-hot { width: var(--cup); margin-bottom: calc(var(--cup) * -.301); filter: none; }
   /* The line and the button come straight under the headline, centred, inside the lit box. */
   .hero h1 { grid-row: 1; }
   .hero-side { grid-column: 1; grid-row: 2; justify-self: center; padding: var(--space-sm) 0 0; text-align: center; }
-  .hero-side .button { margin-top: var(--space-sm); }
-  .hero-description { max-width: none; font-size: var(--text-xl); }
+  /* Phones and tablets: the line and a solid button, centred under the headline (no label). */
+  .hero-label { display: none; }
+  .hero-side .button { width: fit-content; min-height: var(--control-lg); margin-top: var(--space-sm); padding-block: var(--space-xs); border-color: transparent; background: var(--button-bg); color: var(--button-text); }
+  .hero-side .button:hover, .hero-side .button:active { background: var(--button-hover); color: var(--button-text); }
+  .hero-description { margin-top: 0; color: var(--color-text-soft); font-size: var(--text-xl); font-weight: 400; line-height: var(--leading-body); }
   .hero-facts { grid-column: 1; grid-row: 4; padding-block: var(--space-lg) var(--space-xl); }
   .hero-facts { gap: var(--space-sm); }
   .hero-facts > div { flex: 1; }

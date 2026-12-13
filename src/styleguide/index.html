@@ -295,8 +295,9 @@
       </div>
       <p class="ds-note"><code>--duration-slow</code> (.32s) is only for the menu list: after a filter or search it fades out over <code>--duration-fast</code>, changes while hidden, then fades back in over .32s with an even curve, so the swap reads as one soft dip.</p>
       <p class="ds-note"><code>--ease-settle</code> starts fast and stops clean, with no bounce or overshoot. <code>--ease-spin</code> is the wheel's slow-down over 4.5s; the pointer flicks as each slice passes. Moves are a few pixels or a fade, never a fly-in, spin or zoom.</p>
-      <p class="ds-note">Never: text typing itself out, sections fading in on scroll, parallax, moving backgrounds, anything that loops (except the floating spin button and the waiting wheel's nudge, on purpose). When a phone asks for reduced motion, everything appears at once.</p>
+      <p class="ds-note">Never: text typing itself out, sections fading in on scroll, parallax, moving backgrounds, anything that loops (except the floating spin button, the waiting wheel's nudge and the hero's steam, on purpose). When a phone asks for reduced motion, everything appears at once.</p>
       <p class="ds-note">One exception to "never a fly-in, never parallax", the owner's call: the homepage hero. On arrival the headline settles in, then the cup is set down: it rises about half its height from behind the hero's bottom edge in .55s and stops clean. While the page scrolls, the cup sinks back behind that edge, up to a fifth of its height, so headline and cup separate into layers; it never moves on its own. Nothing else on the site does either.</p>
+      <p class="ds-note">Steam rises off the hero's coffee (owner's call, 13 Dec 2026): faint, warm off-white, drawn live by <code>steam.js</code>. It fades in once the cup has landed, passes behind the headline and the button, sinks with the cup, and stops drawing while off screen. With reduced motion, or without WebGL, there is no steam.</p>
     </section>
 
     <!-- 05 Components -->
@@ -370,7 +371,7 @@
       <div class="ds-demo">
         <a class="spin-float" href="#components"><span aria-hidden="true"></span><strong><small>Spin the wheel</small> Up to 80% off</strong></a>
       </div>
-      <p class="ds-note">Shown still here. On the site it slides up a second after load, then wiggles every few seconds while its icon turns. This is the one thing allowed to loop, a deliberate exception so the offer gets noticed.</p>
+      <p class="ds-note">Shown still here. On the site it slides up a second after load (on the homepage, once "Most ordered" comes into view, so it never covers the hero's "See the menu"), then wiggles every few seconds while its icon turns. This is the one thing allowed to loop, a deliberate exception so the offer gets noticed.</p>
 
       <p class="ds-label">Footer</p>
       <p class="ds-note">Every page ends with the same footer (<code>src/partials/page-end.html</code>): the wordmark, then Find us, Hours and Contact in muted text, and one bottom line with the copyright and "Review us on Google". Four columns on desktop, wordmark above three columns on tablets, one stack on phones. Links are underlined text, no icons. <em>No unnecessary complications.</em></p>

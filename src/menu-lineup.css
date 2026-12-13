@@ -50,7 +50,7 @@
   object-position: center bottom;
 }
 
-[data-menu-view="lineup"] .menu-drink h3 { margin-top: var(--space-xs); }
+[data-menu-view="lineup"] .menu-drink h3 { align-self: start; margin-top: var(--space-xs); }
 [data-menu-view="lineup"] .drink-forms { align-self: start; }
 
 /* Phones: one row per category that scrolls sideways, edge to edge. The next cup peeks in at the edge. */

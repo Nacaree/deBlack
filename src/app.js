@@ -131,6 +131,19 @@ if (menu) {
   }
 }
 
+// Homepage: the spin button waits until the "Most ordered" section is a quarter of the way up the
+// window (on tall screens its top already peeks in under the hero), so it never covers the hero's
+// "Full menu". A block, so these names stay out of the shared global scope.
+{
+  const spinFloat = document.querySelector('.spin-float');
+  const popular = document.querySelector('[aria-labelledby="popular-heading"]');
+  if (spinFloat && popular && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      spinFloat.classList.toggle('is-waiting', !entry.isIntersecting && entry.boundingClientRect.top > 0);
+    }, { rootMargin: '0px 0px -25% 0px' }).observe(popular);
+  }
+}
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(error => {

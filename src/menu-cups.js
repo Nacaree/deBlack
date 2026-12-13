@@ -3,6 +3,8 @@
 // 1. Every drink without a photo gets a cut-away drawing of its cup, layer by layer, drawn
 //    from RECIPES below. Without JavaScript the plain cup outline (menu-cups.css) stays.
 // 2. A drink that comes iced and hot has one entry; its "Iced / Hot" buttons swap the cup.
+//    A drink with kinds (Lemon Tea: green or red tea) also has a row of kind buttons that
+//    swap the cup the same way, through data-kind on the drink and on each cup.
 //
 // RECIPES ARE GUESSES until the owner checks them: a drawing should show what's really in
 // the drink. Layers go bottom to top; the numbers are shares of the
@@ -21,7 +23,8 @@ const RECIPES = {
   'ice-red-tea': { layers: [['red-tea', 100]], ice: true },
   'ice-fresh-milk': { layers: [['milk', 100]], ice: true },
   'ice-passion-milk': { layers: [['passion', 22], ['milk', 78]], ice: true },
-  'ice-lemon-tea': { layers: [['lemon-tea', 100]], ice: true, lemon: true },
+  'ice-green-lemon-tea': { layers: [['green-tea', 100]], ice: true, lemon: true },
+  'ice-red-lemon-tea': { layers: [['red-tea', 100]], ice: true, lemon: true },
 
   'hot-latte': { layers: [['espresso', 30], ['milk', 55], ['foam', 15]] },
   'hot-cappuccino': { layers: [['espresso', 30], ['milk', 35], ['foam', 35]] },
@@ -34,7 +37,8 @@ const RECIPES = {
   'hot-green-tea': { layers: [['green-tea', 100]] },
   'hot-red-tea': { layers: [['red-tea', 100]] },
   'hot-fresh-milk': { layers: [['milk', 100]] },
-  'hot-lemon-tea': { layers: [['lemon-tea', 100]], lemon: true },
+  'hot-green-lemon-tea': { layers: [['green-tea', 100]], lemon: true },
+  'hot-red-lemon-tea': { layers: [['red-tea', 100]], lemon: true },
 
   'strawberry-smoothie': { layers: [['strawberry-blend', 100]] },
   'blueberry-smoothie': { layers: [['blueberry-blend', 100]] },
@@ -141,6 +145,7 @@ if (drinkList) {
       const svg = draw(outline.dataset.recipe);
       svg.dataset.form = outline.dataset.form;
       svg.dataset.recipe = outline.dataset.recipe;
+      if (outline.dataset.kind) svg.dataset.kind = outline.dataset.kind;
       outline.replaceWith(svg);
     }
     showForm(drink, drink.dataset.show);
@@ -149,6 +154,8 @@ if (drinkList) {
   drinkList.addEventListener('click', event => {
     const button = event.target.closest('.drink-forms button[data-form]');
     if (button) showForm(button.closest('.menu-drink'), button.dataset.form);
+    const kindButton = event.target.closest('.drink-kinds button[data-kind]');
+    if (kindButton) showKind(kindButton.closest('.menu-drink'), kindButton.dataset.kind);
   });
 }
 
@@ -157,5 +164,13 @@ function showForm(drink, form) {
   drink.dataset.show = form;
   for (const button of drink.querySelectorAll('.drink-forms button')) {
     button.setAttribute('aria-pressed', String(button.dataset.form === form));
+  }
+}
+
+// Show one kind of a drink (green or red tea): its cups and its pressed button.
+function showKind(drink, kind) {
+  drink.dataset.kind = kind;
+  for (const button of drink.querySelectorAll('.drink-kinds button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.kind === kind));
   }
 }

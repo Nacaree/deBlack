@@ -144,66 +144,52 @@ if (menu) {
   }
 }
 
-// Homepage "What people say": one quote at a time. "Next" steps through them and wraps. Unless
-// reduced motion is on, they also move on by themselves (owner's call, 14 Dec 2026, an exception to
-// "nothing moves unless someone touches it"): the progress line fills along the divider and its end
-// brings the next quote. It holds while the section is off screen, the pointer is on it, the keyboard
-// is in it, or the pause button is pressed. Without JS every quote is listed.
+// Homepage "In their words": one quote at a time. "Next" steps through them and wraps. Nothing
+// changes on its own (the auto-play was removed, 15 Dec 2026). Without JS every quote is listed.
 {
   const quoteList = document.querySelector('.quotes');
   const quoteNav = document.querySelector('.quotes-nav');
   const quoteItems = quoteList ? [...quoteList.querySelectorAll('.quote')] : [];
   if (quoteNav && quoteItems.length > 1) {
     const section = quoteList.closest('section');
-    const foot = quoteList.parentElement.querySelector('.quotes-foot');
-    const progress = foot.querySelector('.quotes-progress');
-    const pause = quoteNav.querySelector('.quotes-pause');
     const count = quoteNav.querySelector('.quotes-count');
-    const autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = 0;
-    const hold = { inView: false, hover: false, focus: false, user: false };
-    const restartProgress = () => {
-      progress.classList.remove('is-running');
-      void progress.offsetWidth; // restart the CSS animation from the start
-      progress.classList.add('is-running');
-    };
     const showQuote = index => {
       current = index;
       quoteItems.forEach((item, i) => item.classList.toggle('is-current', i === index));
       count.textContent = `${index + 1} / ${quoteItems.length}`;
-      if (autoplay) restartProgress();
-    };
-    const updateHold = () => {
-      const held = !hold.inView || hold.hover || hold.focus || hold.user;
-      foot.classList.toggle('is-held', held);
-      // Announce the count only when a person changes it, not on every automatic turn.
-      count.setAttribute('aria-live', held ? 'polite' : 'off');
     };
     quoteList.classList.add('is-stepping');
     quoteNav.hidden = false;
     quoteNav.querySelector('.quotes-next').addEventListener('click', () => showQuote((current + 1) % quoteItems.length));
-    if (autoplay) {
-      foot.classList.add('is-auto');
-      pause.hidden = false;
-      progress.addEventListener('animationend', () => showQuote((current + 1) % quoteItems.length));
-      pause.addEventListener('click', () => {
-        hold.user = !hold.user;
-        pause.setAttribute('aria-pressed', String(hold.user));
-        pause.setAttribute('aria-label', hold.user ? 'Play quotes' : 'Pause quotes');
-        updateHold();
-      });
-      section.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hold.hover = true; updateHold(); } });
-      section.addEventListener('pointerleave', () => { hold.hover = false; updateHold(); });
-      section.addEventListener('focusin', () => { hold.focus = true; updateHold(); });
-      section.addEventListener('focusout', event => { if (!section.contains(event.relatedTarget)) { hold.focus = false; updateHold(); } });
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => { hold.inView = entry.isIntersecting; updateHold(); }, { threshold: .5 }).observe(quoteList);
-      } else {
-        hold.inView = true;
-      }
-    }
-    updateHold();
     showQuote(0);
+
+    // Prototype "Cards / Ledger / Ticket" switch (15 Dec 2026). Ledger and ticket list every review at
+    // once, so the stepping stops while they show. The choice is kept in localStorage.
+    const VIEWS = ['cards', 'ledger', 'stub'];
+    const viewSwitch = section.querySelector('.quotes-views');
+    const showView = view => {
+      const still = view !== 'cards';
+      for (const name of VIEWS) section.classList.toggle(`quotes-${name}`, name === view);
+      section.classList.toggle('is-static', still);
+      quoteList.classList.toggle('is-stepping', !still);
+      for (const button of viewSwitch.querySelectorAll('[data-view]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.view === view));
+      }
+      if (!still) showQuote(current);
+    };
+    if (viewSwitch) {
+      let saved = null;
+      try { saved = localStorage.getItem('deblack-quotes-view'); } catch { /* use the default */ }
+      if (VIEWS.includes(saved) && saved !== 'cards') showView(saved);
+      viewSwitch.hidden = false;
+      viewSwitch.addEventListener('click', event => {
+        const button = event.target.closest('[data-view]');
+        if (!button) return;
+        showView(button.dataset.view);
+        try { localStorage.setItem('deblack-quotes-view', button.dataset.view); } catch { /* still switches */ }
+      });
+    }
   }
 }
 

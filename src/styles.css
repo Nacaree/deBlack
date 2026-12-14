@@ -616,6 +616,63 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 .price-list-more > a span { font-size: var(--text-lg); transition: translate var(--duration-fast) var(--ease-settle); }
 .price-list-more > a:hover span, .price-list-more > a:active span { translate: 3px 0; }
 .price-list-more > a:hover, .price-list-more > a:active { color: var(--color-accent); }
+/* What people say: one customer's words at a time, set as big as a headline. Without JS every
+   quote shows, one under another; with JS, "Next" steps through them. Nothing changes on its own. */
+.home-quotes { border-top: 1px solid var(--color-line); }
+.quotes { display: grid; gap: var(--space-xl); margin: 0; padding: 0; list-style: none; }
+/* All quotes share one spot, so the space fits the longest and nothing below jumps when they change. */
+.quotes.is-stepping { gap: 0; }
+.quotes.is-stepping .quote { grid-area: 1 / 1; }
+.quotes.is-stepping .quote:not(.is-current) { visibility: hidden; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { max-width: 18ch; font: 700 var(--display-2)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; text-wrap: balance; }
+/* Hang the opening quote mark in the margin so the words line up with the heading. */
+.quote blockquote p::before { content: "\201C"; margin-left: -.45em; }
+.quote blockquote p::after { content: "\201D"; }
+.quote-by { margin-top: var(--space-sm); color: var(--color-text-muted); font-size: var(--text-md); font-weight: 600; }
+.quotes-foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md); max-width: 36rem; margin-top: var(--space-xl); padding-top: var(--space-sm); border-top: 1px solid var(--color-line); }
+.quotes-rating { margin-bottom: var(--space-lg); color: var(--color-text-muted); font-size: var(--text-md); }
+.quotes-rating strong { margin-right: var(--space-2xs); color: var(--color-text); font: 700 var(--display-4)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+/* Card look (trial, 14 Dec 2026): each review on a card, with its stars and the reviewer's initial;
+   the edges of two more cards peek out below, like a deck. Remove "quotes-cards" from the section to
+   go back to the big quote. */
+.star { width: 1em; height: 1em; fill: currentColor; vertical-align: -.1em; }
+.quotes-rating .star { width: .8em; height: .8em; }
+.quote-stars, .quote-avatar { display: none; }
+.quotes-cards .quotes { max-width: 36rem; }
+.quotes-cards .quote { padding: var(--space-lg); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); }
+.quotes-cards .quote-stars { display: flex; gap: var(--space-3xs); margin-bottom: var(--space-sm); color: var(--color-text); font-size: var(--text-lg); }
+.quotes-cards .quote-stars .is-off { color: var(--color-line-strong); }
+.quotes-cards .quote blockquote p { max-width: none; font-size: var(--display-3); }
+.quotes-cards .quote-by { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-md); }
+.quotes-cards .quote-avatar { display: grid; place-items: center; flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-surface-raised); color: var(--color-text); font-weight: 700; }
+.quotes-cards .quotes.is-stepping { position: relative; isolation: isolate; padding-bottom: var(--space-sm); }
+.quotes-cards .quotes.is-stepping::before, .quotes-cards .quotes.is-stepping::after { content: ""; position: absolute; z-index: -1; height: 4rem; border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); }
+.quotes-cards .quotes.is-stepping::before { inset: auto var(--space-sm) var(--space-2xs); }
+.quotes-cards .quotes.is-stepping::after { inset: auto var(--space-lg) 0; opacity: .6; }
+.quotes-cards .quotes-foot { margin-top: var(--space-lg); }
+
+/* Auto-play: a line fills along the divider over --quote-time; when it ends, the next quote shows.
+   It stops where it is while held (off screen, pointer or keyboard on it, or paused). */
+.quotes-foot { --quote-time: 7s; }
+.quotes-progress { position: absolute; top: -1px; left: 0; width: 100%; height: 1px; background: var(--color-text); transform: scaleX(0); transform-origin: left; }
+.quotes-foot:not(.is-auto) .quotes-progress { display: none; }
+.quotes-progress.is-running { animation: quote-progress var(--quote-time) linear forwards; }
+.quotes-foot.is-held .quotes-progress { animation-play-state: paused; }
+@keyframes quote-progress { to { transform: scaleX(1); } }
+.quotes-pause { width: var(--control-lg); padding: 0; }
+.quotes-pause[hidden] { display: none; }
+.quotes-pause svg { width: 1rem; height: 1rem; fill: currentColor; }
+.quotes-pause .icon-play, .quotes-pause[aria-pressed="true"] .icon-pause { display: none; }
+.quotes-pause[aria-pressed="true"] .icon-play { display: inline; }
+.quotes-nav { display: flex; align-items: center; gap: var(--space-sm); }
+.quotes-nav[hidden] { display: none; }
+.quotes-count { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .quotes.is-stepping .quote.is-current { animation: quote-in var(--duration-fast) var(--ease-settle); }
+}
+@keyframes quote-in { from { opacity: 0; } }
+
 .visit-details { margin-block: 0 var(--space-lg); }
 .visit-details div { display: grid; grid-template-columns: 4.7rem 1fr; gap: var(--space-sm); padding-block: var(--space-2xs); line-height: 1.45; }
 .visit-details dt { font-weight: 700; }

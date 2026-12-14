@@ -297,6 +297,7 @@
       <p class="ds-note"><code>--ease-settle</code> starts fast and stops clean, with no bounce or overshoot. <code>--ease-spin</code> is the wheel's slow-down over 4.5s; the pointer flicks as each slice passes. Moves are a few pixels or a fade, never a fly-in, spin or zoom.</p>
       <p class="ds-note">Never: text typing itself out, sections fading in on scroll, parallax, moving backgrounds, anything that loops (except the floating spin button, the waiting wheel's nudge and the hero's steam, on purpose). When a phone asks for reduced motion, everything appears at once.</p>
       <p class="ds-note">One exception to "never a fly-in, never parallax", the owner's call: the homepage hero. On arrival the headline settles in, then the cup is set down: it rises about half its height from behind the hero's bottom edge in .55s and stops clean. While the page scrolls, the cup sinks back behind that edge, up to a fifth of its height, so headline and cup separate into layers; it never moves on its own. Nothing else on the site does either.</p>
+      <p class="ds-note">The homepage quotes move on by themselves (owner's call, 14 Dec 2026): a new one every 7 seconds, timed by a line that fills along the divider. They hold while off screen, under the pointer, in keyboard focus, or paused with the pause button (needed: moving text must be stoppable). With reduced motion they never move by themselves.</p>
       <p class="ds-note">Steam rises off the hero's coffee (owner's call, 13 Dec 2026): faint, warm off-white, drawn live by <code>steam.js</code>. It fades in once the cup has landed, passes behind the headline and the button, sinks with the cup, and stops drawing while off screen. With reduced motion, or without WebGL, there is no steam.</p>
     </section>
 
@@ -353,6 +354,24 @@
       <p class="ds-note">Left: rows that link to the menu (homepage). Right: plain rows (menu). The price always sits beside the name. <em>Honest pricing. Consistency over trends.</em></p>
       <p class="ds-note">Prototype menu. <strong>One entry per drink:</strong> a drink that comes iced and hot has one entry, with two price rows (Iced, Hot) that also switch its cup; the chosen row is filled. A drink that comes one way says so ("Hot only"). <strong>What's in the cup:</strong> a drink with a photo shows its cup cut out from the background (<code>img/cups/&lt;form&gt;-&lt;drink&gt;.webp</code>); one without gets a cut-away drawing of its cup, layer by layer, from the recipe table in <code>menu-cups.js</code>. No ingredients are listed (owner's call). The drawings use the <code>--ink-*</code> colors in <code>menu-cups.css</code>: muted, the only colors outside the palette, because like the photos they show the drink.</p>
       <p class="ds-note">Two layouts, switched by "Lineup / Grid" beside the menu headline (<code>menu-views.js</code>). <strong>Lineup</strong> (<code>menu-lineup.css</code>): cups at one width on one shared line, names and prices lined up across a row; one sideways-scrolling row per category on phones. <strong>Grid</strong> (<code>menu-sheet.css</code>): tiles separated by hairlines, like a contact sheet; two to a row on phones.</p>
+
+      <p class="ds-label">Customer quote</p>
+      <div class="ds-demo quotes-cards" style="display: block">
+        <svg hidden><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 6.1 6.56.86-4.8 4.62 1.2 6.52L12 17.4l-5.9 3.2 1.2-6.52-4.8-4.62 6.56-.86z"/></symbol></svg>
+        <p class="quotes-rating"><strong>4.7 <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></strong> 120 Google reviews · Dec 2026</p>
+        <ol class="quotes">
+          <li class="quote">
+            <p class="quote-stars" role="img" aria-label="4 out of 5 stars"><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star is-off" viewBox="0 0 24 24"><use href="#star"/></svg></p>
+            <blockquote><p>Fast, strong, no fuss.</p></blockquote>
+            <p class="quote-by"><span class="quote-avatar" aria-hidden="true">D</span>Dara · Google review</p>
+          </li>
+        </ol>
+        <div class="quotes-foot">
+          <a class="text-link" href="#components">Read all 120 reviews on Google</a>
+          <div class="quotes-nav"><span class="quotes-count">1 / 3</span><button class="button button-outline" type="button">Next<span aria-hidden="true">→</span></button></div>
+        </div>
+      </div>
+      <p class="ds-note">Homepage, "What people say". One review at a time on a card (trial; remove <code>quotes-cards</code> from the section for the big quote alone): the review's stars, the words in headline type, the reviewer's initial, credited "Name · Google review". "Next" steps through the quotes; they also move on by themselves every 7 seconds (see Motion), with a pause button. The Google rating comes first, with the month it was read (update it every month or two); a link to all the reviews on Google comes last. Only reviews the reviewer agreed to share, word for word. No review photos. No reviews or rating in the page's search-engine data (Google calls them self-serving). Stars are drawn (the <code>#star</code> symbol), never the ★ character, which every device draws differently. <em>Honest. Reserved.</em></p>
 
       <p class="ds-label">Prize ticket</p>
       <div class="ds-demo">

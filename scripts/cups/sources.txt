@@ -1,0 +1,28 @@
+# Which photo each menu cup is cut from. Used by: make-cup.sh --all
+# <cup name>  <photo>
+# Paths are from the repo root. git:<commit>:<path> reads a photo from git history.
+# copy:<path> resizes a finished cut-out instead (read only).
+blueberry-smoothie   brand/photos/IMG_5689.JPG
+chocolate-frappe     brand/photos/IMG_5690.JPG
+hot-americano        copy:src/img/hero-cup.webp
+hot-cappuccino       brand/photos/IMG_5672.PNG
+hot-caramel-latte    brand/photos/IMG_5674.PNG
+hot-latte            git:77bb24e^:src/img/drinks/hot-1.webp
+hot-vanilla-latte    brand/photos/IMG_5673.PNG
+ice-americano        brand/photos/IMG_5669.JPG
+ice-cappuccino       brand/photos/IMG_5667.JPG
+ice-chocolate        git:77bb24e^:src/img/drinks/ice-1.webp
+ice-fresh-milk       brand/photos/IMG_5682.JPG
+ice-green-lemon-tea  brand/photos/IMG_5675.JPG
+ice-green-tea        brand/photos/2026-12-14 17.29.08.jpg
+ice-latte            brand/photos/IMG_5666.JPG
+ice-matcha           brand/photos/IMG_5680.JPG
+ice-mocha            brand/photos/IMG_5668.JPG
+ice-passion-milk     brand/photos/IMG_5678.JPG
+latte-frappe         brand/photos/IMG_5685.JPG
+lemon-soda           brand/photos/IMG_5681.JPG
+matcha-frappe        brand/photos/IMG_5683.JPG
+mocha-frappe         brand/photos/IMG_5684.JPG
+red-tea-frappe       brand/photos/IMG_5687.JPG
+strawberry-smoothie  brand/photos/IMG_5686.JPG
+vanilla-frappe       brand/photos/IMG_5691.JPG

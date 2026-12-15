@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="robots" content="noindex">
+  <title>Page Not Found | DE BLACK Coffee</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preload" href="/fonts/nunito-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- include:site-header -->
+
+  <main id="main" class="not-found">
+    <div class="shell not-found-inner">
+      <!-- The menu's plastic cup outline (menu-cups.css), with nothing in it. -->
+      <svg class="not-found-cup" viewBox="0 0 100 170" aria-hidden="true"><path d="M2 4h96v8H2zM6 12l13 155h62l13-155"/></svg>
+      <p class="eyebrow">Error 404</p>
+      <h1>This cup is <em>empty.</em></h1>
+      <p class="not-found-text">The page you're looking for isn't here. The link may be wrong, or the page has moved. The coffee is still on Street 208.</p>
+      <!-- if-reviewed -->
+      <p class="not-found-km" lang="km">{{km:notFound.title}} {{km:notFound.text}}</p>
+      <!-- /if-reviewed -->
+      <div class="not-found-actions">
+        <a class="button button-primary" href="/menu/">See the menu</a>
+        <a class="button button-outline" href="/">Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- include:page-end -->
+</body>
+</html>

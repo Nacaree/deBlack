@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
-  <title>Drinks Menu | DE BLACK Coffee, Phnom Penh</title>
-  <meta name="description" content="Coffee, tea, smoothies, frappes and sodas at DE BLACK Coffee. Prices range from $1.25 to $2.00.">
-  <meta property="og:title" content="Drinks Menu | DE BLACK Coffee, Phnom Penh">
-  <meta property="og:description" content="From iced lattes and matcha to smoothies and sodas.">
+  <title>{{menu.title}}</title>
+  <meta name="description" content="{{menu.description}}">
+  <meta property="og:title" content="{{menu.title}}">
+  <meta property="og:description" content="{{menu.ogDescription}}">
   <meta property="og:type" content="website">
   <meta property="og:image" content="/img/og-street-208.webp">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -22,32 +22,32 @@
   <script src="/menu-cups.js" defer></script>
 </head>
 <body class="menu-page" data-menu-view="lineup">
-  <a class="skip-link" href="#main">Skip to menu</a>
+  <a class="skip-link" href="#main">{{menu.skip}}</a>
   <!-- include:site-header -->
 
   <main id="main">
     <section class="menu-intro" aria-labelledby="menu-heading">
       <div class="shell menu-intro-inner">
-        <h1 id="menu-heading">The <em>menu.</em></h1>
-        <div class="menu-views" role="group" aria-label="Menu view" hidden>
-          <button type="button" class="chip" data-view="lineup" aria-pressed="true">Lineup</button>
-          <button type="button" class="chip" data-view="sheet" aria-pressed="false">Grid</button>
+        <h1 id="menu-heading">{{menu.heading}}</h1>
+        <div class="menu-views" role="group" aria-label="{{menu.view}}" hidden>
+          <button type="button" class="chip" data-view="lineup" aria-pressed="true">{{menu.viewLineup}}</button>
+          <button type="button" class="chip" data-view="sheet" aria-pressed="false">{{menu.viewGrid}}</button>
         </div>
       </div>
     </section>
 
     <div class="menu-controls" id="menu-drinks">
       <div class="shell menu-controls-inner">
-        <nav class="menu-filters" aria-label="Drink categories">
-          <a href="#menu-drinks" data-category="" hidden>All drinks</a>
-          <a href="#iced-hot" data-category="iced-hot">Iced &amp; hot</a>
-          <a href="#blend" data-category="blend">Smoothie &amp; Frappe</a>
-          <a href="#soda" data-category="soda">Soda</a>
+        <nav class="menu-filters" aria-label="{{menu.categories}}">
+          <a href="#menu-drinks" data-category="" hidden>{{menu.all}}</a>
+          <a href="#iced-hot" data-category="iced-hot">{{menu.icedHot}}</a>
+          <a href="#blend" data-category="blend">{{menu.blend}}</a>
+          <a href="#soda" data-category="soda">{{menu.soda}}</a>
         </nav>
         <label class="menu-search" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
-          <span class="visually-hidden">Search drinks</span>
-          <input type="search" placeholder="Search drinks" spellcheck="false">
+          <span class="visually-hidden">{{menu.search}}</span>
+          <input type="search" placeholder="{{menu.search}}" spellcheck="false">
         </label>
       </div>
     </div>
@@ -55,13 +55,13 @@
     <div class="shell menu-content">
       <p class="visually-hidden" id="menu-status" role="status" aria-atomic="true"></p>
       <div class="menu-empty" id="menu-empty" hidden>
-        <h2>No drinks found</h2>
-        <p>Try a different drink or clear the filters.</p>
-        <button type="button" class="button button-outline" data-reset-menu>Clear filters</button>
+        <h2>{{menu.emptyTitle}}</h2>
+        <p>{{menu.emptyText}}</p>
+        <button type="button" class="button button-outline" data-reset-menu>{{menu.clear}}</button>
       </div>
       <section class="menu-section" id="iced-hot" aria-labelledby="iced-hot-heading">
         <div class="menu-section-heading">
-          <h2 id="iced-hot-heading">Iced &amp; hot</h2>
+          <h2 id="iced-hot-heading">{{menu.icedHot}}</h2>
         </div>
         <ul class="menu-list">
           <li class="menu-drink" id="latte" data-show="ice">
@@ -69,10 +69,10 @@
               <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="720" height="1216" loading="lazy">
               <img class="cup" data-form="hot" src="/img/cups/hot-latte.webp" alt="" width="720" height="969" loading="lazy">
             </div>
-            <h3>Latte</h3>
-            <div class="drink-forms" role="group" aria-label="Latte: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.latte}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.latte}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="cappuccino" data-show="ice">
@@ -80,28 +80,28 @@
               <img class="cup" data-form="ice" src="/img/cups/ice-cappuccino.webp" alt="" width="720" height="1212" loading="lazy">
               <img class="cup" data-form="hot" src="/img/cups/hot-cappuccino.webp" alt="" width="720" height="1033" loading="lazy">
             </div>
-            <h3>Cappuccino</h3>
-            <div class="drink-forms" role="group" aria-label="Cappuccino: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.cappuccino}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.cappuccino}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="espresso" data-show="hot">
             <div class="cup-stage">
               <span class="cup cup-outline" data-form="hot" data-recipe="hot-espresso" aria-hidden="true"></span>
             </div>
-            <h3>Espresso</h3>
-            <p class="drink-forms"><span class="drink-form">Hot <span class="price">$1.50</span></span></p>
+            <h3>{{dual:drink.espresso}}</h3>
+            <p class="drink-forms"><span class="drink-form">{{menu.hot}} <span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="americano" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/ice-americano.webp" alt="" width="720" height="1275" loading="lazy">
               <img class="cup" data-form="hot" src="/img/cups/hot-americano.webp" alt="" width="720" height="989" loading="lazy">
             </div>
-            <h3>Americano</h3>
-            <div class="drink-forms" role="group" aria-label="Americano: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.americano}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.americano}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="mocha" data-show="ice">
@@ -109,10 +109,10 @@
               <img class="cup" data-form="ice" src="/img/cups/ice-mocha.webp" alt="" width="720" height="1203" loading="lazy">
               <span class="cup cup-outline" data-form="hot" data-recipe="hot-mocha" aria-hidden="true"></span>
             </div>
-            <h3>Mocha</h3>
-            <div class="drink-forms" role="group" aria-label="Mocha: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.75</span></button>
+            <h3>{{dual:drink.mocha}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.mocha}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.75</span></button>
             </div>
           </li>
           <li class="menu-drink" id="vanilla-latte" data-show="ice">
@@ -120,10 +120,10 @@
               <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="720" height="1216" loading="lazy">
               <img class="cup" data-form="hot" src="/img/cups/hot-vanilla-latte.webp" alt="" width="720" height="1045" loading="lazy">
             </div>
-            <h3>Vanilla Latte</h3>
-            <div class="drink-forms" role="group" aria-label="Vanilla Latte: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.vanilla-latte}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.vanilla-latte}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="caramel-latte" data-show="ice">
@@ -131,28 +131,28 @@
               <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="720" height="1216" loading="lazy">
               <img class="cup" data-form="hot" src="/img/cups/hot-caramel-latte.webp" alt="" width="720" height="1058" loading="lazy">
             </div>
-            <h3>Caramel Latte</h3>
-            <div class="drink-forms" role="group" aria-label="Caramel Latte: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.75</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.caramel-latte}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.caramel-latte}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.75</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="matcha" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/ice-matcha.webp" alt="" width="720" height="1176" loading="lazy">
             </div>
-            <h3>Matcha</h3>
-            <p class="drink-forms"><span class="drink-form">Iced <span class="price">$1.50</span></span></p>
+            <h3>{{dual:drink.matcha}}</h3>
+            <p class="drink-forms"><span class="drink-form">{{menu.iced}} <span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="chocolate" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/ice-chocolate.webp" alt="" width="720" height="1096" loading="lazy">
               <span class="cup cup-outline" data-form="hot" data-recipe="hot-chocolate" aria-hidden="true"></span>
             </div>
-            <h3>Chocolate</h3>
-            <div class="drink-forms" role="group" aria-label="Chocolate: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.chocolate}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.chocolate}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="green-tea" data-show="ice">
@@ -160,10 +160,10 @@
               <img class="cup" data-form="ice" src="/img/cups/ice-green-tea.webp" alt="" width="720" height="1206" loading="lazy">
               <span class="cup cup-outline" data-form="hot" data-recipe="hot-green-tea" aria-hidden="true"></span>
             </div>
-            <h3>Green Tea</h3>
-            <div class="drink-forms" role="group" aria-label="Green Tea: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.green-tea}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.green-tea}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="red-tea" data-show="ice">
@@ -171,10 +171,10 @@
               <span class="cup cup-outline" data-form="ice" data-recipe="ice-red-tea" aria-hidden="true"></span>
               <span class="cup cup-outline" data-form="hot" data-recipe="hot-red-tea" aria-hidden="true"></span>
             </div>
-            <h3>Red Tea</h3>
-            <div class="drink-forms" role="group" aria-label="Red Tea: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.red-tea}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.red-tea}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="fresh-milk" data-show="ice">
@@ -182,18 +182,18 @@
               <img class="cup" data-form="ice" src="/img/cups/ice-fresh-milk.webp" alt="" width="720" height="1214" loading="lazy">
               <span class="cup cup-outline" data-form="hot" data-recipe="hot-fresh-milk" aria-hidden="true"></span>
             </div>
-            <h3>Fresh Milk</h3>
-            <div class="drink-forms" role="group" aria-label="Fresh Milk: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.50</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.50</span></button>
+            <h3>{{dual:drink.fresh-milk}}</h3>
+            <div class="drink-forms" role="group" aria-label="{{drink.fresh-milk}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.50</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.50</span></button>
             </div>
           </li>
           <li class="menu-drink" id="passion-milk" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/ice-passion-milk.webp" alt="" width="720" height="1214" loading="lazy">
             </div>
-            <h3>Passion Milk</h3>
-            <p class="drink-forms"><span class="drink-form">Iced <span class="price">$1.50</span></span></p>
+            <h3>{{dual:drink.passion-milk}}</h3>
+            <p class="drink-forms"><span class="drink-form">{{menu.iced}} <span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="lemon-tea" data-show="ice" data-kind="green">
             <div class="cup-stage">
@@ -203,134 +203,134 @@
               <span class="cup cup-outline" data-form="hot" data-kind="red" data-recipe="hot-red-lemon-tea" aria-hidden="true"></span>
             </div>
             <div class="drink-name">
-              <h3>Lemon Tea</h3>
-              <div class="drink-kinds" role="group" aria-label="Lemon Tea: green or red tea">
-                <button type="button" data-kind="green" aria-pressed="true">Green</button>
-                <button type="button" data-kind="red" aria-pressed="false">Red</button>
+              <h3>{{dual:drink.lemon-tea}}</h3>
+              <div class="drink-kinds" role="group" aria-label="{{drink.lemon-tea}}: {{menu.greenOrRed}}">
+                <button type="button" data-kind="green" aria-pressed="true">{{menu.green}}</button>
+                <button type="button" data-kind="red" aria-pressed="false">{{menu.red}}</button>
               </div>
             </div>
-            <div class="drink-forms" role="group" aria-label="Lemon Tea: iced or hot">
-              <button type="button" data-form="ice" aria-pressed="true">Iced <span class="price">$1.25</span></button>
-              <button type="button" data-form="hot" aria-pressed="false">Hot <span class="price">$1.25</span></button>
+            <div class="drink-forms" role="group" aria-label="{{drink.lemon-tea}}: {{menu.icedOrHot}}">
+              <button type="button" data-form="ice" aria-pressed="true">{{menu.iced}} <span class="price">$1.25</span></button>
+              <button type="button" data-form="hot" aria-pressed="false">{{menu.hot}} <span class="price">$1.25</span></button>
             </div>
           </li>
         </ul>
       </section>
       <section class="menu-section" id="blend" aria-labelledby="blend-heading">
         <div class="menu-section-heading">
-          <h2 id="blend-heading">Smoothie &amp; Frappe</h2>
+          <h2 id="blend-heading">{{menu.blend}}</h2>
         </div>
         <ul class="menu-list">
           <li class="menu-drink" id="latte-frappe" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/latte-frappe.webp" alt="" width="720" height="1192" loading="lazy">
             </div>
-            <h3>Latte Frappe</h3>
+            <h3>{{dual:drink.latte-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="mocha-frappe" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/mocha-frappe.webp" alt="" width="720" height="1193" loading="lazy">
             </div>
-            <h3>Mocha Frappe</h3>
+            <h3>{{dual:drink.mocha-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="strawberry-smoothie" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/strawberry-smoothie.webp" alt="" width="720" height="1294" loading="lazy">
             </div>
-            <h3>Strawberry Smoothie</h3>
+            <h3>{{dual:drink.strawberry-smoothie}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="blueberry-smoothie" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/blueberry-smoothie.webp" alt="" width="720" height="1254" loading="lazy">
             </div>
-            <h3>Blueberry Smoothie</h3>
+            <h3>{{dual:drink.blueberry-smoothie}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="passion-smoothie" data-show="ice">
             <div class="cup-stage">
               <span class="cup cup-outline" data-form="ice" data-recipe="passion-smoothie" aria-hidden="true"></span>
             </div>
-            <h3>Passion Smoothie</h3>
+            <h3>{{dual:drink.passion-smoothie}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="matcha-frappe" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/matcha-frappe.webp" alt="" width="720" height="1298" loading="lazy">
             </div>
-            <h3>Matcha Frappe</h3>
+            <h3>{{dual:drink.matcha-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.50</span></span></p>
           </li>
           <li class="menu-drink" id="vanilla-frappe" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/vanilla-frappe.webp" alt="" width="720" height="1257" loading="lazy">
             </div>
-            <h3>Vanilla Frappe</h3>
+            <h3>{{dual:drink.vanilla-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="caramel-frappe" data-show="ice">
             <div class="cup-stage">
               <span class="cup cup-outline" data-form="ice" data-recipe="caramel-frappe" aria-hidden="true"></span>
             </div>
-            <h3>Caramel Frappe</h3>
+            <h3>{{dual:drink.caramel-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="chocolate-frappe" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/chocolate-frappe.webp" alt="" width="720" height="1256" loading="lazy">
             </div>
-            <h3>Chocolate Frappe</h3>
+            <h3>{{dual:drink.chocolate-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="red-tea-frappe" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/red-tea-frappe.webp" alt="" width="720" height="1258" loading="lazy">
             </div>
-            <h3>Red Tea Frappe</h3>
+            <h3>{{dual:drink.red-tea-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="green-tea-frappe" data-show="ice">
             <div class="cup-stage">
               <span class="cup cup-outline" data-form="ice" data-recipe="green-tea-frappe" aria-hidden="true"></span>
             </div>
-            <h3>Green Tea Frappe</h3>
+            <h3>{{dual:drink.green-tea-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
         </ul>
       </section>
       <section class="menu-section" id="soda" aria-labelledby="soda-heading">
         <div class="menu-section-heading">
-          <h2 id="soda-heading">Soda</h2>
+          <h2 id="soda-heading">{{menu.soda}}</h2>
         </div>
         <ul class="menu-list">
           <li class="menu-drink" id="strawberry-soda" data-show="ice">
             <div class="cup-stage">
               <span class="cup cup-outline" data-form="ice" data-recipe="strawberry-soda" aria-hidden="true"></span>
             </div>
-            <h3>Strawberry Soda</h3>
+            <h3>{{dual:drink.strawberry-soda}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="blueberry-soda" data-show="ice">
             <div class="cup-stage">
               <span class="cup cup-outline" data-form="ice" data-recipe="blueberry-soda" aria-hidden="true"></span>
             </div>
-            <h3>Blueberry Soda</h3>
+            <h3>{{dual:drink.blueberry-soda}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="passion-soda" data-show="ice">
             <div class="cup-stage">
               <span class="cup cup-outline" data-form="ice" data-recipe="passion-soda" aria-hidden="true"></span>
             </div>
-            <h3>Passion Soda</h3>
+            <h3>{{dual:drink.passion-soda}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="lemon-soda" data-show="ice">
             <div class="cup-stage">
               <img class="cup" data-form="ice" src="/img/cups/lemon-soda.webp" alt="" width="720" height="1099" loading="lazy">
             </div>
-            <h3>Lemon Soda</h3>
+            <h3>{{dual:drink.lemon-soda}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
         </ul>
@@ -339,6 +339,6 @@
   </main>
 
   <!-- include:page-end -->
-  <a class="spin-float" href="/spin/"><span aria-hidden="true"></span><strong><small>Spin the wheel</small> Up to 80% off</strong></a>
+  <a class="spin-float" href="/spin/"><span aria-hidden="true"></span><strong><small>{{site.spinSmall}}</small> {{site.spinOffer}}</strong></a>
 </body>
 </html>

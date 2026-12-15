@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
-  <title>DE BLACK Coffee | Street 208, Phnom Penh</title>
+  <title>{{home.title}}</title>
   <meta name="description"
-    content="Find DE BLACK Coffee on Street 208 in Phnom Penh. Coffee, tea, frappes and sodas from $1.25 to $2.00. Open Monday to Saturday 7:00 AM to 6:30 PM, Sunday 10:00 AM to 6:30 PM.">
-  <meta property="og:title" content="DE BLACK Coffee | Street 208, Phnom Penh">
-  <meta property="og:description" content="Coffee, tea and frappes on Street 208. Open Monday to Saturday from 7:00 AM, Sunday from 10:00 AM, until 6:30 PM.">
+    content="{{home.description}}">
+  <meta property="og:title" content="{{home.title}}">
+  <meta property="og:description" content="{{home.ogDescription}}">
   <meta property="og:type" content="website">
   <meta property="og:image" content="/img/og-street-208.webp">
-  <meta property="og:image:alt" content="A DE BLACK iced tea on the shop's window ledge">
+  <meta property="og:image:alt" content="{{site.ogImageAlt}}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="preload" href="/fonts/nunito-sans-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,39 +40,46 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{{site.skip}}</a>
   <!-- include:site-header -->
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="shell hero-inner">
-        <h1 id="hero-heading">Coffee on<br><em>Street 208.</em></h1>
+        <h1 id="hero-heading">{{home.hero}}</h1>
         <div class="hero-cups">
           <canvas class="hero-steam" aria-hidden="true"></canvas>
           <img class="hero-cup hero-cup-hot" src="/img/hero-cup.webp" width="986" height="1355"
-            alt="A hot black coffee in a white BLAƆK paper cup" fetchpriority="high">
+            alt="{{home.heroCupAlt}}" fetchpriority="high">
         </div>
         <dl class="hero-facts">
-          <div><dt>Open</dt><dd>7:00 AM – 6:30 PM<span>Sundays from 10:00 AM</span></dd></div>
-          <div><dt>Find us</dt><dd>Street 208<span>Samdach Chakrei Ponn St.</span></dd></div>
+          <div><dt>{{home.open}}</dt><dd>{{home.openHours}}</dd></div>
+          <div><dt>{{site.findUs}}</dt><dd>{{home.street}}</dd></div>
         </dl>
         <div class="hero-side">
-          <p class="hero-label">Menu</p>
-          <p class="hero-description">Real coffee, fair prices.</p>
-          <a class="button button-outline" href="/menu/">Full menu</a>
+          <p class="hero-label">{{site.menu}}</p>
+          <p class="hero-description">{{home.tagline}}</p>
+          <a class="button button-outline" href="/menu/">{{home.fullMenu}}</a>
         </div>
       </div>
     </section>
 
-    <section class="home-section" aria-labelledby="popular-heading">
+    <section class="home-section home-popular" aria-labelledby="popular-heading">
       <div class="shell home-section-inner">
-        <h2 class="home-heading" id="popular-heading">Most ordered</h2>
+        <div class="home-head">
+          <h2 class="home-heading" id="popular-heading">{{home.popular}}</h2>
+          <!-- Prototype: compare the price list with three cups. Pick one and delete the other before launch. -->
+          <div class="view-switch popular-views" role="group" aria-label="{{home.popularView}}" hidden>
+            <button type="button" class="chip" data-view="list" aria-pressed="true">{{home.viewList}}</button>
+            <button type="button" class="chip" data-view="cups" aria-pressed="false">{{home.viewCups}}</button>
+          </div>
+        </div>
         <div>
           <ul class="menu-list price-list">
-            <li class="menu-drink"><a href="/menu/#latte"><h3>Iced Latte</h3><span>$1.50</span></a></li>
-            <li class="menu-drink"><a href="/menu/#americano"><h3>Iced Americano</h3><span>$1.50</span></a></li>
-            <li class="menu-drink"><a href="/menu/#lemon-tea"><h3>Iced Lemon Tea</h3><span>$1.25</span></a></li>
-            <li class="menu-drink price-list-more"><a href="/menu/">See other drinks<span aria-hidden="true">→</span></a></li>
+            <li class="menu-drink"><a href="/menu/#latte"><img class="popular-cup" src="/img/cups/ice-latte.webp" alt="" width="720" height="1216" loading="lazy"><h3>{{dual:home.icedLatte}}</h3><span>$1.50</span></a></li>
+            <li class="menu-drink"><a href="/menu/#americano"><img class="popular-cup" src="/img/cups/ice-americano.webp" alt="" width="720" height="1275" loading="lazy"><h3>{{dual:home.icedAmericano}}</h3><span>$1.50</span></a></li>
+            <li class="menu-drink"><a href="/menu/#lemon-tea"><img class="popular-cup" src="/img/cups/ice-green-lemon-tea.webp" alt="" width="720" height="1230" loading="lazy"><h3>{{dual:home.icedLemonTea}}</h3><span>$1.25</span></a></li>
+            <li class="menu-drink price-list-more"><a href="/menu/">{{home.otherDrinks}}<span aria-hidden="true">→</span></a></li>
           </ul>
         </div>
       </div>
@@ -84,39 +91,39 @@
     <section class="home-section home-quotes quotes-cards" aria-labelledby="quotes-heading">
       <svg hidden><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 6.1 6.56.86-4.8 4.62 1.2 6.52L12 17.4l-5.9 3.2 1.2-6.52-4.8-4.62 6.56-.86z"/></symbol></svg>
       <div class="shell home-section-inner">
-        <div class="quotes-head">
-          <h2 class="home-heading" id="quotes-heading">In their words</h2>
+        <div class="home-head">
+          <h2 class="home-heading" id="quotes-heading">{{home.quotes}}</h2>
           <!-- Prototype: compare three looks of the same reviews. Pick one and delete the others before launch. -->
-          <div class="view-switch quotes-views" role="group" aria-label="Reviews view" hidden>
-            <button type="button" class="chip" data-view="cards" aria-pressed="true">Cards</button>
-            <button type="button" class="chip" data-view="ledger" aria-pressed="false">Ledger</button>
-            <button type="button" class="chip" data-view="stub" aria-pressed="false">Ticket</button>
+          <div class="view-switch quotes-views" role="group" aria-label="{{home.quotesView}}" hidden>
+            <button type="button" class="chip" data-view="cards" aria-pressed="true">{{home.viewCards}}</button>
+            <button type="button" class="chip" data-view="ledger" aria-pressed="false">{{home.viewLedger}}</button>
+            <button type="button" class="chip" data-view="stub" aria-pressed="false">{{home.viewTicket}}</button>
           </div>
         </div>
         <div>
-          <p class="quotes-rating"><strong>4.9 <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></strong> 17 Google reviews · Dec 2026</p>
+          <p class="quotes-rating"><strong>4.9 <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></strong> {{home.rating}}</p>
           <ol class="quotes">
             <li class="quote">
-              <p class="quote-stars" role="img" aria-label="4 out of 5 stars"><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star is-off" viewBox="0 0 24 24"><use href="#star"/></svg></p>
-              <blockquote><p>Good coffee for people like drinking strong coffee.</p></blockquote>
-              <p class="quote-by"><span class="quote-avatar" aria-hidden="true">S</span>Seyhak · Google review</p>
+              <p class="quote-stars" role="img" aria-label="{{home.stars4}}"><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star is-off" viewBox="0 0 24 24"><use href="#star"/></svg></p>
+              <blockquote lang="en"><p>Good coffee for people like drinking strong coffee.</p></blockquote>
+              <p class="quote-by"><span class="quote-avatar" aria-hidden="true">S</span>Seyhak · {{home.googleReview}}</p>
             </li>
             <li class="quote">
-              <p class="quote-stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg></p>
-              <blockquote><p>A charming place with friendly service.</p></blockquote>
-              <p class="quote-by"><span class="quote-avatar" aria-hidden="true">L</span>Lukasz · Google review, translated from Polish</p>
+              <p class="quote-stars" role="img" aria-label="{{home.stars5}}"><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg></p>
+              <blockquote lang="en"><p>A charming place with friendly service.</p></blockquote>
+              <p class="quote-by"><span class="quote-avatar" aria-hidden="true">L</span>Lukasz · {{home.translatedPolish}}</p>
             </li>
             <li class="quote">
-              <p class="quote-stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg></p>
-              <blockquote><p>Good coffee and breakfast croissants and pain au chocolat.</p></blockquote>
-              <p class="quote-by"><span class="quote-avatar" aria-hidden="true">I</span>Ian · Google review</p>
+              <p class="quote-stars" role="img" aria-label="{{home.stars5}}"><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#star"/></svg></p>
+              <blockquote lang="en"><p>Good coffee and breakfast croissants and pain au chocolat.</p></blockquote>
+              <p class="quote-by"><span class="quote-avatar" aria-hidden="true">I</span>Ian · {{home.googleReview}}</p>
             </li>
           </ol>
           <div class="quotes-foot">
-            <a class="text-link" href="https://search.google.com/local/reviews?placeid=ChIJed5ZFDxRCTERe_X8ZhBWAaA">Read all 17 reviews on Google</a>
+            <a class="text-link" href="https://search.google.com/local/reviews?placeid=ChIJed5ZFDxRCTERe_X8ZhBWAaA">{{home.allReviews}}</a>
             <div class="quotes-nav" hidden>
               <span class="quotes-count" aria-live="polite">1 / 3</span>
-              <button class="button button-outline quotes-next" type="button">Next<span aria-hidden="true">→</span></button>
+              <button class="button button-outline quotes-next" type="button">{{home.next}}<span aria-hidden="true">→</span></button>
             </div>
           </div>
         </div>
@@ -125,31 +132,30 @@
 
     <section class="home-section surface-paper" id="visit" aria-labelledby="visit-heading">
       <div class="shell home-section-inner">
-        <h2 class="home-heading" id="visit-heading">Visit</h2>
+        <h2 class="home-heading" id="visit-heading">{{site.visit}}</h2>
         <div>
           <dl class="visit-details">
             <div>
-              <dt>Address</dt>
-              <dd>Samdach Chakrei Ponn St. (208)<br>Phnom Penh, Cambodia</dd>
+              <dt>{{home.addressLabel}}</dt>
+              <dd>{{home.address}}</dd>
             </div>
             <div>
-              <dt>Hours</dt>
-              <dd>Monday – Saturday, <span class="nowrap">7:00 AM – 6:30 PM</span><br>Sunday, <span class="nowrap">10:00 AM – 6:30 PM</span></dd>
+              <dt>{{site.hours}}</dt>
+              <dd>{{home.hoursLong}}</dd>
             </div>
             <div>
-              <dt>Phone</dt>
+              <dt>{{home.phone}}</dt>
               <dd><a href="tel:+85514215757">+855 14 215 757</a></dd>
             </div>
           </dl>
-          <a class="button button-primary visit-map" href="https://www.google.com/maps?cid=11529591149492499835">Open in Google Maps</a>
+          <a class="button button-primary visit-map" href="https://www.google.com/maps?cid=11529591149492499835">{{site.maps}}</a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- include:page-end -->
-  <a class="spin-float" href="/spin/"><span aria-hidden="true"></span><strong><small>Spin the wheel</small> Up to 80%
-      off</strong></a>
+  <a class="spin-float" href="/spin/"><span aria-hidden="true"></span><strong><small>{{site.spinSmall}}</small> {{site.spinOffer}}</strong></a>
 </body>
 
 </html>

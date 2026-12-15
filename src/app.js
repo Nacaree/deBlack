@@ -25,8 +25,9 @@ if (menu) {
     drinks: [...section.querySelectorAll('.menu-drink')]
   }));
 
+  // Khmer text often holds zero-width spaces (U+200B) between words; they never count.
   function normalize(text) {
-    return text.toLowerCase().replace(/\biced\b/g, 'ice').replace(/\s+/g, ' ').trim();
+    return text.toLowerCase().replace(/\u200b/g, '').replace(/\biced\b/g, 'ice').replace(/\s+/g, ' ').trim();
   }
 
   function currentCategory() {
@@ -55,7 +56,9 @@ if (menu) {
       section.hidden = drinks.every(drink => drink.hidden);
     }
     empty.hidden = show.size > 0;
-    status.textContent = query || category ? `${show.size} ${show.size === 1 ? 'drink' : 'drinks'} shown` : '';
+    const shownText = document.documentElement.lang === 'km' ? `បង្ហាញភេសជ្ជៈ ${show.size}`
+      : `${show.size} ${show.size === 1 ? 'drink' : 'drinks'} shown`;
+    status.textContent = query || category ? shownText : '';
     // If the reader has scrolled into the menu, start the new list at its top.
     const top = scrollY + intro.getBoundingClientRect().bottom;
     if (jump && scrollY > top) scrollTo({ top, behavior: 'instant' });
@@ -131,16 +134,19 @@ if (menu) {
   }
 }
 
-// Homepage: the spin button waits until the "Most ordered" section is a quarter of the way up the
-// window (on tall screens its top already peeks in under the hero), so it never covers the hero's
-// "Full menu". A block, so these names stay out of the shared global scope.
+// Homepage: the spin button waits until the "Most ordered" drinks are well up the window (their top
+// past 55% of its height), by which point the first cup has finished rising, so the button never
+// covers the hero's "Full menu" and never moves at the same time as the cups. It fades and slides
+// in and out (.spin-float.is-managed in styles.css). A block, so these names stay out of the shared
+// global scope.
 {
   const spinFloat = document.querySelector('.spin-float');
-  const popular = document.querySelector('[aria-labelledby="popular-heading"]');
-  if (spinFloat && popular && 'IntersectionObserver' in window) {
+  const popularList = document.querySelector('.home-popular .price-list');
+  if (spinFloat && popularList && 'IntersectionObserver' in window) {
+    spinFloat.classList.add('is-managed', 'is-waiting');
     new IntersectionObserver(([entry]) => {
       spinFloat.classList.toggle('is-waiting', !entry.isIntersecting && entry.boundingClientRect.top > 0);
-    }, { rootMargin: '0px 0px -25% 0px' }).observe(popular);
+    }, { rootMargin: '0px 0px -45% 0px' }).observe(popularList);
   }
 }
 
@@ -190,6 +196,31 @@ if (menu) {
         try { localStorage.setItem('deblack-quotes-view', button.dataset.view); } catch { /* still switches */ }
       });
     }
+  }
+}
+
+// Prototype "List / Cups" switch on "Most ordered" (15 Dec 2026): the price list, or the same three
+// drinks as their cups. Sets .popular-cups on the section; the choice is kept in localStorage.
+{
+  const popularSwitch = document.querySelector('.popular-views');
+  if (popularSwitch) {
+    const popularSection = popularSwitch.closest('section');
+    const showPopular = view => {
+      popularSection.classList.toggle('popular-cups', view === 'cups');
+      for (const button of popularSwitch.querySelectorAll('[data-view]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.view === view));
+      }
+    };
+    let saved = null;
+    try { saved = localStorage.getItem('deblack-popular-view'); } catch { /* use the default */ }
+    if (saved === 'cups') showPopular(saved);
+    popularSwitch.hidden = false;
+    popularSwitch.addEventListener('click', event => {
+      const button = event.target.closest('[data-view]');
+      if (!button) return;
+      showPopular(button.dataset.view);
+      try { localStorage.setItem('deblack-popular-view', button.dataset.view); } catch { /* still switches */ }
+    });
   }
 }
 

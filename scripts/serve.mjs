@@ -1,5 +1,5 @@
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +8,7 @@ import { resolveVendor } from './vendor.mjs';
 
 const sourceRoot = fileURLToPath(new URL('../src', import.meta.url));
 const root = resolve(process.argv[2] || sourceRoot);
+const stringsDirectory = resolve(sourceRoot, 'i18n');
 const port = Number(process.env.PORT || 4173);
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -23,11 +24,16 @@ const types = {
 async function handle(request, response) {
   try {
     const { pathname, search } = new URL(request.url, 'http://localhost');
+    // When serving src/, /km/… is the Khmer render of the same page (the build writes it to dist/km/).
+    const khmer = root === sourceRoot && /^\/km(\/|$)/.test(pathname);
+    const sourcePath = khmer ? pathname.slice(3) || '/' : pathname;
     // /vendor/ files come from node_modules when serving src/ (the build copies them into dist/).
-    const vendorFile = root === sourceRoot ? resolveVendor(decodeURIComponent(pathname)) : null;
-    const file = vendorFile ?? resolve(root, `.${decodeURIComponent(pathname)}`);
+    const vendorFile = root === sourceRoot && !khmer ? resolveVendor(decodeURIComponent(pathname)) : null;
+    const file = vendorFile ?? resolve(root, `.${decodeURIComponent(sourcePath)}`);
     if (!vendorFile && file !== root && !file.startsWith(root + sep)) throw new Error('Unknown path');
-    if (file === partialsDirectory || file.startsWith(partialsDirectory + sep)) throw new Error('Unknown path');
+    for (const hidden of [partialsDirectory, stringsDirectory]) {
+      if (file === hidden || file.startsWith(hidden + sep)) throw new Error('Unknown path');
+    }
 
     const isDirectory = (await stat(file)).isDirectory();
     if (isDirectory && !pathname.endsWith('/')) {
@@ -39,12 +45,12 @@ async function handle(request, response) {
     const extension = extname(target);
     const contentType = types[extension];
     const details = await stat(target);
-    if (!details.isFile() || !contentType) throw new Error('Unknown file');
+    if (!details.isFile() || !contentType || (khmer && extension !== '.html')) throw new Error('Unknown file');
 
     // Every response states its length. Some tunnels (Tunnelmole) answer
     // 502 Bad Gateway when a response is sent in chunks instead.
     if (request.method !== 'HEAD' && root === sourceRoot && extension === '.html') {
-      const html = await renderPage(target);
+      const html = await renderPage(target, khmer ? 'km' : 'en');
       response.writeHead(200, { 'Content-Type': contentType, 'Content-Length': Buffer.byteLength(html) }).end(html);
       return;
     }
@@ -53,8 +59,11 @@ async function handle(request, response) {
     if (request.method === 'HEAD') response.end();
     else createReadStream(target).pipe(response);
   } catch {
-    const text = 'Page not found';
-    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': Buffer.byteLength(text) }).end(text);
+    // A missing page gets the site's 404 page, as most hosts serve /404.html; anything else, plain text.
+    const wantsPage = (request.headers.accept || '').includes('text/html');
+    const page = wantsPage && await (root === sourceRoot ? renderPage(resolve(root, '404.html')) : readFile(resolve(root, '404.html'), 'utf8')).catch(() => null);
+    const [text, type] = page ? [page, types['.html']] : ['Page not found', 'text/plain; charset=utf-8'];
+    response.writeHead(404, { 'Content-Type': type, 'Content-Length': Buffer.byteLength(text) }).end(request.method === 'HEAD' ? undefined : text);
   }
 }
 

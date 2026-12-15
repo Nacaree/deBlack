@@ -6,6 +6,20 @@ const SLICES = [10, 40, 15, 10, 60, 10, 30, 15, 80, 10, 50, 15, 10, 30, 70, 10];
 // Chance of each discount, in percent (totals 100). Averages about 17% off.
 const ODDS = { 10: 50, 15: 30, 30: 12, 40: 4, 50: 2, 60: 1, 70: 0.7, 80: 0.3 };
 
+// The ticket's words, in the page's language (Khmer on /km/spin/).
+const KHMER = document.documentElement.lang === 'km';
+const TEXT = KHMER ? {
+  prize: percent => `បញ្ចុះ ${percent}% លើភេសជ្ជៈមួយកែវ`,
+  valid: (date, time) => `ប្រើបានថ្ងៃនេះ ${date} រហូតដល់ម៉ោង ${time}`,
+  closed: 'យើងបិទហើយសម្រាប់ថ្ងៃនេះ។ ត្រឡប់មកបង្វិលវិញនៅថ្ងៃស្អែក។',
+  period: hours => hours < 12 ? 'ព្រឹក' : hours < 17 ? 'រសៀល' : 'ល្ងាច'
+} : {
+  prize: percent => `${percent}% off one drink`,
+  valid: (date, time) => `Valid today, ${date}, until ${time}`,
+  closed: 'We’re closed for today. Come back tomorrow to spin.',
+  period: hours => hours < 12 ? 'AM' : 'PM'
+};
+
 const STORAGE_KEY = 'deblack.spin';
 const CLOSING_TIME = '18:30';
 const SPIN_MS = 4500;
@@ -94,15 +108,20 @@ function turnTo(slice, turns) {
   orientLabels(rotation);
 }
 
-// "22:00" → "10:00 PM"; "2026-12-09" → "Wed 9 Dec".
+// "22:00" → "10:00 PM" (Khmer: "10:00 ល្ងាច"); "2026-12-09" → "Wed 9 Dec" (Khmer: "ពុធ 9 ធ្នូ").
 function formatTime(time) {
   const [hours, ...rest] = time.split(':');
-  return `${(Number(hours) + 11) % 12 + 1}:${rest.join(':')} ${hours < 12 ? 'AM' : 'PM'}`;
+  return `${(Number(hours) + 11) % 12 + 1}:${rest.join(':')} ${TEXT.period(Number(hours))}`;
 }
+// Khmer names written out: Chrome's Intl has no Khmer and would fall back to English.
+const KHMER_DAYS = ['អាទិត្យ', 'ច័ន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហស្បតិ៍', 'សុក្រ', 'សៅរ៍'];
+const KHMER_MONTHS = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
 function formatDate(date) {
   const [year, month, day] = date.split('-').map(Number);
+  const utc = Date.UTC(year, month - 1, day);
+  if (KHMER) return `${KHMER_DAYS[new Date(utc).getUTCDay()]} ${day} ${KHMER_MONTHS[month - 1]}`;
   return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
-    .format(Date.UTC(year, month - 1, day)).replace(',', '');
+    .format(utc).replace(',', '');
 }
 
 // The pointer flicks back each time a slice passes under it.
@@ -139,7 +158,7 @@ function setClock(time) {
   clockParts.hours.update((hours + 11) % 12 + 1);
   clockParts.minutes.update(minutes);
   clockParts.seconds.update(seconds);
-  clockParts.period.textContent = hours < 12 ? 'AM' : 'PM';
+  clockParts.period.textContent = TEXT.period(hours);
 }
 
 function render() {
@@ -159,13 +178,13 @@ function render() {
   ticket.hidden = closed || !today;
 
   // The ticket already says it's today's spin, so a message is only needed when closed.
-  const text = closed ? 'We’re closed for today. Come back tomorrow to spin.' : '';
+  const text = closed ? TEXT.closed : '';
   if (message.textContent !== text) message.textContent = text;
 
   if (!ticket.hidden) {
     turnTo(today.slice, 0);
-    ticket.querySelector('h2').textContent = `${SLICES[today.slice]}% off one drink`;
-    ticket.querySelector('.spin-validity').textContent = `Valid today, ${formatDate(today.date)}, until ${formatTime(CLOSING_TIME)}`;
+    ticket.querySelector('h2').textContent = TEXT.prize(SLICES[today.slice]);
+    ticket.querySelector('.spin-validity').textContent = TEXT.valid(formatDate(today.date), formatTime(CLOSING_TIME));
     setClock(time);
   }
 }

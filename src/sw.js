@@ -1,8 +1,8 @@
-const CACHE = 'deblack-street208-v124';
+const CACHE = 'deblack-street208-v127';
 const OFFLINE_FILES = [
-  '/', '/menu/', '/spin/', '/styles.css', '/app.js', '/steam.js', '/spin.js', '/menu-cups.css', '/menu-cups.js', '/menu-lineup.css', '/menu-sheet.css', '/menu-views.js',
+  '/', '/menu/', '/spin/', '/km/', '/km/menu/', '/km/spin/', '/styles.css', '/app.js', '/steam.js', '/spin.js', '/menu-cups.css', '/menu-cups.js', '/menu-lineup.css', '/menu-sheet.css', '/menu-views.js',
   '/favicon.svg', '/icon-192.png', '/img/logo/de-black-coffee.svg', '/img/logo/black-white.svg',
-  '/fonts/nunito-sans-700.woff2', '/fonts/dm-sans.woff2',
+  '/fonts/nunito-sans-700.woff2', '/fonts/dm-sans.woff2', '/fonts/kantumruy-pro.woff2',
   '/img/hero-cup.webp',
   '/img/cups/ice-latte.webp', '/img/cups/ice-matcha.webp', '/img/cups/ice-chocolate.webp', '/img/cups/hot-latte.webp',
   '/img/cups/hot-cappuccino.webp', '/img/cups/hot-americano.webp', '/img/cups/latte-frappe.webp', '/img/cups/mocha-frappe.webp',
@@ -32,8 +32,9 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
 
   if (event.request.mode === 'navigate') {
-    const page = /^\/menu\/?$/.test(url.pathname) || url.pathname === '/menu/index.html' ? '/menu/'
-      : /^\/spin(\/(index\.html)?)?$/.test(url.pathname) ? '/spin/' : url.pathname;
+    // /menu, /menu/ and /menu/index.html are the same saved page; likewise /spin and the Khmer /km/… pages.
+    const match = url.pathname.match(/^(\/km)?(\/(?:menu|spin))?(?:\/(?:index\.html)?)?$/);
+    const page = match && (match[1] || match[2]) ? `${match[1] || ''}${match[2] || ''}/` : url.pathname;
     event.respondWith(fetch(event.request).catch(async () => {
       const cache = await caches.open(CACHE);
       const cachedPage = await cache.match(page);

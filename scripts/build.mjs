@@ -1,6 +1,6 @@
 import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { partialsDirectory, renderPage } from './render-page.mjs';
+import { loadStrings, localizedRoutes, partialsDirectory, renderPage } from './render-page.mjs';
 import { licenseFile, packageDirectory, vendorFiles, vendorPackages } from './vendor.mjs';
 
 const source = new URL('../src/', import.meta.url);
@@ -13,19 +13,33 @@ if (siteUrl && !['http:', 'https:'].includes(siteUrl.protocol)) {
 
 const imagePath = '/img/og-street-208.webp';
 const imageUrl = siteUrl ? new URL(imagePath, siteUrl.origin).href : imagePath;
-const pages = await Promise.all(['index.html', 'menu/index.html', 'spin/index.html'].map(async page => {
-  const html = await renderPage(new URL(page, source));
-  return {
-    file: new URL(page, output),
-    html: html.replace(`property="og:image" content="${imagePath}"`, `property="og:image" content="${imageUrl}"`)
-  };
+const pageFiles = ['index.html', 'menu/index.html', 'spin/index.html', '404.html'];
+// Each page in English, and the localized ones again in Khmer under /km/.
+const renders = [
+  ...pageFiles.map(page => ({ page, lang: 'en', out: page })),
+  ...pageFiles.filter(page => localizedRoutes.includes('/' + page.replace(/index\.html$/, '')))
+    .map(page => ({ page, lang: 'km', out: `km/${page}` }))
+];
+const pages = await Promise.all(renders.map(async ({ page, lang, out }) => {
+  let html = await renderPage(new URL(page, source), lang);
+  html = html.replace(`property="og:image" content="${imagePath}"`, `property="og:image" content="${imageUrl}"`);
+  // hreflang links must be absolute to count; they are root-relative without SITE_URL.
+  if (siteUrl) html = html.replace(/(<link rel="alternate" hreflang="[^"]+" href=")\//g, `$1${siteUrl.origin}/`);
+  return { file: new URL(out, output), html };
 }));
+if (!(await loadStrings()).reviewed) {
+  console.warn('Khmer pages are built under /km/ but kept out of search engines (noindex, no hreflang) until src/i18n/km.json says "reviewed": true.');
+}
 
 await rm(output, { recursive: true, force: true });
 // The style guide is for whoever edits the site, so it is not published.
 const styleguideDirectory = fileURLToPath(new URL('styleguide', source));
-await cp(source, output, { recursive: true, filter: path => path !== partialsDirectory && path !== styleguideDirectory });
-await Promise.all(pages.map(({ file, html }) => writeFile(file, html)));
+const stringsDirectory = fileURLToPath(new URL('i18n', source));
+await cp(source, output, { recursive: true, filter: path => ![partialsDirectory, styleguideDirectory, stringsDirectory].includes(path) });
+await Promise.all(pages.map(async ({ file, html }) => {
+  await mkdir(new URL('.', file), { recursive: true });
+  await writeFile(file, html);
+}));
 
 // Browser libraries from node_modules, with their licenses.
 for (const item of vendorPackages) {

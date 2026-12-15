@@ -7,5 +7,8 @@
     "directory": "./dist",
     // Addresses that don't exist get dist/404.html ("This cup is empty.") with a 404 status.
     "not_found_handling": "404-page"
-  }
+  },
+  // Branches other than main (e.g. preview) are published as Previews by `npx wrangler preview`,
+  // which needs this block, even empty. Assets and settings above apply to them too.
+  "previews": {}
 }

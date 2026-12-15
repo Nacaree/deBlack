@@ -1,0 +1,11 @@
+// Cloudflare Workers settings. Workers Builds runs `npm run build`, then Wrangler publishes
+// dist/ as static files. Without this file Wrangler writes its own during the build, minus the 404 page.
+{
+  "name": "deblack",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Addresses that don't exist get dist/404.html ("This cup is empty.") with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

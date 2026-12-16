@@ -1,0 +1,18 @@
+# Each hot drink's surface in its own cut-out (720 px file, after hot-curves.py), for
+# hot-surface.py: centre x, centre y, half-width, half-height. Measured by hand on a grid
+# (16 Dec 2026). Where the drink sits low in the cup (espresso, milk, lemon teas) it is
+# the drink itself, not the inside wall above it.
+# <cup name>         cx   cy   a    b
+hot-cappuccino       361  150  346  148
+hot-caramel-latte    362  150  344  148
+hot-chocolate        361  158  318   96
+hot-espresso         356  188  288   64
+hot-fresh-milk       362  176  300   80
+hot-green-lemon-tea  364  170  296   80
+hot-green-tea        361  158  318   96
+hot-latte            368  178  326  143
+hot-matcha           361  158  318   96
+hot-mocha            360  140  334  143
+hot-red-lemon-tea    368  184  292   72
+hot-red-tea          361  158  318   96
+hot-vanilla-latte    361  154  347  153

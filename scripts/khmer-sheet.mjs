@@ -17,6 +17,9 @@ const scriptRows = [
 // The calls most worth a second opinion.
 const questions = {
   'drink.passion-milk': 'Passion fruit: is ផាសិន what customers say?',
+  'drink.green-lemon-honey': 'Green tea, lemon and honey: check the name customers use.',
+  'drink.red-lemon-honey': 'Red tea, lemon and honey: check the name customers use.',
+  'drink.fresh-passion': 'Fresh passion fruit juice: is ទឹកផាសិនស្រស់ what customers call it?',
   'drink.strawberry-smoothie': 'Do customers say ស្មូធី, or another word?',
   'drink.latte-frappe': 'Do customers say ហ្វ្រាប់ពេ for frappe?',
   'menu.viewLineup': 'Prototype switch: the two menu layouts.',

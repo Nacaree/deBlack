@@ -42,9 +42,7 @@
 
 /* Only the chosen form's cup shows. */
 .menu-drink[data-show="ice"] .cup[data-form="hot"],
-.menu-drink[data-show="hot"] .cup[data-form="ice"],
-.menu-drink[data-kind="green"] .cup[data-kind="red"],
-.menu-drink[data-kind="red"] .cup[data-kind="green"] { display: none; }
+.menu-drink[data-show="hot"] .cup[data-form="ice"] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .menu-drink .cup { animation: cup-in var(--duration-base) var(--ease-settle); }
 }
@@ -99,20 +97,3 @@
 .drink-forms button[aria-pressed="false"] .price, .drink-forms .drink-form .price { color: var(--color-text); }
 .drink-forms > .drink-form { border-color: transparent; }
 
-/* Kinds (Lemon Tea: Green / Red): a small two-part switch under the name. It sits inside
-   .drink-name, the name's row, because the lineup gives each drink only three rows. */
-.drink-name { display: grid; justify-items: start; }
-.drink-kinds { display: inline-flex; gap: 2px; margin: var(--space-2xs) 0 0; padding: 2px; border: 1px solid var(--color-line); border-radius: var(--radius); align-self: start; }
-.drink-kinds button {
-  min-height: 1.6rem;
-  padding: .15rem .6rem;
-  border: 0;
-  border-radius: calc(var(--radius) - 2px);
-  background: transparent;
-  color: var(--color-text-muted);
-  font: 600 var(--text-xs) / 1 var(--font-body);
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-settle), color var(--duration-fast) var(--ease-settle);
-}
-.drink-kinds button:hover { color: var(--color-text); }
-.drink-kinds button[aria-pressed="true"] { background: var(--color-line-strong); color: var(--color-text); }

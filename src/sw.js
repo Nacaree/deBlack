@@ -1,4 +1,4 @@
-const CACHE = 'deblack-street208-v127';
+const CACHE = 'deblack-street208-v142';
 const OFFLINE_FILES = [
   '/', '/menu/', '/spin/', '/km/', '/km/menu/', '/km/spin/', '/styles.css', '/app.js', '/steam.js', '/spin.js', '/menu-cups.css', '/menu-cups.js', '/menu-lineup.css', '/menu-sheet.css', '/menu-views.js',
   '/favicon.svg', '/icon-192.png', '/img/logo/de-black-coffee.svg', '/img/logo/black-white.svg',
@@ -10,6 +10,10 @@ const OFFLINE_FILES = [
   '/img/cups/hot-caramel-latte.webp', '/img/cups/ice-fresh-milk.webp', '/img/cups/ice-passion-milk.webp', '/img/cups/lemon-soda.webp', '/img/cups/ice-green-lemon-tea.webp', '/img/cups/ice-green-tea.webp',
   '/img/cups/matcha-frappe.webp', '/img/cups/vanilla-frappe.webp', '/img/cups/chocolate-frappe.webp', '/img/cups/strawberry-smoothie.webp',
   '/img/cups/blueberry-smoothie.webp', '/img/cups/red-tea-frappe.webp',
+  '/img/cups/ice-fresh-passion.webp', '/img/cups/passion-soda.webp', '/img/cups/strawberry-soda.webp', '/img/cups/hot-espresso.webp',
+  '/img/cups/passion-smoothie.webp', '/img/cups/caramel-frappe.webp', '/img/cups/blueberry-soda.webp',
+  '/img/cups/hot-chocolate.webp', '/img/cups/hot-green-tea.webp', '/img/cups/hot-matcha.webp', '/img/cups/hot-red-tea.webp',
+  '/img/cups/hot-red-lemon-tea.webp', '/img/cups/ice-red-lemon-tea.webp', '/img/cups/ice-red-lemon-honey.webp', '/img/cups/ice-green-lemon-honey.webp', '/img/cups/hot-green-lemon-tea.webp', '/img/cups/ice-red-tea.webp', '/img/cups/hot-fresh-milk.webp', '/img/cups/hot-mocha.webp',
   '/shims/esm-env.js', '/vendor/number-flow/group.mjs', '/vendor/number-flow/index.mjs',
   '/vendor/number-flow/lite.mjs', '/vendor/number-flow/csp.mjs', '/vendor/number-flow/plugins.mjs',
   '/vendor/number-flow/ssr-DvIINv8w.mjs'

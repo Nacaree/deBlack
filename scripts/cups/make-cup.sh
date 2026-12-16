@@ -57,10 +57,25 @@ make_cup() {
 
   echo "Upscaling $name (about 40 seconds)..."
   "$UPSCAYL/bin/upscayl-bin" -i "$photo" -o "$tmp/up.png" -m "$UPSCAYL/models" -n "$MODEL" -s 2 -f png >/dev/null 2>&1
-  "$VENV/bin/python" "$HERE/cut.py" "$TOOL" "$tmp/up.png" "$ROOT/src/img/cups/$name.webp"
+  local masker="$TOOL"
+  if [ -f "$HERE/masks/$name.png" ]; then
+    # Vision got this cup wrong (e.g. a clear lid on a grey backdrop): use the hand-fixed
+    # mask saved for it instead. It matches the 2x upscaled photo pixel for pixel.
+    printf '#!/bin/sh\ncp "%s" "$2"\n' "$HERE/masks/$name.png" > "$tmp/masker"; chmod +x "$tmp/masker"
+    masker="$tmp/masker"; echo "  using the saved mask masks/$name.png"
+  fi
+  "$VENV/bin/python" "$HERE/cut.py" "$masker" "$tmp/up.png" "$ROOT/src/img/cups/$name.webp"
   if [[ "$name" == hot-* ]]; then
     # Paper cups on white come out with a lumpy rim: redraw the outline from curves.
     "$VENV/bin/python" "$HERE/hot-curves.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp"
+    # Every hot drink shows the Americano's cup: lay this drink's surface into it.
+    local surf; surf="$(awk -v n="$name" '$1 == n { print $2, $3, $4, $5 }' "$HERE/hot-surfaces.txt")"
+    if [ -n "$surf" ]; then
+      # shellcheck disable=SC2086
+      "$VENV/bin/python" "$HERE/hot-surface.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp" $surf
+    else
+      echo "  no surface for $name in hot-surfaces.txt: kept its own cup (measure its surface and add a line)"
+    fi
   else
     # Plastic cups: smooth curved sides that keep the bottom rings, ellipse base.
     "$VENV/bin/python" "$HERE/iced-curves.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp"

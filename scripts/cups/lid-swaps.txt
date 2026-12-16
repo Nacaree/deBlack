@@ -1,0 +1,5 @@
+# Cups that wear another cup's dome lid (lid-swap.py).
+# <cup name>  <donor cup>
+ice-green-lemon-tea  ice-green-tea
+ice-red-lemon-tea    ice-red-tea
+passion-soda         ice-green-tea

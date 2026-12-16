@@ -1,0 +1,6 @@
+# Frappes and smoothies that wear another cup's rim (rim-swap.py), with their own drink.
+# <cup name>  <donor cup>  [--tint]
+vanilla-frappe     blueberry-smoothie
+chocolate-frappe   red-tea-frappe  --tint
+matcha-frappe      red-tea-frappe  --tint
+passion-smoothie   red-tea-frappe  --tint

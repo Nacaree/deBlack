@@ -205,7 +205,7 @@ a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
-::selection { background: var(--color-accent); color: var(--color-bg-deep); }
+::selection { background: var(--color-accent); color: var(--color-on-accent); } /* on-accent, not a fixed dark: paper sections swap the accent to Carbon */
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 5px; }
 
 .shell {
@@ -320,6 +320,7 @@ button { cursor: pointer; }
   text-underline-offset: .3rem;
   text-decoration: underline;
   text-decoration-color: var(--color-underline);
+  text-decoration-thickness: 1px; /* a hairline: the cue a link needs, without the weight of a bold font's own underline */
   transition: color var(--duration-fast) var(--ease-settle), text-decoration-color var(--duration-fast) var(--ease-settle);
 }
 
@@ -359,7 +360,7 @@ button { cursor: pointer; }
 /* Filtering and searching fade the list in (app.js). */
 .menu-drink > a { border-radius: var(--radius); transition: color var(--duration-fast) var(--ease-settle), background-color var(--duration-fast) var(--ease-settle); }
 .menu-drink > a:active { background: var(--color-surface); transition-duration: var(--duration-press); }
-.menu-drink > a:hover h3, .menu-drink > a:active h3 { text-decoration: underline; text-decoration-color: var(--color-underline); text-underline-offset: .25rem; }
+.menu-drink > a:hover h3, .menu-drink > a:active h3 { text-decoration: underline; text-decoration-color: var(--color-underline); text-decoration-thickness: 1px; text-underline-offset: .25rem; }
 
 /* Floating spin button */
 .spin-float { position: fixed; z-index: 4; right: var(--space-sm); bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: var(--space-2xs); min-height: var(--control-lg); padding: var(--space-2xs) 1.1rem var(--space-2xs) .6rem; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); font-size: var(--text-md); font-weight: 700; filter: drop-shadow(var(--shadow-float)); }
@@ -477,9 +478,10 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
    the "ខ្មែរ / EN" link in the header. Rules that set their own tight line height get room
    for Khmer's stacked letters. */
 h3 .name-en { display: block; white-space: normal; margin-top: .2em; color: var(--color-text-muted); font: 500 var(--text-sm) / 1.3 var(--font-body); letter-spacing: normal; text-transform: none; }
-.price-riel { margin-left: .4em; font-weight: 500; opacity: .75; }
-.drink-forms .price { text-align: right; }
-.drink-forms .price-riel { display: block; margin: 0; font-size: .9em; } /* under the dollars: side by side, two prices don't fit a menu button */
+.price-riel { margin-left: .35em; font-weight: 500; opacity: .75; }
+.price-riel::before { content: "/"; margin-right: .35em; } /* "$1.75 / 7,000៛" */
+.drink-forms .price { white-space: nowrap; }
+.drink-forms .price-riel { font-size: .85em; }
 /* "EN / ខ្មែរ": the page's language in full text color, the other one a muted link like the nav's. */
 .lang-switch { display: inline-flex; align-items: center; gap: .45em; color: var(--color-text-muted); font-size: var(--text-md); font-weight: 600; white-space: nowrap; }
 .lang-switch > span:not([aria-hidden]) { color: var(--color-text); font-weight: 700; }
@@ -788,7 +790,8 @@ h3 .name-en { display: block; white-space: normal; margin-top: .2em; color: var(
 .visit-details div { display: grid; grid-template-columns: 4.7rem 1fr; gap: var(--space-sm); padding-block: var(--space-2xs); line-height: 1.45; }
 .visit-details dt { font-weight: 700; }
 .visit-details dd { color: var(--color-text-muted); }
-.visit-details a { text-decoration: underline; text-underline-offset: .2rem; }
+.visit-details a { text-decoration: underline; text-decoration-color: var(--color-underline); text-decoration-thickness: 1px; text-underline-offset: .2rem; transition: color var(--duration-fast) var(--ease-settle), text-decoration-color var(--duration-fast) var(--ease-settle); }
+.visit-details a:hover, .visit-details a:active { color: var(--color-accent); text-decoration-color: currentColor; }
 
 .site-footer { background: var(--color-bg-deep); border-top: 1px solid var(--color-line); }
 .footer-inner { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-lg) var(--space-xl); padding-top: var(--space-xl); }
@@ -796,7 +799,7 @@ h3 .name-en { display: block; white-space: normal; margin-top: .2em; color: var(
 .footer-col { color: var(--color-text-muted); font-size: var(--text-md); line-height: var(--leading-body); }
 .footer-col ul { list-style: none; padding: 0; margin: 0; }
 .footer-col p + a { display: inline-block; margin-top: var(--space-2xs); }
-.footer-col a, .footer-bottom a { text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: .2rem; }
+.footer-col a, .footer-bottom a { text-decoration: underline; text-decoration-color: var(--color-line-strong); text-decoration-thickness: 1px; text-underline-offset: .2rem; }
 .footer-col a:hover, .footer-bottom a:hover, .footer-col a:active, .footer-bottom a:active { color: var(--color-accent); text-decoration-color: currentColor; }
 /* The bottom line reuses the columns above, so "Review us on Google" lines up under Contact. */
 .footer-bottom { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-2xs); padding-block: var(--space-sm) var(--space-md); border-top: 1px solid var(--color-line); color: var(--color-text-muted); font-size: var(--text-sm); }

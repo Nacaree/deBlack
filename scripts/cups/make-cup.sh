@@ -44,6 +44,10 @@ make_cup() {
     local from="${src#copy:}"; [[ "$from" = /* ]] || from="$ROOT/$from"
     "$VENV/bin/python" -c "import sys; from PIL import Image; im=Image.open(sys.argv[1]); w=720; im.resize((w, round(im.height*w/im.width)), Image.LANCZOS).save(sys.argv[2], 'WEBP', quality=90, method=6)" "$from" "$ROOT/src/img/cups/$name.webp"
     echo "$ROOT/src/img/cups/$name.webp: copied from ${src#copy:}"
+    if [ "$name" = hot-americano ]; then
+      # The paper cup's stepped base (every other hot cup takes this cup, base included).
+      "$VENV/bin/python" "$HERE/hot-base-step.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp"
+    fi
   else
   local photo
   if [[ "$src" == git:* ]]; then
@@ -73,26 +77,53 @@ make_cup() {
     if [ -n "$surf" ]; then
       # shellcheck disable=SC2086
       "$VENV/bin/python" "$HERE/hot-surface.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp" $surf
+      if [ "$name" = hot-fresh-milk ]; then
+        # White milk shows the Americano's tan inside wall and its shadow ring: a light
+        # wall, and the milk flat up to the front rim, as in its photo.
+        "$VENV/bin/python" "$HERE/milk-wall.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp"
+        "$VENV/bin/python" "$HERE/milk-flat.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/hot-americano.webp" "$ROOT/src/img/cups/$name.webp"
+      fi
     else
       echo "  no surface for $name in hot-surfaces.txt: kept its own cup (measure its surface and add a line)"
     fi
   else
     # Plastic cups: smooth curved sides that keep the bottom rings, ellipse base.
     "$VENV/bin/python" "$HERE/iced-curves.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp"
+    # Frappes and smoothies: another cup's rim (Blueberry Smoothie or Red Tea Frappe), with this cup's own drink.
+    local rim_donor rim_flag
+    read -r rim_donor rim_flag < <(awk -v n="$name" '$1 == n { print $2, $3 }' "$HERE/rim-swaps.txt")
+    if [ -n "$rim_donor" ]; then
+      "$VENV/bin/python" "$HERE/rim-swap.py" "$ROOT/src/img/cups/$rim_donor.webp" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp" $rim_flag
+    fi
+    # Bodies that lean under the rim: straightened.
+    if grep -qx "$name" "$HERE/center-bodies.txt"; then
+      "$VENV/bin/python" "$HERE/center-body.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp"
+    fi
+    # Dome lids: wear the Iced Green or Red Tea's lid.
+    local donor; donor="$(awk -v n="$name" '$1 == n { print $2 }' "$HERE/lid-swaps.txt")"
+    if [ -n "$donor" ]; then
+      "$VENV/bin/python" "$HERE/lid-swap.py" "$ROOT/src/img/cups/$donor.webp" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp"
+    fi
+    # Bumpy lid outlines: smoothed along the dome.
+    if grep -qx "$name" "$HERE/smooth-edges.txt"; then
+      "$VENV/bin/python" "$HERE/smooth-edge.py" "$ROOT/src/img/cups/$name.webp" "$ROOT/src/img/cups/$name.webp"
+    fi
   fi
   fi
 
   # Keep the menu's width/height for this cup in step with the new file.
-  "$VENV/bin/python" - "$ROOT/src/menu/index.html" "$ROOT/src/img/cups/$name.webp" "$name" <<'PY'
+  "$VENV/bin/python" - "$ROOT/src/img/cups/$name.webp" "$name" "$ROOT/src/menu/index.html" "$ROOT/src/index.html" <<'PY'
 import re, sys
 from PIL import Image
-page, img, name = sys.argv[1:4]
+img, name, *pages = sys.argv[1:]
 w, h = Image.open(img).size
-s = open(page).read()
 pat = r'(/img/cups/' + re.escape(name) + r'\.webp" alt="" )width="\d+" height="\d+"'
-s2, n = re.subn(pat, r'\g<1>' + f'width="{w}" height="{h}"', s)
-open(page, 'w').write(s2)
-print(f'  menu: {n} <img> updated to {w} x {h}' if n else '  menu: not used yet; add an <img class="cup"> for it in src/menu/index.html')
+total = 0
+for page in pages:
+    s = open(page).read()
+    s2, n = re.subn(pat, r'\g<1>' + f'width="{w}" height="{h}"', s)
+    open(page, 'w').write(s2); total += n
+print(f'  pages: {total} <img> updated to {w} x {h}' if total else '  menu: not used yet; add an <img class="cup"> for it in src/menu/index.html')
 PY
 }
 

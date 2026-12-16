@@ -1,0 +1,6 @@
+# Cups whose dome-lid outline is smoothed after the lid swap (smooth-edge.py).
+ice-green-lemon-tea
+ice-green-tea
+ice-red-tea
+passion-soda
+ice-red-lemon-tea

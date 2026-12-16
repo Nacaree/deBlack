@@ -14,5 +14,7 @@ hot-latte            368  178  326  143
 hot-matcha           361  158  318   96
 hot-mocha            360  140  334  143
 hot-red-lemon-tea    368  184  292   72
-hot-red-tea          361  158  318   96
+hot-red-tea          382  158  296   96
 hot-vanilla-latte    361  154  347  153
+# hot-red-tea was 361 158 318 96: its left edge took in the cup's white inside wall and the
+# rim's shadow (white and grey patches on the left), so the left edge moved in (17 Dec 2026).

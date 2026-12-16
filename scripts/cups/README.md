@@ -50,6 +50,16 @@ scripts/cups/.venv/bin/python scripts/cups/rim-ellipse.py scripts/cups/.build/ma
 scripts/cups/make-cup.sh <cup-name> <photo>
 ```
 
+## Rims and lids made alike (17 Dec 2026)
+
+Steps that run on the finished cut-out, after the curve redraw:
+
+- **Frappe and smoothie rims** (`rim-swap.py`, cups listed in `rim-swaps.txt` with their donor): these photos showed a frosted white band and white backdrop inside the clear rim. The Vanilla Frappe wears the Blueberry Smoothie's rim (its ring and front lip laid over the cup's own drink colour). The Chocolate and Matcha Frappes and the Passion Smoothie wear the Red Tea Frappe's rim with `--tint` (the user's pick, 17 Dec 2026): the Red Tea's rim as it is, its orange swapped for this cup's drink, so the band under the lip is drink-coloured. The outline under the rim is the Red Tea's too, so the rim overhangs the body the same way; the Matcha's and Passion Smoothie's bodies, which leaned left, are then straightened under the rim (`center-body.py`, `center-bodies.txt`; the user's call, 17 Dec 2026). The Blueberry's rim on these looked double-lidded, and recolouring their own rims was rejected twice. The cup's own topping is kept. Rebuild these cups after changing a donor.
+- **Dome lids** (`lid-swap.py`, cups listed in `lid-swaps.txt`): the Iced Green and Red Lemon Teas and the Passion Soda wear the Iced Green Tea's or Red Tea's lid (the user's pick): the donor's whole lid is put on this cup's body, and the drink seen through its rim takes this drink's colour. The donor must be built first; rebuild these cups after changing a donor.
+- **Hot cups' stepped base** (`hot-base-step.py`, run on the Hot Americano after it is copied; every other hot cup takes the Americano's cup): the lower cup is redrawn like the Caramel Frappe's paper cup (the user's pick, 17 Dec 2026): straight sides, a line across the cup meeting each side at a corner, the outline stepping in 5 px there, a straight-sided bottom band and a bottom edge as curved as the line, its corners rounded 9 px. A first, rounded version looked like a bowl and was replaced the same day. Where the new outline lies outside the old one, each row's outer 70 px are stretched from the old edge to the new, so the side's shading keeps its width (a nearest-colour fill made a pale triangle above the line; fixed the same day).
+- **Hot Fresh Milk** (`milk-wall.py`, then `milk-flat.py`, after its surface is laid in): the Americano's tan inside wall above the milk made light grey, and the milk's front edge drawn flat up to the rim with no shadow ring, as in its photo (the user's call, 17 Dec 2026).
+- **Smoothed lid outlines** (`smooth-edge.py`, cups listed in `smooth-edges.txt`, run after the lid swap): the dome lids (Iced Green and Red Tea, both Lemon Teas, Passion Soda) had bumpy edges from the cut-out. This smooths the outline of the dome (above the rim's shoulder) and redraws it with soft edges; the rest of the cup is untouched (17 Dec 2026).
+
 ## Rules
 
 - **Never touches the homepage hero cup** (`src/img/hero-cup.webp`): the script refuses that name. The hero cup was made separately and the owner likes it as it is.

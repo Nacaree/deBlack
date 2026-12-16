@@ -1,0 +1,3 @@
+# Cups whose body is straightened under the rim (center-body.py), after the rim swap.
+matcha-frappe
+passion-smoothie

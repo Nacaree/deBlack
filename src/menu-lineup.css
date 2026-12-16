@@ -75,3 +75,11 @@
   }
   [data-menu-view="lineup"] .menu-drink h3 { font-size: var(--text-sm); }
 }
+
+/* Khmer pages: a price reads "$1.50 / 6,000៛", wider than a cup, so the columns get
+   more room between cups and the price rows reach into it. */
+:lang(km) .menu-page { --cup-pad: 1.75rem; }
+:lang(km) [data-menu-view="lineup"] .drink-forms { margin-inline: calc(-1 * var(--cup-pad) + .5rem); }
+@media (max-width: 700px) {
+  :lang(km) .menu-page { --cup-pad: 1.9rem; }
+}

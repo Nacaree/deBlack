@@ -901,6 +901,10 @@ html:has(.menu-controls) { scroll-padding-top: 6rem; }
   .hero-cup-hot { width: var(--cup); margin-bottom: calc(var(--cup) * -.301); filter: none; }
   /* The line and the button come straight under the headline, centred, inside the lit box. */
   .hero h1 { grid-row: 1; }
+  /* Khmer looks bigger than Latin at the same size and needs taller lines, which pushed the cup down.
+     Don't go much tighter: the marks under the first line would touch the second. */
+  :lang(km) .hero { --hero-title: clamp(2rem, 11vw, 6.5rem); }
+  :lang(km) .hero h1 { line-height: 1.15; }
   .hero-side { grid-column: 1; grid-row: 2; justify-self: center; padding: var(--space-sm) 0 0; text-align: center; }
   /* Phones and tablets: the line and a solid button, centred under the headline (no label). The
      button is as wide as the line (the block shrinks to the line), so the two read as one. */

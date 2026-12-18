@@ -20,7 +20,6 @@ const questions = {
   'drink.green-lemon-honey': 'Green tea, lemon and honey: check the name customers use.',
   'drink.red-lemon-honey': 'Red tea, lemon and honey: check the name customers use.',
   'drink.strawberry-smoothie': 'Do customers say ស្មូធី, or another word?',
-  'drink.latte-frappe': 'Do customers say ហ្វ្រាប់ពេ for frappe?',
   'menu.viewLineup': 'Prototype switch: the two menu layouts.',
   'menu.viewGrid': 'Prototype switch: the two menu layouts.',
   'site.visit': 'Means "Visit us"; written as "location".',

@@ -33,4 +33,4 @@ npm run dev -- dist
 
 Use `npm run build` as the build command and publish `dist/` at the root of the site’s domain. Set `SITE_URL` to that origin during the build so social previews use an absolute image URL. If you change the offline cache or any of its assets, update the cache version in `src/sw.js`.
 
-The map uses [OpenStreetMap data](https://www.openstreetmap.org/copyright). Font licenses are in `src/fonts/`.
+Font licenses are in `src/fonts/`.

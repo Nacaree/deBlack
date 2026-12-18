@@ -29,6 +29,17 @@
   font-display: swap;
 }
 
+/* Only the five characters of "ខ្មែរ", for the language link on English pages (3 KB), so they
+   don't download the whole Khmer font for one word. Cut from kantumruy-pro.woff2. */
+@font-face {
+  font-family: "Kantumruy Switch";
+  src: url("/fonts/kantumruy-pro-switch.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  unicode-range: U+1781, U+1798, U+179A, U+17C2, U+17D2;
+}
+
 /* Khmer letters only: pages with no Khmer on them never download it. Latin text, digits and
    $ keep the fonts above, which come first in the stacks. */
 @font-face {
@@ -108,7 +119,6 @@
   --text-base: 1rem;
   --text-lg: 1.0625rem;
   --text-xl: clamp(1.0625rem, .9rem + .4vw, 1.3rem);
-  --text-2xl: 1.75rem;
 
   --leading-display: .87;
   --leading-snug: 1.25;
@@ -168,8 +178,7 @@
   color: var(--color-text);
 }
 
-/* The reviews' ticket look (.quotes-stub) prints each review on paper too. */
-.surface-paper, .quotes-stub .quote {
+.surface-paper {
   color-scheme: light;
   --color-text: var(--carbon);
   --color-text-muted: var(--carbon-75);
@@ -403,10 +412,6 @@ button { cursor: pointer; }
   8% { transform: rotate(3deg) scale(1.04); }
   10% { transform: rotate(-1deg); }
 }
-/* Shared one-time entrances. */
-@keyframes rise-in { from { opacity: 0; translate: 0 .75rem; } }
-@keyframes fade-in { from { opacity: 0; } }
-@keyframes stamp-in { from { opacity: 0; scale: 1.04; } }
 
 /* Leave room so the footer link is never covered. */
 body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
@@ -487,6 +492,7 @@ h3 .name-en { display: block; white-space: normal; margin-top: .2em; color: var(
 .lang-switch > span:not([aria-hidden]) { color: var(--color-text); font-weight: 700; }
 .lang-switch > [aria-hidden] { color: var(--color-line-strong); font-weight: 400; }
 .lang-switch :lang(km) { font-size: 1.07em; } /* Khmer reads small beside Latin capitals at the same size */
+:root:lang(en) .lang-switch :lang(km) { font-family: "Kantumruy Switch", var(--font-body); }
 :lang(km) .hero h1, :lang(km) .spin-ticket h2 { line-height: var(--leading-display); }
 :lang(km) .drink-forms button, :lang(km) .drink-forms > .drink-form { line-height: 1.4; }
 :lang(km) .main-nav a { font-size: var(--text-base); }
@@ -673,118 +679,52 @@ h3 .name-en { display: block; white-space: normal; margin-top: .2em; color: var(
 .home-section { padding-block: var(--space-section); }
 .home-section-inner { display: grid; grid-template-columns: minmax(12rem, .47fr) minmax(0, 1fr); gap: var(--space-md) var(--space-xl); }
 .menu-list.price-list { grid-template-columns: 1fr; max-width: 36rem; }
-/* A section heading with a prototype view switch under it. */
-.home-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
-.view-switch { display: flex; gap: var(--space-3xs); }
-.view-switch[hidden] { display: none; }
-.view-switch .chip { background: transparent; font-family: inherit; cursor: pointer; }
-.view-switch .chip[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
-/* Most ordered, "Cups" look (trial, 15 Dec 2026): the three drinks as their real cups. Desktop: the
-   section takes the full width, heading above; each drink a column, its cup large and centred on one
-   shelf line, then the name in headline type and the price, centred under it. Phones and tablets: one row per drink, cup left, name and
-   price beside it. No rank numerals (tried, removed by the user, 15 Dec 2026, until the owner confirms the
-   order). The "List / Cups" switch picks it; app.js sets the class. */
-.popular-cup { display: none; }
-.popular-cups .home-section-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
-.popular-cups .home-head { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.popular-cups .price-list { --pop-cup: clamp(9rem, 15vw, 14rem); --pop-shelf: calc(var(--pop-cup) * 1.8); max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; }
-.popular-cups .price-list .menu-drink { border-bottom: 0; }
-.popular-cups .price-list .menu-drink:not(.price-list-more) > a { display: grid; grid-template-rows: var(--pop-shelf) auto 1fr; justify-items: center; gap: var(--space-2xs); padding: 0 var(--space-sm) var(--space-lg); text-align: center; background: linear-gradient(var(--color-line), var(--color-line)) 0 var(--pop-shelf) / 100% 1px no-repeat; }
-.popular-cups .popular-cup { display: block; grid-row: 1; align-self: end; width: var(--pop-cup); height: auto; max-height: 100%; }
-.popular-cups .price-list .menu-drink h3 { flex: none; margin-top: var(--space-sm); font: 700 var(--display-4)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; }
-.popular-cups .price-list .menu-drink span { font-size: var(--text-lg); }
+/* Most ordered: the three drinks as their real cups. Desktop: the section takes the full width, heading
+   above; each drink a column, its cup large and centred on one shelf line, then the name in headline type
+   and the price, centred under it. Phones and tablets: one row per drink, cup left, name and price beside
+   it. No rank numerals (tried, removed by the user, 15 Dec 2026, until the owner confirms the order). */
+.home-popular .home-section-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.home-popular .price-list { --pop-cup: clamp(9rem, 15vw, 14rem); --pop-shelf: calc(var(--pop-cup) * 1.8); max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; }
+.home-popular .price-list .menu-drink { border-bottom: 0; }
+.home-popular .price-list .menu-drink:not(.price-list-more) > a { display: grid; grid-template-rows: var(--pop-shelf) auto 1fr; justify-items: center; gap: var(--space-2xs); padding: 0 var(--space-sm) var(--space-lg); text-align: center; background: linear-gradient(var(--color-line), var(--color-line)) 0 var(--pop-shelf) / 100% 1px no-repeat; }
+.home-popular .popular-cup { grid-row: 1; align-self: end; width: var(--pop-cup); height: auto; max-height: 100%; }
+.home-popular .price-list .menu-drink h3 { flex: none; margin-top: var(--space-sm); font: 700 var(--display-4)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; }
+.home-popular .price-list .menu-drink span { font-size: var(--text-lg); }
 /* Most ordered cups, motion (15 Dec 2026, the user's call). Only what a person does moves them:
    desktop, the pointer lifts a cup off the shelf; a press pushes it down a touch; phones and tablets,
    scrolling raises each cup from behind its row's line (below, in Small screens). */
-.popular-cups .popular-cup { transition: translate var(--duration-slow) cubic-bezier(.33, 1, .68, 1); will-change: translate; } /* slower, softer ease-out: smooth up and back down */
+.home-popular .popular-cup { transition: translate var(--duration-slow) cubic-bezier(.33, 1, .68, 1); will-change: translate; } /* slower, softer ease-out: smooth up and back down */
 @media (hover: hover) {
-  .popular-cups .price-list .menu-drink:not(.price-list-more) > a:hover .popular-cup { translate: 0 -.5rem; }
+  .home-popular .price-list .menu-drink:not(.price-list-more) > a:hover .popular-cup { translate: 0 -.5rem; }
 }
-.popular-cups .price-list .menu-drink:not(.price-list-more) > a:active .popular-cup { translate: 0 2px; transition-duration: var(--duration-fast); }
-.popular-cups .price-list .menu-drink > a:is(:hover, :active) h3 { text-decoration: none; } /* the cup moving is the feedback: no underline */
+.home-popular .price-list .menu-drink:not(.price-list-more) > a:active .popular-cup { translate: 0 2px; transition-duration: var(--duration-fast); }
+.home-popular .price-list .menu-drink > a:is(:hover, :active) h3 { text-decoration: none; } /* the cup moving is the feedback: no underline */
 @keyframes pop-cup-rise { from { transform: translateY(70%); } }
 /* "See other drinks" right under the names, arrow beside the words. Desktop: centred; phones: left. */
-.popular-cups .price-list-more { grid-column: 1 / -1; }
-.popular-cups .price-list-more > a { flex: none; justify-content: flex-start; gap: var(--space-2xs); width: fit-content; margin-inline: auto; } /* centred under the cups */
+.home-popular .price-list-more { grid-column: 1 / -1; }
+.home-popular .price-list-more > a { flex: none; justify-content: flex-start; gap: var(--space-2xs); width: fit-content; margin-inline: auto; } /* centred under the cups */
 /* The last row leads to the full menu: muted, so the drinks stay the focus. */
 .price-list-more > a { justify-content: space-between; color: var(--color-text-muted); font-weight: 600; }
 .price-list-more > a span { font-size: var(--text-lg); transition: translate var(--duration-fast) var(--ease-settle); }
 .price-list-more > a:hover span, .price-list-more > a:active span { translate: 3px 0; }
 .price-list-more > a:hover, .price-list-more > a:active { color: var(--color-accent); }
-/* In their words: one customer's words at a time, set as big as a headline. Without JS every
-   quote shows, one under another; with JS, "Next" steps through them. Nothing changes on its own. */
+/* In their words: every review at once, one row each: the words on the left, the stars on the right
+   where a price would be, the name under them. Nothing moves. */
 .home-quotes { border-top: 1px solid var(--color-line); }
-.quotes { display: grid; gap: var(--space-xl); margin: 0; padding: 0; list-style: none; }
-/* All quotes share one spot, so the space fits the longest and nothing below jumps when they change. */
-.quotes.is-stepping { gap: 0; }
-.quotes.is-stepping .quote { grid-area: 1 / 1; }
-.quotes.is-stepping .quote:not(.is-current) { visibility: hidden; }
-.quote blockquote { margin: 0; }
-.quote blockquote p { max-width: 18ch; font: 700 var(--display-2)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; text-wrap: balance; }
-/* Hang the opening quote mark in the margin so the words line up with the heading. */
-.quote blockquote p::before { content: "\201C"; margin-left: -.45em; }
-.quote blockquote p::after { content: "\201D"; }
-.quote-by { margin-top: var(--space-sm); color: var(--color-text-muted); font-size: var(--text-md); font-weight: 600; }
-.quotes-foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md); max-width: 36rem; margin-top: var(--space-xl); padding-top: var(--space-sm); border-top: 1px solid var(--color-line); }
-.quotes-rating { margin-bottom: var(--space-lg); color: var(--color-text-muted); font-size: var(--text-md); }
+.quotes-rating { margin-bottom: var(--space-sm); color: var(--color-text-muted); font-size: var(--text-md); }
 .quotes-rating strong { margin-right: var(--space-2xs); color: var(--color-text); font: 700 var(--display-4)/1 var(--font-display); letter-spacing: var(--tracking-display); }
-/* Card look (trial, 14 Dec 2026): each review on a card, with its stars and the reviewer's initial;
-   the edges of two more cards peek out below, like a deck. Remove "quotes-cards" from the section to
-   go back to the big quote. */
 .star { width: 1em; height: 1em; fill: currentColor; vertical-align: -.1em; }
 .quotes-rating .star { width: .8em; height: .8em; }
-.quote-stars, .quote-avatar { display: none; }
-.quotes-cards .quotes { max-width: 36rem; }
-.quotes-cards .quote { padding: var(--space-lg); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); }
-.quotes-cards .quote-stars { display: flex; gap: var(--space-3xs); margin-bottom: var(--space-sm); color: var(--color-text); font-size: var(--text-lg); }
-.quotes-cards .quote-stars .is-off { color: var(--color-line-strong); }
-.quotes-cards .quote blockquote p { max-width: none; font-size: var(--display-3); }
-.quotes-cards .quote-by { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-md); }
-.quotes-cards .quote-avatar { display: grid; place-items: center; flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-surface-raised); color: var(--color-text); font-weight: 700; }
-.quotes-cards .quotes.is-stepping { position: relative; isolation: isolate; padding-bottom: var(--space-sm); }
-.quotes-cards .quotes.is-stepping::before, .quotes-cards .quotes.is-stepping::after { content: ""; position: absolute; z-index: -1; height: 4rem; border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); }
-.quotes-cards .quotes.is-stepping::before { inset: auto var(--space-sm) var(--space-2xs); }
-.quotes-cards .quotes.is-stepping::after { inset: auto var(--space-lg) 0; opacity: .6; }
-.quotes-cards .quotes-foot { margin-top: var(--space-lg); }
-
-.quotes-nav { display: flex; align-items: center; gap: var(--space-sm); }
-.quotes-nav[hidden] { display: none; }
-.quotes-count { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
-/* Ledger look (trial, 15 Dec 2026): every review at once, one row each, like the "Most ordered"
-   price list: the words on the left, the stars on the right where a price would be, the name under
-   them. Nothing moves. The "Cards / Ledger / Ticket" switch picks it; app.js sets the section's class. */
-.quotes-ledger .quotes-rating { margin-bottom: var(--space-sm); }
-.quotes-ledger .quotes { gap: 0; max-width: 36rem; border-top: 1px solid var(--color-line); }
-.quotes-ledger .quote { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3xs) var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-line); }
-.quotes-ledger .quote blockquote { grid-area: 1 / 1; }
-.quotes-ledger .quote blockquote p { max-width: none; font: 600 var(--text-lg)/var(--leading-snug) var(--font-body); letter-spacing: normal; text-transform: none; text-wrap: pretty; }
-.quotes-ledger .quote blockquote p::before { margin-left: 0; }
-.quotes-ledger .quote-stars { display: flex; grid-area: 1 / 2; gap: 1px; margin-top: .2em; font-size: var(--text-sm); }
-.quotes-ledger .quote-stars .is-off { color: var(--color-line-strong); }
-.quotes-ledger .quote-by { grid-area: 2 / 1 / auto / -1; margin-top: 0; font-size: var(--text-sm); }
-/* Ledger and ticket list every review at once: no stepping, so no "Next". */
-.home-quotes.is-static .quotes-nav { display: none; }
-.home-quotes.is-static .quotes-foot { margin-top: var(--space-sm); padding-top: 0; border-top: 0; }
-
-/* Ticket look (trial, 15 Dec 2026): each review printed on a Concrete stub, like the prize ticket.
-   The words on the main part in headline type; the stars and the name on the stub, past a dashed
-   tear line with a notch cut at each end. Nothing moves. */
-.quotes-stub .quotes { gap: var(--space-lg); max-width: 36rem; }
-.quotes-stub .quote { --stub: 10.5rem; --notch: .55rem; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); grid-template-rows: auto 1fr; border-radius: var(--radius); }
-.quotes-stub .quote blockquote { grid-area: 1 / 1 / 3 / 2; align-self: center; padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg); }
-.quotes-stub .quote blockquote p { max-width: none; font-size: var(--display-4); }
-.quotes-stub .quote-stars { display: flex; grid-area: 1 / 2; gap: 1px; padding: var(--space-md) var(--space-sm) 0 var(--space-md); font-size: var(--text-sm); }
-.quotes-stub .quote-stars .is-off { color: var(--color-line-strong); }
-.quotes-stub .quote-by { grid-area: 2 / 2; margin: 0; padding: var(--space-2xs) var(--space-sm) var(--space-md) var(--space-md); font-size: var(--text-sm); line-height: var(--leading-snug); }
-/* The tear line, and the two notches in the page's own color, top and bottom. */
-.quotes-stub .quote::before, .quotes-stub .quote::after { content: ""; position: absolute; right: var(--stub); pointer-events: none; }
-.quotes-stub .quote::after { top: calc(var(--notch) + var(--space-2xs)); bottom: calc(var(--notch) + var(--space-2xs)); border-left: 1px dashed var(--color-line-strong); }
-.quotes-stub .quote::before { top: 0; bottom: 0; width: calc(var(--notch) * 2); translate: 50% 0; background: radial-gradient(circle at 50% 0, var(--color-bg) var(--notch), transparent calc(var(--notch) + .5px)), radial-gradient(circle at 50% 100%, var(--color-bg) var(--notch), transparent calc(var(--notch) + .5px)); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .quotes.is-stepping .quote.is-current { animation: quote-in var(--duration-fast) var(--ease-settle); }
-}
-@keyframes quote-in { from { opacity: 0; } }
+.quotes { display: grid; max-width: 36rem; margin: 0; padding: 0; border-top: 1px solid var(--color-line); list-style: none; }
+.quote { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3xs) var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-line); }
+.quote blockquote { grid-area: 1 / 1; margin: 0; }
+.quote blockquote p { font-size: var(--text-lg); font-weight: 600; line-height: var(--leading-snug); text-wrap: pretty; }
+.quote blockquote p::before { content: "\201C"; }
+.quote blockquote p::after { content: "\201D"; }
+.quote-stars { display: flex; grid-area: 1 / 2; gap: 1px; margin-top: .2em; font-size: var(--text-sm); }
+.quote-stars .is-off { color: var(--color-line-strong); }
+.quote-by { grid-area: 2 / 1 / auto / -1; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; }
+.quotes-foot { max-width: 36rem; margin-top: var(--space-sm); }
 
 .visit-details { margin-block: 0 var(--space-lg); }
 .visit-details div { display: grid; grid-template-columns: 4.7rem 1fr; gap: var(--space-sm); padding-block: var(--space-2xs); line-height: 1.45; }
@@ -832,6 +772,12 @@ h3 .name-en { display: block; white-space: normal; margin-top: .2em; color: var(
 .menu-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs); }
 /* Links to a drink land below the pinned bar, not under it. */
 html:has(.menu-controls) { scroll-padding-top: 6rem; }
+/* Search and "All drinks" need JavaScript. Hidden here rather than shown by app.js, so they are in
+   the layout from the first paint and the drinks don't jump down. */
+@media (scripting: none) {
+  .menu-controls .menu-search, .menu-filters [data-category=""] { display: none; }
+  .menu-page .menu-controls { top: 0; }
+}
 
 .menu-content { padding-block: var(--space-md) var(--space-2xl); }
 .menu-section { display: grid; grid-template-columns: minmax(12rem, .47fr) minmax(0, 1fr); gap: var(--space-sm) var(--space-xl); padding-block: 2.4rem; }
@@ -854,22 +800,22 @@ html:has(.menu-controls) { scroll-padding-top: 6rem; }
 
 @media (max-width: 900px) {
   /* Phones and tablets: one row per drink. Cup on the left, the name beside it, the price under the name. */
-  .popular-cups .price-list { grid-template-columns: minmax(0, 1fr); }
-  .popular-cups .price-list .menu-drink:not(.price-list-more) > a { --pop-cup: 4.75rem; grid-template-columns: var(--pop-cup) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; justify-items: start; column-gap: var(--space-md); row-gap: var(--space-3xs); text-align: left; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-line); border-radius: 0; background: none; } /* square: the link's rounded corners bent the ends of the line */
-  .popular-cups .popular-cup { grid-column: 1; grid-row: 1 / -1; align-self: center; justify-self: center; width: 100%; margin: 0; }
-  .popular-cups .price-list .menu-drink h3 { grid-column: 2; grid-row: 2; margin-top: 0; font-size: var(--text-xl); line-height: 1.1; } /* room between lines when a name wraps */
-  .popular-cups .price-list .menu-drink span { grid-column: 2; grid-row: 3; font-size: var(--text-lg); }
-  .popular-cups .price-list-more > a { margin-inline: 0; }
-  .popular-cups .price-list .menu-drink:not(.price-list-more) > a { overflow: clip; } /* the row's bottom line hides the cup before it rises (clip, not hidden: hidden would make the row the scroller the animation follows) */
+  .home-popular .price-list { grid-template-columns: minmax(0, 1fr); }
+  .home-popular .price-list .menu-drink:not(.price-list-more) > a { --pop-cup: 4.75rem; grid-template-columns: var(--pop-cup) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; justify-items: start; column-gap: var(--space-md); row-gap: var(--space-3xs); text-align: left; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-line); border-radius: 0; background: none; } /* square: the link's rounded corners bent the ends of the line */
+  .home-popular .popular-cup { grid-column: 1; grid-row: 1 / -1; align-self: center; justify-self: center; width: 100%; margin: 0; }
+  .home-popular .price-list .menu-drink h3 { grid-column: 2; grid-row: 2; margin-top: 0; font-size: var(--text-xl); line-height: 1.1; } /* room between lines when a name wraps */
+  .home-popular .price-list .menu-drink span { grid-column: 2; grid-row: 3; font-size: var(--text-lg); }
+  .home-popular .price-list-more > a { margin-inline: 0; }
+  .home-popular .price-list .menu-drink:not(.price-list-more) > a { overflow: clip; } /* the row's bottom line hides the cup before it rises (clip, not hidden: hidden would make the row the scroller the animation follows) */
   /* A very faint shade on press (the user's call): half the usual surface, fading in fast and out slowly. */
-  .popular-cups .price-list .menu-drink:not(.price-list-more) > a { transition: background-color var(--duration-slow) var(--ease-settle); }
-  .popular-cups .price-list .menu-drink:not(.price-list-more) > a:active { background: color-mix(in srgb, var(--color-surface) 45%, transparent); transition-duration: var(--duration-fast); }
+  .home-popular .price-list .menu-drink:not(.price-list-more) > a { transition: background-color var(--duration-slow) var(--ease-settle); }
+  .home-popular .price-list .menu-drink:not(.price-list-more) > a:active { background: color-mix(in srgb, var(--color-surface) 45%, transparent); transition-duration: var(--duration-fast); }
   /* Scrolling raises each cup from behind its row's bottom line, like the hero cup from behind the
      counter; scrolling back lowers it. Tied to the scroll, never to a timer. Skipped with reduced
      motion and in browsers without scroll-driven animation (the cups just stand there). */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .popular-cups .popular-cup { animation: pop-cup-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+      .home-popular .popular-cup { animation: pop-cup-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     }
   }
   /* Tablets and phones: next to the full logo, the links sit on the DE BLAƆK row's baseline
@@ -924,10 +870,6 @@ html:has(.menu-controls) { scroll-padding-top: 6rem; }
 
 @media (max-width: 700px) {
   .visit-map { width: 100%; } /* the section's one action: full width, easy to tap */
-  .quotes-stub .quote { --stub: 7rem; }
-  .quotes-stub .quote blockquote { padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md); }
-  .quotes-stub .quote blockquote p { font-size: var(--text-lg); }
-  .quotes-stub .quote-stars, .quotes-stub .quote-by { padding-inline: var(--space-sm) var(--space-2xs); }
   .header-inner { grid-template-columns: 1fr auto; gap: var(--space-xs); min-height: 4.4rem; }
   .site-header { --full-logo-height: 2.1rem; }
   .main-nav { gap: var(--space-lg); }
@@ -942,10 +884,12 @@ html:has(.menu-controls) { scroll-padding-top: 6rem; }
   /* Search on top, filters below. Scrolling slides the search row away and keeps the filters pinned. */
   .menu-controls-inner { flex-direction: column; align-items: stretch; }
   .menu-search { order: -1; }
-  .menu-controls:has(.menu-search:not([hidden])) { top: calc(-1 * (var(--control) + 3px + var(--space-xs))); }
+  .menu-controls { top: calc(-1 * (var(--control) + 3px + var(--space-xs))); }
   .menu-search input { width: 100%; }
   /* One scrolling row of filters, so the drinks start higher on the screen. */
-  .menu-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+  /* Sideways only: overflow-x alone also lets the row be dragged up and down (a pressed button sits 1px
+     lower). The padding, taken back by the margin, leaves room for that press and the focus ring. */
+  .menu-filters { flex-wrap: nowrap; overflow: auto hidden; margin: -.375rem calc(-1 * var(--gutter)); padding: .375rem var(--gutter); scrollbar-width: none; }
   .menu-filters::-webkit-scrollbar { display: none; }
   .menu-filters a { flex-shrink: 0; }
   /* Icon-only on the menu, so it covers less of a drink row. */

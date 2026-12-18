@@ -15,13 +15,11 @@
   <link rel="preload" href="/fonts/nunito-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/menu-cups.css">
-  <link rel="stylesheet" href="/menu-lineup.css">
-  <link rel="stylesheet" href="/menu-sheet.css">
+  <link rel="stylesheet" href="/menu-grid.css">
   <script src="/app.js" defer></script>
-  <script src="/menu-views.js" defer></script>
   <script src="/menu-cups.js" defer></script>
 </head>
-<body class="menu-page" data-menu-view="lineup">
+<body class="menu-page">
   <a class="skip-link" href="#main">{{menu.skip}}</a>
   <!-- include:site-header -->
 
@@ -29,22 +27,18 @@
     <section class="menu-intro" aria-labelledby="menu-heading">
       <div class="shell menu-intro-inner">
         <h1 id="menu-heading">{{menu.heading}}</h1>
-        <div class="menu-views" role="group" aria-label="{{menu.view}}" hidden>
-          <button type="button" class="chip" data-view="lineup" aria-pressed="true">{{menu.viewLineup}}</button>
-          <button type="button" class="chip" data-view="sheet" aria-pressed="false">{{menu.viewGrid}}</button>
-        </div>
       </div>
     </section>
 
     <div class="menu-controls" id="menu-drinks">
       <div class="shell menu-controls-inner">
         <nav class="menu-filters" aria-label="{{menu.categories}}">
-          <a href="#menu-drinks" data-category="" hidden>{{menu.all}}</a>
+          <a href="#menu-drinks" data-category="" aria-current="true">{{menu.all}}</a>
           <a href="#iced-hot" data-category="iced-hot">{{menu.icedHot}}</a>
           <a href="#blend" data-category="blend">{{menu.blend}}</a>
           <a href="#soda" data-category="soda">{{menu.soda}}</a>
         </nav>
-        <label class="menu-search" hidden>
+        <label class="menu-search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
           <span class="visually-hidden">{{menu.search}}</span>
           <input type="search" placeholder="{{menu.search}}" spellcheck="false">
@@ -66,8 +60,8 @@
         <ul class="menu-list">
           <li class="menu-drink" id="latte" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="720" height="1216" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-latte.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="480" height="811" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-latte.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.latte}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.latte}}: {{menu.icedOrHot}}">
@@ -77,8 +71,8 @@
           </li>
           <li class="menu-drink" id="cappuccino" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-cappuccino.webp" alt="" width="720" height="1212" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-cappuccino.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-cappuccino.webp" alt="" width="480" height="808" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-cappuccino.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.cappuccino}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.cappuccino}}: {{menu.icedOrHot}}">
@@ -88,15 +82,15 @@
           </li>
           <li class="menu-drink" id="espresso" data-show="hot">
             <div class="cup-stage">
-              <img class="cup" data-form="hot" src="/img/cups/hot-espresso.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-espresso.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.espresso}}</h3>
             <p class="drink-forms"><span class="drink-form">{{menu.hot}} <span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="americano" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-americano.webp" alt="" width="720" height="1275" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-americano.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-americano.webp" alt="" width="480" height="850" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-americano.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.americano}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.americano}}: {{menu.icedOrHot}}">
@@ -106,8 +100,8 @@
           </li>
           <li class="menu-drink" id="mocha" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-mocha.webp" alt="" width="720" height="1203" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-mocha.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-mocha.webp" alt="" width="480" height="802" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-mocha.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.mocha}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.mocha}}: {{menu.icedOrHot}}">
@@ -117,8 +111,8 @@
           </li>
           <li class="menu-drink" id="vanilla-latte" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="720" height="1216" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-vanilla-latte.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="480" height="811" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-vanilla-latte.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.vanilla-latte}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.vanilla-latte}}: {{menu.icedOrHot}}">
@@ -128,8 +122,8 @@
           </li>
           <li class="menu-drink" id="caramel-latte" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="720" height="1216" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-caramel-latte.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-latte.webp" alt="" width="480" height="811" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-caramel-latte.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.caramel-latte}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.caramel-latte}}: {{menu.icedOrHot}}">
@@ -139,8 +133,8 @@
           </li>
           <li class="menu-drink" id="matcha" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-matcha.webp" alt="" width="720" height="1198" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-matcha.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-matcha.webp" alt="" width="480" height="799" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-matcha.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.matcha}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.matcha}}: {{menu.icedOrHot}}">
@@ -150,8 +144,8 @@
           </li>
           <li class="menu-drink" id="chocolate" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-chocolate.webp" alt="" width="720" height="1054" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-chocolate.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-chocolate.webp" alt="" width="480" height="703" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-chocolate.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.chocolate}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.chocolate}}: {{menu.icedOrHot}}">
@@ -161,8 +155,8 @@
           </li>
           <li class="menu-drink" id="green-tea" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-green-tea.webp" alt="" width="720" height="1206" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-green-tea.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-green-tea.webp" alt="" width="480" height="804" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-green-tea.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.green-tea}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.green-tea}}: {{menu.icedOrHot}}">
@@ -172,8 +166,8 @@
           </li>
           <li class="menu-drink" id="red-tea" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-red-tea.webp" alt="" width="720" height="1203" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-red-tea.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-red-tea.webp" alt="" width="480" height="802" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-red-tea.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.red-tea}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.red-tea}}: {{menu.icedOrHot}}">
@@ -183,8 +177,8 @@
           </li>
           <li class="menu-drink" id="fresh-milk" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-fresh-milk.webp" alt="" width="720" height="1225" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-fresh-milk.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-fresh-milk.webp" alt="" width="480" height="817" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-fresh-milk.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.fresh-milk}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.fresh-milk}}: {{menu.icedOrHot}}">
@@ -194,22 +188,22 @@
           </li>
           <li class="menu-drink" id="passion-milk" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-passion-milk.webp" alt="" width="720" height="1214" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-passion-milk.webp" alt="" width="480" height="809" loading="lazy">
             </div>
             <h3>{{dual:drink.passion-milk}}</h3>
             <p class="drink-forms"><span class="drink-form">{{menu.iced}} <span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="fresh-passion" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-fresh-passion.webp" alt="" width="720" height="1189" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-fresh-passion.webp" alt="" width="480" height="793" loading="lazy">
             </div>
             <h3>{{dual:drink.fresh-passion}}</h3>
             <p class="drink-forms"><span class="drink-form">{{menu.iced}} <span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="green-lemon-tea" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-green-lemon-tea.webp" alt="" width="720" height="1238" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-green-lemon-tea.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-green-lemon-tea.webp" alt="" width="480" height="825" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-green-lemon-tea.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.green-lemon-tea}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.green-lemon-tea}}: {{menu.icedOrHot}}">
@@ -219,8 +213,8 @@
           </li>
           <li class="menu-drink" id="red-lemon-tea" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-red-lemon-tea.webp" alt="" width="720" height="1235" loading="lazy">
-              <img class="cup" data-form="hot" src="/img/cups/hot-red-lemon-tea.webp" alt="" width="720" height="989" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-red-lemon-tea.webp" alt="" width="480" height="823" loading="lazy">
+              <img class="cup" data-form="hot" src="/img/cups/hot-red-lemon-tea.webp" alt="" width="480" height="659" loading="lazy">
             </div>
             <h3>{{dual:drink.red-lemon-tea}}</h3>
             <div class="drink-forms" role="group" aria-label="{{drink.red-lemon-tea}}: {{menu.icedOrHot}}">
@@ -230,14 +224,14 @@
           </li>
           <li class="menu-drink" id="green-lemon-honey" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-green-lemon-honey.webp" alt="" width="720" height="1100" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-green-lemon-honey.webp" alt="" width="480" height="733" loading="lazy">
             </div>
             <h3>{{dual:drink.green-lemon-honey}}</h3>
             <p class="drink-forms"><span class="drink-form">{{menu.iced}} <span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="red-lemon-honey" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/ice-red-lemon-honey.webp" alt="" width="720" height="1098" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/ice-red-lemon-honey.webp" alt="" width="480" height="732" loading="lazy">
             </div>
             <h3>{{dual:drink.red-lemon-honey}}</h3>
             <p class="drink-forms"><span class="drink-form">{{menu.iced}} <span class="price">$1.50</span></span></p>
@@ -251,77 +245,77 @@
         <ul class="menu-list">
           <li class="menu-drink" id="latte-frappe" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/latte-frappe.webp" alt="" width="720" height="1192" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/latte-frappe.webp" alt="" width="480" height="795" loading="lazy">
             </div>
             <h3>{{dual:drink.latte-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="mocha-frappe" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/mocha-frappe.webp" alt="" width="720" height="1193" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/mocha-frappe.webp" alt="" width="480" height="795" loading="lazy">
             </div>
             <h3>{{dual:drink.mocha-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="strawberry-smoothie" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/strawberry-smoothie.webp" alt="" width="720" height="1294" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/strawberry-smoothie.webp" alt="" width="480" height="863" loading="lazy">
             </div>
             <h3>{{dual:drink.strawberry-smoothie}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="blueberry-smoothie" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/blueberry-smoothie.webp" alt="" width="720" height="1255" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/blueberry-smoothie.webp" alt="" width="480" height="837" loading="lazy">
             </div>
             <h3>{{dual:drink.blueberry-smoothie}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="passion-smoothie" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/passion-smoothie.webp" alt="" width="720" height="1294" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/passion-smoothie.webp" alt="" width="480" height="863" loading="lazy">
             </div>
             <h3>{{dual:drink.passion-smoothie}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="matcha-frappe" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/matcha-frappe.webp" alt="" width="720" height="1297" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/matcha-frappe.webp" alt="" width="480" height="865" loading="lazy">
             </div>
             <h3>{{dual:drink.matcha-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.50</span></span></p>
           </li>
           <li class="menu-drink" id="vanilla-frappe" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/vanilla-frappe.webp" alt="" width="720" height="1255" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/vanilla-frappe.webp" alt="" width="480" height="837" loading="lazy">
             </div>
             <h3>{{dual:drink.vanilla-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="caramel-frappe" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/caramel-frappe.webp" alt="" width="720" height="1229" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/latte-frappe.webp" alt="" width="480" height="795" loading="lazy">
             </div>
             <h3>{{dual:drink.caramel-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="chocolate-frappe" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/chocolate-frappe.webp" alt="" width="720" height="1256" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/chocolate-frappe.webp" alt="" width="480" height="837" loading="lazy">
             </div>
             <h3>{{dual:drink.chocolate-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="red-tea-frappe" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/red-tea-frappe.webp" alt="" width="720" height="1258" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/red-tea-frappe.webp" alt="" width="480" height="839" loading="lazy">
             </div>
             <h3>{{dual:drink.red-tea-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
           </li>
           <li class="menu-drink" id="green-tea-frappe" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/matcha-frappe.webp" alt="" width="720" height="1297" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/matcha-frappe.webp" alt="" width="480" height="865" loading="lazy">
             </div>
             <h3>{{dual:drink.green-tea-frappe}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$2.00</span></span></p>
@@ -335,28 +329,28 @@
         <ul class="menu-list">
           <li class="menu-drink" id="strawberry-soda" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/strawberry-soda.webp" alt="" width="720" height="1119" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/strawberry-soda.webp" alt="" width="480" height="746" loading="lazy">
             </div>
             <h3>{{dual:drink.strawberry-soda}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="blueberry-soda" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/blueberry-soda.webp" alt="" width="720" height="1110" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/blueberry-soda.webp" alt="" width="480" height="740" loading="lazy">
             </div>
             <h3>{{dual:drink.blueberry-soda}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="passion-soda" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/passion-soda.webp" alt="" width="720" height="1240" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/passion-soda.webp" alt="" width="480" height="827" loading="lazy">
             </div>
             <h3>{{dual:drink.passion-soda}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>
           </li>
           <li class="menu-drink" id="lemon-soda" data-show="ice">
             <div class="cup-stage">
-              <img class="cup" data-form="ice" src="/img/cups/lemon-soda.webp" alt="" width="720" height="1099" loading="lazy">
+              <img class="cup" data-form="ice" src="/img/cups/lemon-soda.webp" alt="" width="480" height="733" loading="lazy">
             </div>
             <h3>{{dual:drink.lemon-soda}}</h3>
             <p class="drink-forms"><span class="drink-form"><span class="price">$1.50</span></span></p>

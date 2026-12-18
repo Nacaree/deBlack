@@ -91,9 +91,7 @@ if (menu) {
     }, () => { fadingOut = null; });
   }
 
-  search.hidden = false;
   for (const filter of filters) {
-    filter.hidden = false;
     filter.addEventListener('click', event => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
@@ -147,80 +145,6 @@ if (menu) {
     new IntersectionObserver(([entry]) => {
       spinFloat.classList.toggle('is-waiting', !entry.isIntersecting && entry.boundingClientRect.top > 0);
     }, { rootMargin: '0px 0px -45% 0px' }).observe(popularList);
-  }
-}
-
-// Homepage "In their words": one quote at a time. "Next" steps through them and wraps. Nothing
-// changes on its own (the auto-play was removed, 15 Dec 2026). Without JS every quote is listed.
-{
-  const quoteList = document.querySelector('.quotes');
-  const quoteNav = document.querySelector('.quotes-nav');
-  const quoteItems = quoteList ? [...quoteList.querySelectorAll('.quote')] : [];
-  if (quoteNav && quoteItems.length > 1) {
-    const section = quoteList.closest('section');
-    const count = quoteNav.querySelector('.quotes-count');
-    let current = 0;
-    const showQuote = index => {
-      current = index;
-      quoteItems.forEach((item, i) => item.classList.toggle('is-current', i === index));
-      count.textContent = `${index + 1} / ${quoteItems.length}`;
-    };
-    quoteList.classList.add('is-stepping');
-    quoteNav.hidden = false;
-    quoteNav.querySelector('.quotes-next').addEventListener('click', () => showQuote((current + 1) % quoteItems.length));
-    showQuote(0);
-
-    // Prototype "Cards / Ledger / Ticket" switch (15 Dec 2026). Ledger and ticket list every review at
-    // once, so the stepping stops while they show. The choice is kept in localStorage.
-    const VIEWS = ['cards', 'ledger', 'stub'];
-    const viewSwitch = section.querySelector('.quotes-views');
-    const showView = view => {
-      const still = view !== 'cards';
-      for (const name of VIEWS) section.classList.toggle(`quotes-${name}`, name === view);
-      section.classList.toggle('is-static', still);
-      quoteList.classList.toggle('is-stepping', !still);
-      for (const button of viewSwitch.querySelectorAll('[data-view]')) {
-        button.setAttribute('aria-pressed', String(button.dataset.view === view));
-      }
-      if (!still) showQuote(current);
-    };
-    if (viewSwitch) {
-      let saved = null;
-      try { saved = localStorage.getItem('deblack-quotes-view'); } catch { /* use the default */ }
-      if (VIEWS.includes(saved) && saved !== 'cards') showView(saved);
-      viewSwitch.hidden = false;
-      viewSwitch.addEventListener('click', event => {
-        const button = event.target.closest('[data-view]');
-        if (!button) return;
-        showView(button.dataset.view);
-        try { localStorage.setItem('deblack-quotes-view', button.dataset.view); } catch { /* still switches */ }
-      });
-    }
-  }
-}
-
-// Prototype "List / Cups" switch on "Most ordered" (15 Dec 2026): the price list, or the same three
-// drinks as their cups. Sets .popular-cups on the section; the choice is kept in localStorage.
-{
-  const popularSwitch = document.querySelector('.popular-views');
-  if (popularSwitch) {
-    const popularSection = popularSwitch.closest('section');
-    const showPopular = view => {
-      popularSection.classList.toggle('popular-cups', view === 'cups');
-      for (const button of popularSwitch.querySelectorAll('[data-view]')) {
-        button.setAttribute('aria-pressed', String(button.dataset.view === view));
-      }
-    };
-    let saved = null;
-    try { saved = localStorage.getItem('deblack-popular-view'); } catch { /* use the default */ }
-    if (saved === 'cups') showPopular(saved);
-    popularSwitch.hidden = false;
-    popularSwitch.addEventListener('click', event => {
-      const button = event.target.closest('[data-view]');
-      if (!button) return;
-      showPopular(button.dataset.view);
-      try { localStorage.setItem('deblack-popular-view', button.dataset.view); } catch { /* still switches */ }
-    });
   }
 }
 

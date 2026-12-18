@@ -20,8 +20,6 @@ const questions = {
   'drink.green-lemon-honey': 'Green tea, lemon and honey: check the name customers use.',
   'drink.red-lemon-honey': 'Red tea, lemon and honey: check the name customers use.',
   'drink.strawberry-smoothie': 'Do customers say ស្មូធី, or another word?',
-  'menu.viewLineup': 'Prototype switch: the two menu layouts.',
-  'menu.viewGrid': 'Prototype switch: the two menu layouts.',
   'site.visit': 'Means "Visit us"; written as "location".',
   'site.address': 'Street name and number in Khmer (វិថី សម្តេចចក្រី ប៉ុន, ផ្លូវលេខ ២០៨): please confirm.',
   'home.hero': 'The big homepage headline.',

@@ -1,8 +1,8 @@
-const CACHE = 'deblack-street208-v170';
+const CACHE = 'deblack-street208-v173';
 const OFFLINE_FILES = [
-  '/', '/menu/', '/spin/', '/km/', '/km/menu/', '/km/spin/', '/styles.css', '/app.js', '/steam.js', '/spin.js', '/menu-cups.css', '/menu-cups.js', '/menu-lineup.css', '/menu-sheet.css', '/menu-views.js',
+  '/', '/menu/', '/spin/', '/km/', '/km/menu/', '/km/spin/', '/styles.css', '/app.js', '/steam.js', '/spin.js', '/menu-cups.css', '/menu-cups.js', '/menu-grid.css',
   '/favicon.svg', '/icon-192.png', '/img/logo/de-black-coffee.svg', '/img/logo/black-white.svg',
-  '/fonts/nunito-sans-700.woff2', '/fonts/dm-sans.woff2', '/fonts/kantumruy-pro.woff2',
+  '/fonts/nunito-sans-700.woff2', '/fonts/dm-sans.woff2', '/fonts/kantumruy-pro.woff2', '/fonts/kantumruy-pro-switch.woff2',
   '/img/hero-cup.webp',
   '/img/cups/ice-latte.webp', '/img/cups/ice-matcha.webp', '/img/cups/ice-chocolate.webp', '/img/cups/hot-latte.webp',
   '/img/cups/hot-cappuccino.webp', '/img/cups/hot-americano.webp', '/img/cups/latte-frappe.webp', '/img/cups/mocha-frappe.webp',
@@ -11,7 +11,7 @@ const OFFLINE_FILES = [
   '/img/cups/matcha-frappe.webp', '/img/cups/vanilla-frappe.webp', '/img/cups/chocolate-frappe.webp', '/img/cups/strawberry-smoothie.webp',
   '/img/cups/blueberry-smoothie.webp', '/img/cups/red-tea-frappe.webp',
   '/img/cups/ice-fresh-passion.webp', '/img/cups/passion-soda.webp', '/img/cups/strawberry-soda.webp', '/img/cups/hot-espresso.webp',
-  '/img/cups/passion-smoothie.webp', '/img/cups/caramel-frappe.webp', '/img/cups/blueberry-soda.webp',
+  '/img/cups/passion-smoothie.webp', '/img/cups/blueberry-soda.webp',
   '/img/cups/hot-chocolate.webp', '/img/cups/hot-green-tea.webp', '/img/cups/hot-matcha.webp', '/img/cups/hot-red-tea.webp',
   '/img/cups/hot-red-lemon-tea.webp', '/img/cups/ice-red-lemon-tea.webp', '/img/cups/ice-red-lemon-honey.webp', '/img/cups/ice-green-lemon-honey.webp', '/img/cups/hot-green-lemon-tea.webp', '/img/cups/ice-red-tea.webp', '/img/cups/hot-fresh-milk.webp', '/img/cups/hot-mocha.webp',
   '/shims/esm-env.js', '/vendor/number-flow/group.mjs', '/vendor/number-flow/index.mjs',

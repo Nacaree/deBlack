@@ -1,6 +1,5 @@
 /dist/
 /node_modules/
-/.openai/hosting.json
 /.sites-checkout/
 /.vercel/
 .env

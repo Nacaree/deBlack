@@ -1,0 +1,45 @@
+/* The menu as a grid of tiles, like a photographer's contact sheet (menu page only).
+   Layout only: the drink itself is in menu-cups.css. */
+
+/* Heading above the grid, not beside it: the grid needs the full width. */
+.menu-page .menu-section { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+
+/* Tiles separated by hairlines (each tile draws its right and bottom edge). */
+.menu-page .menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+.menu-page .menu-drink {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  padding: var(--space-sm);
+  border: 0;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+.menu-page .menu-drink:target { box-shadow: none; background: var(--color-highlight); }
+
+.menu-page .cup-stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 10rem;
+  align-items: end;
+  justify-items: center;
+  margin-bottom: var(--space-sm);
+}
+.menu-page .cup { grid-area: 1 / 1; width: auto; height: 100%; max-width: 100%; min-height: 0; object-fit: contain; }
+.menu-page .drink-forms { margin-top: auto; }
+
+/* Phones: two tiles to a row. */
+@media (max-width: 700px) {
+  .menu-page .menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: calc(-1 * var(--gutter)); border-left: 0; }
+  .menu-page .menu-drink:nth-child(2n of :not([hidden])) { border-right: 0; }
+  .menu-page .menu-drink { padding: var(--space-xs); }
+  .menu-page .cup-stage { height: 8rem; }
+}

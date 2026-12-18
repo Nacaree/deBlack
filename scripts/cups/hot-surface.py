@@ -6,7 +6,7 @@
 cx cy a b is the drink's surface in it: an ellipse, centre and half-axes in pixels of
 that 720 px file (listed per cup in hot-surfaces.txt). The surface is mapped onto the
 Americano's coffee surface, feathered at the edge, with a faint shadow where it meets
-the rim, and laid into a copy of the Americano cup (src/img/cups/hot-americano.webp,
+the rim, and laid into a copy of the Americano cup (scripts/cups/full/hot-americano.webp,
 only read). The cup, its print and its angle are the Americano's for every hot drink:
 the user's call, 16 Dec 2026, for a consistent menu.
 """

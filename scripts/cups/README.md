@@ -1,6 +1,8 @@
 # Menu cup photos
 
-Turns a drink photo into a menu cup: `src/img/cups/<cup-name>.webp`, the cup cut out on a transparent background, 720 px wide (sharp on phones, even when a customer zooms in).
+Turns a drink photo into a menu cup: `src/img/cups/<cup-name>.webp`, the cup cut out on a transparent background, 480 px wide (sharp at 2x at the largest size the site shows).
+
+The finished 720 px cup is kept in `full/<cup-name>.webp`, outside the site: the steps here measure in its pixels and reuse parts of other cups, so never shrink those files. `export.py <cup-name>` (or `--all`) makes the 480 px copy from it; `make-cup.sh` runs it for you.
 
 How it works: the photo is enlarged 2x with Upscayl (AI upscaling, `high-fidelity-4x` model), the cup is cut out with macOS's built-in subject detection (Vision), straightened if it leans, cropped and shrunk. The cut-out's stair-stepped outline is lightly blurred, its edge fade narrowed to ~1 px, and the outermost pixels recoloured from the cup so no white backdrop shows (`BLUR`, `EDGE`, `INSET` in `cut.py`). Hot cups (`hot-…`) then get their outline redrawn from curves (rim and base ellipses, straight sides; `hot-curves.py`), because white paper on a white backdrop gives a lumpy rim. Every other cup gets its body redrawn the same way (`iced-curves.py`): smooth curved sides that keep the steps of the cup's bottom rings, an ellipse base, and the lid or topping left as cut out (fitting shapes to lids turned flat lids into domes). **Every other hot cup then becomes the Americano's cup with its own drink's surface laid in** (`hot-surface.py`, surfaces measured in `hot-surfaces.txt`), so all hot drinks look alike; a hot cup without a line there keeps its own cup. The Hot Americano is the homepage hero cup resized (`copy:` in `sources.txt`): the hero file is only read. Enlarging first gives sharper print and cleaner edges than cutting from the small photo.
 
@@ -19,7 +21,7 @@ The first run sets itself up (a Python environment in `scripts/cups/.venv`, the 
 New or replaced photo:
 
 ```sh
-scripts/cups/make-cup.sh ice-latte brand/photos/IMG_5666.JPG
+scripts/cups/make-cup.sh ice-latte brand/photos/ice-latte.jpg
 ```
 
 The cup name is the file name the menu uses (`ice-…` iced, `hot-…` hot, or the drink's id). If the menu already shows that cup, its height in `src/menu/index.html` is updated for you. Then add the line to `sources.txt`, so the cup can be rebuilt later.
@@ -33,8 +35,8 @@ scripts/cups/make-cup.sh --all
 After either:
 
 1. Bump `CACHE` in `src/sw.js` (and add any new file to `OFFLINE_FILES`).
-2. For a new cup, put an `<img class="cup" data-form="ice" src="/img/cups/<name>.webp" alt="" width="720" height="…" loading="lazy">` in the drink's `.cup-stage` in `src/menu/index.html`, in place of its drawing.
-3. Look at `/menu/` in both layouts (Lineup and Grid).
+2. For a new cup, put an `<img class="cup" data-form="ice" src="/img/cups/<name>.webp" alt="" width="480" height="…" loading="lazy">` in the drink's `.cup-stage` in `src/menu/index.html`.
+3. Look at `/menu/` on a phone and a computer.
 
 ## When Vision gets a cup wrong
 

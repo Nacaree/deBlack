@@ -8,7 +8,6 @@
     "khmer-sheet": "node scripts/khmer-sheet.mjs"
   },
   "dependencies": {
-    "multer": "^2.5.0",
     "number-flow": "^0.6.2"
   }
 }

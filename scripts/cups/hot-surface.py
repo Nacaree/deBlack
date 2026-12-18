@@ -15,7 +15,7 @@ import numpy as np, cv2
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.join(HERE, '..', '..', 'src', 'img', 'cups', 'hot-americano.webp')
+BASE = os.path.join(HERE, 'full', 'hot-americano.webp')
 TARGET = (362, 139, 322, 100)  # the Americano's coffee surface in hot-americano.webp
 INSET = .96                    # take the drink's surface a little inside its edge (no rim paper)
 FEATHER = 3.0                  # px, softness of the surface's edge

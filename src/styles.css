@@ -104,6 +104,14 @@
   --prize-70: var(--concrete);
   --prize-80: var(--white);
 
+  /* Christmas (christmas.css): the only other colors, shown from 1 to 26 December. The deep
+     ones carry white text. */
+  --xmas-red: #e5383b;
+  --xmas-green: #35a862;
+  --xmas-gold: #f2b544;
+  --xmas-red-deep: #a3222a;
+  --xmas-green-deep: #17573a;
+
   /* Type */
   --font-display: "Nunito Sans", "Kantumruy Pro", "Avenir Next", Avenir, system-ui, sans-serif;
   --font-body: "DM Sans", "Kantumruy Pro", system-ui, sans-serif;
